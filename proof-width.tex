@@ -644,6 +644,8 @@ C_\Gamma=4+\min(n,m). \tag{5.4}
 
 \begin{keybox}[试着分辨两段历史]
 令 \(p=2\)，比较两段历史 \(00\) 和 \(10\)。假设下一次都读到 \(0\)。只答 \(y\) 时，两种情况都该答 \(0\)。若还得核对记录，哪一段应该被拒绝？回到\hyperref[ex:paper]{§8.2}查答案。
+
+再试三个问题。能否\hyperref[fig:compatible]{先选行再选点}？把重读改为\hyperref[ex:read-sum]{读和}，能提早忘掉什么？若删去一次读取，能从反向字符\hyperref[ex:chain]{还原每张纸条}吗？
 \end{keybox}
 \clearpage
 \section{按顺序相乘的子群与各层宽度}
@@ -684,14 +686,48 @@ H_j\cap F^{\times}_j=\{1\}. \tag{6.4}
 \]
 \end{theorem}
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \s/\b/\lab in {0/0/同一行,6.5/1/不同行}{
+ \begin{scope}[xshift=\s cm]
+ \node[font=\small\bfseries] at (1,1.96) {\lab};
+ \foreach \x in {0,1}{
+  \draw[deepblue,<->] (2*\x,0.28)--(2*\x,1.04);
+  \draw[gray!45,rounded corners=2pt] (-.48,1.32*\x-.34) rectangle (2.48,1.32*\x+.34);
+  \foreach \y in {0,1}{
+   \node[fill=white,circle,inner sep=3pt] at (2*\x,1.32*\y) {$\x\y$};
+  }}
+ \foreach \x/\y in {0/0,1/\b}{
+  \draw[deepteal,very thick] (2*\x,1.32*\y) ellipse (.34 and .26);
+ }
+ \node[anchor=west,deepblue] at (2.7,.66) {第 2 步};
+ \draw[deepgold,->,thick] (1.64,-.54)--(.36,-.54);
+ \node[anchor=west,deepgold] at (2.7,-.54) {第 3 步};
+ \ifnum\b=0
+  \node at (1,-1.02) {可合到 \(00\)};
+ \else
+  \node at (1,-1.02) {至少留下两点};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{先在每列圈一个点。第 2 步能改纵坐标，第 3 步只能在各行内横移。两图圈出的点一样多，下一步能合并的机会却不同。}\label{fig:compatible}
+\end{figure}
+\noindent\textbf{先选行，再选点。}取 \(A=\mathbb F_2^2\)，依次做
+\(S(A),C(\langle e_2\rangle),C(\langle e_1\rangle),C(A)\)。把累积和 \((x,y)\) 写成 \(xy\)。第 2 步可任选每列的一个代表，左图取 \(00,10\)，右图取 \(00,11\)。两者都达到 \(w_2=2\)。第 3 步只能改 \(x\)，右图两点的 \(y\) 不同，永远不能在这一步相遇。
+
+若先问第 3 步想合到哪一行，再回到每列选点，就得到左图的策略，宽度依次为 \(1,4,2,1,1\)。下面构造里的 \(M_{2,3}=\langle e_1\rangle\) 给出行，\(L=H_2=\langle e_2\rangle\) 给出列。\textbf{相容}在这里就指每列的选择都落在预先选好的那一行。
+
 \begin{proof}[证明梗概]
 在到达 split \(i\) 前乘积为 \(r\)。要获胜，必须对每个 \(x\in H_i\) 都有 \(rx\in F^{\times}_i\)；取 \(x=1\) 得 \(r\in F^{\times}_i\)，故必须有 \(H_i\le F^{\times}_i\)。在这个条件下反向归纳：\(F^{\times}_i\) 恰是第 \(i\) 步后能赢的乘积集合；在 split 前驱仍是 \(F^{\times}_i\)，在 choice 前驱是 \(F^{\times}_iH_i=F^{\times}_{i-1}\)，根 \(1\) 获胜。
 
-固定切割 \(k\)。每个 split \(i\le k\) 从 \(H_i\) 遇到的每个 \(xM_{i,k}\) 陪集中取一个代表，独立改变这些输入。首个不同输入之前的乘积相同，之后到 \(k\) 的因子都落在 \(M_{i,k}\) 中，故所得乘积不同。不同乘积需要不同的逆作为后续乘积，不能共享状态。这给出 \(w_k\) 的下界。同时达到的构造见原论文 §9，关键是在 choice 步沿嵌套陪集选取相容代表。
+固定切割 \(k\)。每个 split \(i\le k\) 从 \(H_i\) 遇到的每个 \(xM_{i,k}\) 陪集中取一个代表，独立改变这些输入。首个不同输入之前的乘积相同，之后到 \(k\) 的因子都落在 \(M_{i,k}\) 中，故所得乘积不同。不同乘积需要不同的逆作为后续乘积，不能共享状态。这给出 \(w_k\) 的下界。下面沿原论文 §9 的思路，让同一策略达到每一个下界。
 
 具体地，记 \(T_i\subseteq F^{\times}_i\) 为策略实际到达的乘积集，\(\nu_M(T)\) 为 \(T\) 遇到的左陪集 \(rM\) 的个数。固定第 \(i\) 步，写 \(L=H_i\)。对每个未来的 \(k\ge i\)，令 \(M=M_{i,k}\)。若是 split，\(T_i=T_{i-1}L\)，每个已占用的 \(LM\) 陪集恰展开为 \([L:L\cap M]\) 个 \(M\) 陪集。
 
-若是 choice，须同时为所有未来切割选择代表。沿 \(M=F^{\times}_i\) 到 \(M=\{1\}\) 的下降链，把大块 \(F^{\times}_iL\) 配给 \(F^{\times}_i\)。已把 \(bML\) 配给 \(bM\) 时，对下一层 \(M'\le M\)，把每个子块 \(buM'L\) 配给 \(buM'\)，其中 \(u\in M\) 每块选一次。不同子块所得陪集不相同，因为右乘 \(L\) 就能恢复子块。降到最底层，由此给每个 \(rL\) 选出 \(b(r)\in rL\cap F^{\times}_i\)。回答 \(r^{-1}b(r)\)，并存 \(b(r)\)，则同时有
+若是 choice，\(L\) 是这一步可用的调整。固定 \(i\)，把未来的切口从远到近排列。相应的 \(M=M_{i,k}\) 从 \(F^{\times}_i\) 一直缩到 \(\{1\}\)。先把整个 \(F^{\times}_iL\) 配给 \(F^{\times}_i\)。每一层都维持同一要求，\textbf{一个输入块 \(bML\) 里的代表都落入一个 \(bM\)}。
+
+设下一层是 \(M'\le M\)。子块都可写作 \(buM'L\)，其中 \(u\in M\)，因为末尾的 \(L\) 可吸收。每个子块只挑一次 \(u\)，把它配给 \(buM'\subseteq bM\)。两个子块不能配到同一个陪集，右乘 \(L\) 就能恢复子块。降到底层，每个 \(rL\) 配到一点 \(b(r)\in rL\cap F^{\times}_i\)。回答 \(r^{-1}b(r)\in L\)，并存 \(b(r)\)。由各层的一一对应，同时有
 \[
  \nu_{M_{i,k}}(T_i)=\nu_{M_{i-1,k}}(T_{i-1})\qquad(k\ge i).
 \]
@@ -727,7 +763,9 @@ S(\langle(23)\rangle),\quad C(S_3).
 \[
 S(S_3),\quad C(A),\quad C(B),\quad C(A).
 \]
-有 \(ABA=S_3\)，但 \(BA\) 不是子群；cut 2 可完成的乘积集合是 \(AB\)，有四个元素。照抄 (6.3) 会得到 6 的假值。该公式以“区间乘积是子群”为实质假设，不能只保留最后一层的直觉。
+有 \(ABA=S_3\)，但 \(BA\) 不是子群。切口 2 的后缀乘积在 \(BA\) 中，能接上的前缀乘积构成 \((BA)^{-1}=AB\)，共四个。直接数 \(S_3\cap BA\) 也得 4，却把 \(AB\) 换成了另一个集合。
+
+会算出 6 的是 (6.3) \textbf{最右边的乘积}。硬套 (6.2) 给出 \([S_3:A]=3\)，再乘第 2 步的因子 \(|A\cap BA|=2\)，便得到错误的 \(3\cdot2\)。失效的是按子群指数逐层分解的那一步。
 \end{warning}
 
 \section{群作用下的代表：集合截面何时足够}
@@ -751,15 +789,36 @@ A^T\longrightarrow(A/N)^T \tag{7.1}
 \end{theorem}
 
 \begin{proof}[证明梗概]
-必要性只用三步 \(S(A),C(N),C(A)\)：第二步后乘积必须落在第一个输入 \(x\) 的决定陪集 \(xN\)，最后答案只能是其逆；宽度 \([A:N]\) 只容得下每个陪集恰好一个乘积。等变性使这些代表成为截面。充分性：从代表 \(1\) 开始，沿本讲义第 6 节的嵌套陪集逐级下降；若父块有等变代表 \(b\)，子块 \(buM'L\) 由 \(M\cap M'L\) 的左陪集索引（\(M\) 为前一步区间乘积），把 \(A\to A/(M\cap M'L)\) 的截面限制到这些陪集再左乘 \(b\)，得到子代表且保持等变。
+必要性只用三步 \(S(A),C(N),C(A)\)。第二步后的乘积 \(z\) 必在 \(xN\)，最后只能答 \(z^{-1}\)。宽度 \([A:N]\) 只容得下每个陪集一个乘积，等变性使这些代表成为截面。
+
+充分性要在 §6 的每个父块内等变地选 \(u\)。从根代表 \(1\) 开始，设父代表 \(b\) 已经等变。对 \(u,u'\in M\)，
+\[
+ buM'L=bu'M'L\ \Longleftrightarrow\ u^{-1}u'\in N_*:=M\cap M'L .
+\]
+这里 \(N_*\) 是不变子群。取假设给出的截面，令 \(u_*=s(uN_*)\)。由于 \(uN_*\subseteq M\)，选出的 \(u_*\) 仍在 \(M\) 内。子代表 \(bu_*\) 只依赖子块，且随父代表一起等变。逐层重复即可，全程无须截面保持乘法。
 \end{proof}
 
-\begin{examplebox}[线性子空间不够；三状态最优]
+\begin{examplebox}[一行能合并，另一行却不能]
 取 \(A=\mathbb F_2^2\)，\(N=\langle(1,0)\rangle\)，\(\Gamma=\langle\sigma\rangle\) 其中
 \[
 \sigma(a,b)=(a+b,b).
 \]
-按必要性证明的三步读取，普通最小是 2，等变最小是 3，而保留所有合法后缀需 4。状态图上的四点是 \(00,01,10,11\)；\(\sigma\) 交换 \(01,11\) 而固定 \(00,10\)。等变策略必须保留上方的两个点，可把下方两个点压成一个，所以为 3。若只搜索线性子空间，会错掉这个三状态解。
+照三步测试，先读 \(x\)，允许加 \(N\) 中的一项，再答累积和的相反数。看中间一步，哪一行可以只圈一个代表？
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \y/\lab in {0/{N},1/{01+N}}{
+ \node[anchor=east] at (-.66,1.22*\y) {$\lab$};
+ \draw[rounded corners,gray!55] (-.52,1.22*\y-.43) rectangle (3.02,1.22*\y+.43);
+ \foreach \x in {0,1}{
+  \node at (2.5*\x,1.22*\y) {$\x\y$};}}
+\draw[deepblue,<->,thick] (.43,1.22)--node[above] {$\sigma$} (2.07,1.22);
+\foreach \x/\y in {0/0,0/1,1/1}
+ \draw[deepteal,very thick] (2.5*\x,1.22*\y) ellipse (.35 and .26);
+\node[anchor=west] at (3.38,1.22) {两点互换，都保留};
+\node[anchor=west] at (3.38,0) {各自固定，选 \(00\)};
+\end{tikzpicture}
+\end{center}
+在 \(N\) 上令 \(z(x)=00\)，在另一行令 \(z(x)=x\)。实际加上 \(z(x)-x\in N\)，最后答 \(-z(x)\)。这给出了等变策略。\(01+N\) 中没有固定点，若只保留一个代表就会破坏等变性。普通最少用 2 个状态，等变最少用 3 个，保留所有合法后缀需 4 个。只搜索线性子空间会漏掉这个三状态解。
 \end{examplebox}
 
 这几节说明一个重要区分：\textbf{普通最优}是“每层有多少不同乘积”问题；\textbf{等变最优}是“每个乘积代表能否被稳定子固定”问题。二者不是简单地把每条轨道大小乘上；要看截面是否存在，以及代表选在不同层是否相容。
@@ -896,6 +955,23 @@ W_k=p^{d_k},\qquad
 \noindent\textbf{再用秩核对一遍。}\quad
 \hyperref[ex:paper]{纸条题}中，切口两侧都张成 \(\langle x,y\rangle\)，所以 \(r_2=2\)。从右半段起点向后扫，重读 \(x\) 先增加一个维数，报告 \(y\) 又增加一个。只有后一次计入 \(d_2=1\)。于是 (8.7) 给出 \(p^2=p\cdot p\)。把 \(s\) 组独立坐标的前两次读取放在同一切口前，把重读和回答放在切口后，比值就变成 \(p^s\)。
 
+\begin{examplebox}[把重读改成读和，还能省一张纸条吗？]
+\phantomsection\label{ex:read-sum}在 \(\mathbb F_3^2\) 上依次读 \(x,y,s=x+y\)，最后答 \(y\)。先在第二步后停下。已知将读到 \(s=1\)，能否把 \((0,1),(1,0),(2,2)\) 合并？三者的答案各异，至少要三个状态。若核对全部记录，后缀 \((s,y)\) 能还原 \((x,y)\)，九个前缀全要分开。因此 \(R_2^{\rm world}=9,\ W_2=3,\ \Delta_2=3\)。
+
+只为作答，存 \(x\) 或存 \(y\) 都可以。再问一步，哪种方案在\textbf{第一个}切口也最省？\(\star\) 表示只有一个状态。
+\[
+\begin{array}{c|ccccc}
+ k&0&1&2&3&4\\ \hline
+ \text{等到读和再相减}&\star&x&x&s-x&\star\\
+ \text{读到答案就留下}&\star&\star&y&y&\star
+\end{array}
+\]
+把特征写成模 3 的分子，从右往左接收 \(by\)。第一行依次发出 \(-bs,0,bx\)，第二行发出 \(0,-by,0\)。请在每个切口停下，把尚未抵消的项写在对应的纸条下面。第一行在切口 1 还欠 \(-bx\)，第二行已经归零。
+
+若最后改答 \(s\)，只须原样报出第三个读数。切口 2 的 \(W_2\) 降为 1，完整记录还须区分三个和，故 \(R_2^{\rm world}=3\)。
+\end{examplebox}
+
+\clearpage
 \begin{keybox}[观察—证明—对偶]
 \[
 \underbrace{R_k^{\mathrm{world}}}_{\text{全部合法转录}}
@@ -954,11 +1030,44 @@ W_k=p^{d_k},\qquad
 \[
  [L_j:L_j\cap (L_{k+1}+\cdots+L_{j-1})]=[F_{k,j-1}:F_{k,j}],
 \]
-故反向最优为 \(W_k\)。在 (i) 下，若 \(Y\le\widehat V\) 不变，取 \(V=Y^\perp\oplus H\)，便有 \(\widehat V=Y\oplus H^\perp\)。故 §6 的嵌套陪集可以逐层选取等变的加法截面。记这套策略走到切口 \(k\) 时所有已达部分和组成的子群为 \(Z_k\)，令 \(J_k=Z_k^\perp\le V\)。这样正向只存 \(v+J_k\)，状态数为 \([V:J_k]=|Z_k|=W_k\)。
+故反向最优为 \(W_k\)。还要把反向策略变成正向机器。关键是让反向每一步都保持加法，使到达的部分和构成子群。
 
-具体地，原来的 choice \(j\) 有 \(Z_{j-1}=Z_j+L_j\)，故 \(J_{j-1}=J_j\cap K_j\)，旧状态直接给出答案和新状态。原来的 split \(j\) 有 \(Z_j\subseteq Z_{j-1}+L_j\)，故 \(J_{j-1}\cap K_j\le J_j\)，旧状态和读数一起决定真实输入的新状态。对形式输入，先在 \((V/J_{j-1})\oplus(V/K_j)\) 中向真实输入对组成的子群作等变加法投影，再作上述更新。这样的投影存在，因为半单模的商与有限直和仍半单。平移只加上一个真实输入对，投影保持这个增量，故更新也与平移相容。
+\smallskip
+\noindent\textbf{第一步，给整条链选补。}\quad
+若 \(Y\le\widehat V\) 不变，由 (i) 可取不变分解 \(V=Y^\perp\oplus H\)，于是 \(\widehat V=Y\oplus H^\perp\)。因此特征群也半单。反向遇到一次发出字符的机会，记允许加的子群为 \(L\)。把接下来零步、一步、两步等所用子群依次累加，得到
+\(0=M_0\le\cdots\le M_s\)。这就是 §6 中该步的未来区间链。我们想把 \(M_j+L\) 整块送进 \(M_j\)，对每个 \(j\) 都做到。
+
+从小到大取不变补
+\[
+ M_j=\bigl(M_{j-1}+(M_j\cap L)\bigr)\oplus C_j,\qquad
+ B_j=C_1\oplus\cdots\oplus C_j,\quad B_0=0.
+\]
+把 \(M_{j-1}=B_{j-1}\oplus(M_{j-1}\cap L)\) 代入，便得 \(M_j=B_j\oplus(M_j\cap L)\)。所以 \(M_s+L=B_s\oplus L\)。把当前部分和 \(z\) 沿 \(L\) 投到 \(B_s\)，记为 \(\pi z\)，实际发出 \(\pi z-z\in L\)。这个投影把每个 \(M_j+L\) 都送到 \(B_j\)，恰好实现 §6 的相容选择。
+
+\noindent\textbf{第二步，把字符翻回纸条。}\quad
+从零开始，接收任意字符时取子群之和，发出字符时取投影的像。因此切口 \(k\) 的可达部分和组成不变子群 \(Z_k\)。两个世界能共用纸条，恰在每个 \(u\in Z_k\) 都看不出它们的差时。令 \(J_k=Z_k^\perp\le V\)，正向就存 \(v+J_k\)，共 \([V:J_k]=|Z_k|=W_k\) 种。
+
+原来的 choice \(j\) 有 \(Z_{j-1}=Z_j+L_j\)，故 \(J_{j-1}=J_j\cap K_j\)，旧状态直接给出答案和新状态。原来的 split \(j\) 有 \(Z_j\subseteq Z_{j-1}+L_j\)，故 \(J_{j-1}\cap K_j\le J_j\)。两个世界若给出同一旧状态和同一新读数，差就落在这个交里，因而新状态相同。
+
+\noindent\textbf{第三步，补齐形式输入。}\quad
+在 \((V/J_{j-1})\oplus(V/K_j)\) 中，真实输入对构成子群
+\(R=\{(v+J_{j-1},v+K_j):v\in V\}\)。半单模的商与有限直和仍半单，故可沿不变补投影到 \(R\)，再用第二步更新。真实输入不变。平移 \(t\) 只加上一个真实输入对 \(r(t)\)，投影满足 \(\pi(a+r(t))=\pi(a)+r(t)\)，故与平移相容。
 \end{proof}
 
+\begin{examplebox}[擦掉一次读取，亲手造出状态链]
+\phantomsection\label{ex:chain}从\hyperref[ex:read-sum]{上节的例子}中删去读 \(y\) 这一步，剩下\textbf{读 \(x\)，读 \(s=x+y\)，答 \(y\)}。从右向左，收到 \(by\)，发出 \(-bs\)，余下 \(-bx\)，再发出 \(bx\)。让 \(b\) 取遍 \(\mathbb F_3\)。把下面的 \(Z_k\) 从右向左填，再从上向下填另外两行。这里 \(x,y\) 仍省去特征的分母。
+\[
+\begin{array}{c|cccc}
+ k&0&1&2&3\\ \hline
+ Z_k&0&\langle x\rangle&\langle y\rangle&0\\
+ J_k=Z_k^\perp&V&\ker x&\ker y&V\\
+ \text{纸条 }v+J_k&\star&x&y&\star
+\end{array}
+\]
+例如第一张写着 \(x\) 的纸条能忽略的变化 \((a,b)\)，恰好满足 \(a=0\)。第二步把 \(x\) 与 \(s\) 合成 \(s-x=y\)，恰用 \(1,3,3,1\) 个状态。每个 \((x,s)\) 都来自某个世界，这里补齐形式输入所用的投影就是恒等映射。
+\end{examplebox}
+
+\clearpage
 \begin{cautionbox}[三种例子，三种不同的“补”]
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{集合截面与加法补。}定理 7 的等变集合截面 \(s:A/N\to A\) 保证等变地选代表，却不保证代表构成加法子群。定理 9 要求不变直和补 \(N\oplus H\)。
@@ -990,24 +1099,18 @@ W_k=p^{d_k},\qquad
 \end{theorem}
 
 \begin{proof}[证明梗概]
-若一个元素 \(g\) 固定全部已读的 split 输入，确定性使整个运行都被固定，于是答案必须固定；这给 (10.1)。反过来，可以把所有 split 输入序列原样存下来，对真实元组使用已强制的答案；在其余轨道上选轨道代表并平移，即可构造定义在所有形式分支上的证明。对任意 \(T\) 的二元交封闭，来自把两个 \(T\)-固定输入 \(v+H,v+K\) 同时读取并要输出 \(v+(H\cap K)\) 的可行三步测试；反过来取 \(T=G_s\)，所有前置 split 核都属于 \(\mathcal K_T\)，其交也属于，于是由可行性落入答案核，投影后给出 (10.1)。
+若一个元素固定全部已读的 split 输入，确定性和等变性使它也固定运行和答案，故有 (10.1)。反过来，存下全部 split 输入。真实元组已有强制答案。对其余轨道各取代表 \(s\)，挑一个被 \(G_s\) 固定的答案 \(c\)，在 \(gs\) 上答 \(gc\)。若 \(gs=g's\)，则 \(g'^{-1}g\in G_s\)，所以答案与选用的 \(g\) 无关。
+
+现在要求每一条可行序列都有证明。设 \(H,K\in\mathcal K_T\)。用三步测试，读 \(v+H,v+K\)，答 \(v+(H\cap K)\)。在形式分支上可分别挑 \(T\)-固定的 \(a+H,b+K\)，\textbf{两者不必来自同一个 \(v\)}。这个输入对的稳定子包含 \(T\)，故答案给出一个 \(T\)-固定的 \(H\cap K\) 陪集。反向若有二元交封闭，取 \(T=G_s\)。各已读核都属于 \(\mathcal K_T\)，故其交也属于。由可行性，该交包含于答案核，投影固定陪集便得到 (10.1)。
 \end{proof}
 
+\clearpage
 \begin{examplebox}[八个世界里的十六个形式对]
 \phantomsection\label{ex:fixed-pair}
 取 \(V=\mathbb F_2^3\)，\(\Gamma=\langle\sigma\rangle\)，\(\sigma(a,b,c)=(a+b,b,c)\)。令
-\[
-H=\langle e_3\rangle,\qquad K=\langle e_1+e_3\rangle.
-\]
-\(H\cap K=0\)，所以读这两个商在真实输入上确定了世界。但形式对
-\[
-(H,\ e_2+K)
-\]
-被仿射变换
-\[
-g(a,b,c)=(a+b,b,c+1)
-\]
-固定。把两个陪集逐点列出来，就能亲手检查这件事：
+\(H=\langle e_3\rangle,\ K=\langle e_1+e_3\rangle\)。两个商各有四个读数，故可组成十六个形式对。又因 \(H\cap K=0\)，八个世界恰好给出八个互异的读数对。剩下八对怎么办？
+
+看 \((H,\ e_2+K)\)。仿射变换 \(g(a,b,c)=(a+b,b,c+1)\) 如何作用在这两个陪集上？先列出各自的元素，试着连线。
 \[
  \underbrace{000\longleftrightarrow001}_{H}
  \qquad\qquad
@@ -1040,47 +1143,59 @@ g(a,b,c)=(a+b,b,c+1)
 \end{enumerate}
 \end{proposition}
 
-设下一步 \(i=k+1\in S\) 是 split。对这个读数的每个可能值 \(b\)，原论文式 (11) 给出
+\noindent\textbf{怎样验一条链？}\quad
+沿用 §9 的\hyperref[ex:chain]{三步纸条}。第一步 \(V\cap\ker x=J_1\)。第二步读和，\(\ker x\cap\ker(x+y)=0\le\ker y\)，故能更新。最后答 \(y\) 时，\(\ker y\le\ker y\cap V\)，故能作答并清空。再看第二步，\(\ker x+\ker(x+y)=V\) 正好说明每对 \((x,s)\) 都可实现。一般地，
+\[
+ (a+J_{i-1})\cap(b+K_i)\ne\varnothing
+ \quad\Longleftrightarrow\quad b-a\in J_{i-1}+K_i .
+\]
+左边要求同一世界既给出旧状态又给出新读数。右边对所有 \(a,b\) 都成立，才无需为这一步补分支。
+
+\noindent\textbf{为什么达到下界时会自动满足？}\quad
+设下一步 \(i=k+1\in S\) 是 split。固定读数 \(b\)。§9 的后缀计数中，总后缀数与单个状态能覆盖的上限都除以第一步的分支数 \([V:K_i]\)。其比值不变，故仍有（原论文式 (11)）
 \[
 \bigl|\{q_k(v):v+K_i=b\}\bigr|\ge W_k
 \]
-的精确陈述。于是当整层恰有 \(W_k\) 个状态时，每个状态都与每个下一读数一起出现；这正是命题 11 能把真实机器推广到全部形式分支的原因。
+于是当整层恰有 \(W_k\) 个状态时，每个状态都与每个下一读数一起出现。沿这样的链，真实机器已经给出了全部形式输入所需的更新。
+
+\noindent\textbf{反过来试。}若读 \(x\) 后又读 \(x\)，仍把第一份 \(x\) 全存下来，则只有对角线上的 \((x,x)\) 能出现。这里 \(J_1+K_2=\ker x\)，没有铺满 \(V\)。若最后只答 \(x\)，第一步就该存 \(\star\)，于是 \(J_1=V\)，每个新读数都可以接上。
 
 \section{有限检查与理论边界}
 
 \subsection{论文中的有限核验}
 
-新论文在一般证明之外还报告了许多有限族枚举，作为独立检查；它们不是定理的替代。几个代表性数字：
+原论文用下列有限枚举独立检查公式。
 
-\begin{itemize}[leftmargin=1.6em]
-  \item 三层二叉树的全部 split/choice 模式与对合作用掩码中，1,472 个实例有获胜根；枚举得到 153,232 条不变后缀相容划分链；其中 448 个实例出现某个 \(B_k>R_k\)，224 个没有等变根策略.
-  \item 七个有限群的非恒等子群、长度最多四（或三）的群乘积中，满足区间假设的 15,752 个序列有 4,860 个可行；3,907 个在某 cut 有严格宽度差距，520 个包含不对易的子群对.
-  \item 有限 Abelian 世界的若干帧作用家族共 13,638 个可行序列、66,794 个 cut；其中 11,992 个在某处 \(\Delta_k>1\)，即“合法转录检查宽度”严格大于“答案界”.
-  \item 正反两种最优划分的独立枚举、若干 512 状态上下界证书，都与定理公式一致.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item 三层二叉树的全部 split/choice 模式与对合作用掩码中，1,472 个实例有获胜根；枚举得到 153,232 条不变后缀相容划分链；其中 448 个实例出现某个 \(B_k>R_k\)，224 个没有等变根策略。
+  \item 七个有限群的非恒等子群、长度最多四（或三）的群乘积中，满足区间假设的 15,752 个序列有 4,860 个可行；3,907 个在某 cut 有严格宽度差距，520 个包含不对易的子群对。
+  \item 有限 Abelian 世界的若干帧作用家族共 13,638 个可行序列、66,794 个 cut；其中 11,992 个在某处 \(\Delta_k>1\)，即“合法转录检查宽度”严格大于“答案界”。
+  \item 正反两种最优划分的独立枚举、若干 512 状态上下界证书，都与定理公式一致。
 \end{itemize}
 
-论文也明确说明：这些是对指定有限族的穷举检查；没有机器形式化，也没有外部评审的声明。正文的证明是数学论证，程序检查只是附加证据。
+这里的枚举只覆盖指定有限族。论文没有报告完整的机器形式化或外部评审。
 
 \subsection{与已有理论的接口}
 
-\begin{itemize}[leftmargin=1.6em]
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
   \item 残差 \(R_k\) 是有限层 Myhill--Nerode 构造在 \(\Gamma\)-集合字母表上的版本；
   \item 冲突图重放判据把零错误编码的侧信息着色与不完全指定状态机的最小化放在同一个分层图里；
   \item 反向字符检验与有限 Abelian 群码的状态空间/对偶状态空间定理相连；特征 \(K^\perp\)、和为零的字符检验是它们的有限情形；
-  \item 这里的“证明宽度”是分层证明图每层的顶点数，共享只在同一 cut 内进行；它\textbf{不直接}控制 Metamath 原语的步数或证明文件字节数.
+  \item 这里的“证明宽度”是分层证明图每层的顶点数，共享只在同一 cut 内进行；它\textbf{不直接}控制 Metamath 原语的步数或证明文件字节数。
 \end{itemize}
 
-\subsection{不要把本卷误读成}
+\subsection{哪些推论还不能下？}
 
 \begin{cautionbox}[四个边界]
-\begin{enumerate}[leftmargin=1.4em]
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
   \item 本卷不证明卷二测得的 \(M,B_{\rm byte},H\) 下界，也不把 proof width 变成文件字节。
-  \item 本卷不使用 \(\Gamma_4\)、Cayley 模型、双曲面积或 Goldberg 三方向覆盖；它属于有限逻辑的“观察／策略／等变状态”分支。
-  \item 本卷的“状态”是证明图中的状态类；卷一的“证明值栈”只是深度优先验证的一种执行栈，不是这里的层状态。
-  \item 本卷不假设所有“多给几个指标”都能解决问题：\(R,B,U\) 三个 profile 合起来也不能常数因子控制单棵证明的 \(C_\Gamma\)。
+  \item 本卷的有限群作用结论不依赖 \(\Gamma_4\)、Cayley 模型、双曲面积或 Goldberg 覆盖。
+  \item 这里计数的是分层证明图中的状态。卷一深度优先核验的栈高衡量的是另一项资源。
+  \item 即使知道 \(R,B,U\) 的全部逐层值，也不能在常数因子内确定单棵证明的 \(C_\Gamma\)。
 \end{enumerate}
 \end{cautionbox}
 
+\clearpage
 \section{三卷双轴地图：路径、计量与宽度}
 \label{sec:overview}
 
@@ -1125,6 +1240,7 @@ g(a,b,c)=(a+b,b,c+1)
 合上书再试一次。只答 \(y\)，一张写着 \(y\) 的纸条就够了。还要核对重读的 \(x\)，就得给原来的 \(x\) 留出位置。决定能忘掉什么的，是接下来还得做什么。
 \end{keybox}
 
+\clearpage
 \appendix
 
 \section{核心符号速查}

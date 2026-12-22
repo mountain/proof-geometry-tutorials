@@ -370,7 +370,7 @@ python3 -I checks/check.py
 
 核验时，所谓“统一”是按必需假设做单向匹配。核验器从类型假设读出替换，逐一核对代换后的实质假设，并检查互异条件。任何一步不满足，证明就被拒绝。
 
-以传递规则 \texttt{bitri} 为例。由 \(A\leftrightarrow B\) 和 \(B\leftrightarrow C\) 可得 \(A\leftrightarrow C\)。若第二项改成 \((B\wedge B)\leftrightarrow C\)，同一中间变量就要同时匹配 \(B\) 与 \(B\wedge B\)。即使两者真值相同，调用仍会失败。这里只演示匹配条件，卷一 §10 的颜色词可以帮助寻找候选路径，但看不出中间式的差别。
+以传递规则 \texttt{bitri} 为例。由 \(A\leftrightarrow B\) 和 \(B\leftrightarrow C\) 可得 \(A\leftrightarrow C\)。若第二项改成 \((B\wedge B)\leftrightarrow C\)，同一中间变量就要同时匹配 \(B\) 与 \(B\wedge B\)。即使两者真值相同，调用仍会失败。这里只演示匹配条件，可对照\href{finite-logic-to-aeg.pdf#flag-stack}{卷一 §10.3 的 \(EEJ\)}。在 \texttt{checks/cases/chain.mm} 中，把 \(W(AAB),W(AB),W(BA)\) 逐项写成蕴含式，以两份叶子为假设，只核验最后的传递。交换第二份假设的两端，再看哪一步失败。
 
 \subsection{\texorpdfstring{\texttt{\$d}}{d} 的检查时机}
 
