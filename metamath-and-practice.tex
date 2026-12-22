@@ -100,7 +100,7 @@
 
 \medskip
 \noindent\textbf{继续读}\quad
-\href{finite-logic-to-aeg.pdf}{卷一}的等变见证在\hyperref[sec:orbit]{§4} 变成可共享的推理。§§5--7 继续核算依赖深度与全库字节。想知道一层最少要记几个状态，可接着读\href{proof-width.pdf}{卷三}。本卷的六个计量指标另有定义，见使用说明。
+\hyperref[guide:local]{先查标签与基线}，再读\hyperref[sec:orbit]{§§4--7}。§§8.4--8.5 留到第二遍。等变见证见\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3}，所需的状态数见\href{proof-width.pdf#section.1}{卷三 §1}。
 
 \medskip
 \noindent\textbf{文献依据。}
@@ -418,8 +418,64 @@ H=\max\Bigl\{c,\ \max_i(h_i+d_i)\Bigr\}, \tag{3.1}
 它们不在一个坐标轴上。特别是，局部 \(T\) 从 20 降到 12 并不自动让 \(H\) 也降 8：最长路径可能由别处决定。
 \end{keybox}
 
+\noindent\textbf{从五步栈转到长证明}\quad
+沿初读路线可直接去\hyperref[sec:joint]{§8.1}。看到陌生名字，随时回到\hyperref[guide:local]{下一页的标签与基线表}。
 
+
+\clearpage
 \part{五个务实案例}
+\phantomsection\label{guide:local}
+\addcontentsline{toc}{section}{§§4--8 标签与基线：这一行改了谁？}
+{\noindent\Large\bfseries\color{deepblue}§§4--8 标签与基线：这一行改了谁？\par}
+\medskip
+先认准要量的终点 \texttt{flt3}（费马大定理的指数 3 情形）。读一处改写，只问两件事：它缩短了哪条路？有没有另一条路仍然一样长？
+
+\begin{examplebox}[从 §8.1 的终点往回数九层]
+两支在同一调用点比较高度。取较大值以后，到 \texttt{flt3sum} 还要走七层，再各走一层。
+\[
+\max(X,I)\ \xrightarrow{\ +7\ }\ \texttt{flt3sum}
+\ \xrightarrow{\ +1\ }\ \texttt{flt3z}\ \xrightarrow{\ +1\ }\ \texttt{flt3}
+\]
+箭头上写的是层数。下面的表只按用途分组，完整依赖要回到相应快照去查。
+\end{examplebox}
+
+\begingroup
+\renewcommand{\arraystretch}{1.55}
+\noindent\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+回到 & 标签或规则 & 在这里起什么作用 \\
+\midrule
+\hyperref[sec:parity]{§4} & \texttt{flt3lemD} & 奇偶性归约。比较引理自身的深度和终点的高度。\\
+\hyperref[sec:cube]{§5} & \texttt{ezcubefactor} & 立方因子引理。把推理提前，让较晚到达的成员资格证明少走几层。\\
+\hyperref[sec:many]{§7} & \texttt{lazssazeq} & 处理二次扩张中的整数线性组合。在 (7.6) 中是第 5 个开关，在 (8.5) 中记为 \(\ell\)。\\
+\hyperref[sec:ab]{§8.2} & \texttt{ezcubefactornz} & 改写 \(A\) 引入立方因子见证，缩短 \(X\) 支。注意名字末尾的 \texttt{nz}。\\
+\hyperref[sec:ab]{§8.2} & \texttt{ezparamupunit} & 改写 \(B\) 消去两个整数见证，降低 \(I=\max(D,U)\)。\\
+\hyperref[sec:ab]{§8.2} & \texttt{g10p}、\texttt{g12be} & 实现 \(B\) 的两条路。后者还要接一次 \texttt{mpd}。\\
+\hyperref[sec:sylc]{§8.3} & \texttt{sylc} & 由三个蕴含推出 \(P\to T\)。换一行证明，会影响许多调用它的定理。\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\medskip
+\noindent\textbf{同一个终点，三种起算位置}\quad 下表都量 \(H(\texttt{flt3})\)。先找起始高度，再向右读。
+
+\smallskip
+\begingroup
+\renewcommand{\arraystretch}{1.45}
+\noindent\begin{tabularx}{\linewidth}{@{}lr>{\raggedright\arraybackslash}X@{}}
+\toprule
+起算位置 & 起始高度 & 改动后读到的高度\\
+\midrule
+原快照 & 45,771 & §4 改奇偶性归约得 45,756。§8.3 从原快照单改 \texttt{sylc} 得 43,200。\\
+札记 09 改后 & 45,756 & §5 基础版 44,734，扩展版 44,695。\\
+札记 11 基线 & 44,675 & §7 的五个有效开关全开得 44,360。\hyperref[sec:joint]{§8.1} 只开 \(A,B\) 得 44,665。\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\medskip
+\noindent\textbf{查完回到原处}\quad 札记中的规则名依实验版本而定。只想看一次完整比较，可直接到\hyperref[sec:joint]{§8.1}。想引用数字，先到\hyperref[sec:workflow]{§9}核对快照、编码、指标和计入范围。
+\clearpage
 
 \section{轨道、稳定子与可共享的见证}\label{sec:orbit}
 
@@ -493,6 +549,7 @@ D=b+\sum_O a(v_O)
 增加调用次数只有在 \(d>m\) 时才增加这项净收益。这里计的是解码操作，字节数还取决于编码。
 
 \subsection{算例：flt3lemD 的局部与全局}
+\label{sec:parity}
 
 札记 09 在固定 set.mm 快照上，对五条现有证明做了实验；最清楚的一例是通向 flt3 的奇偶性归约引理 \texttt{flt3lemD}：
 
@@ -540,6 +597,7 @@ B_k=\sum_{[r]}\sum_{[H]}[\Gamma:H].
 
 
 \section{顺序、临界路径与 Eisenstein 共轭}
+\label{sec:cube}
 
 \subsection{两种顺序，同一个终点}
 
@@ -757,6 +815,7 @@ s\models\mathcal G
 
 
 \section{同一输送判据如何用于 383 条证明}
+\label{sec:many}
 
 \subsection{三种几何情形只改变一个谓词}
 
@@ -892,7 +951,7 @@ H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5. \tag{7.6}
 
 \subsection{两处改写，单用都无效}
 
-两条路同样长时，只缩短一条，另一条仍决定终点高度。把札记 13 中通向 \texttt{flt3} 的两支抽出来。\(X\) 和 \(I\) 是到汇合处的高度，后面两支共走九层。本节的 \(X\) 是分支名。
+\noindent\textbf{从 §3 跳来}\quad 先把 \texttt{flt3} 当作终点名。只看两支的高度 \(X,I\)，取较大者再加 9。这里 \(X\) 是分支名。算完再查\hyperref[guide:local]{标签与基线表}。
 \begin{center}
 \begin{tikzpicture}[font=\small,box/.style={rounded corners=3pt,draw,thick,align=center,fill=white,minimum height=9mm},arr/.style={thick,-{Stealth[length=2mm]}}]
 \node[box,draw=deepteal,fill=deepteal!6,minimum width=4.6cm] (x) at (0,1) {\(X\)\quad \(44\,666\ \longrightarrow\ 44\,656\)};
@@ -924,16 +983,16 @@ H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5. \tag{7.6}
 \caption{严格协同：单用各无效，合用降 10 层。数值以札记 11 为基线。}
 \end{table}
 
-为什么单用无效？在 flt3sum 中，两条通向 flt3 的必要分支高度（同一调用点计）为
+\noindent\textbf{初读到这里可以停下。}\quad 能解释这 10 层，就可以去\hyperref[sec:workflow]{§9}核对实验，或接读\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3}。下面拆开 \(I=\max(D,U)\)，追踪这九层的来历。札记 13 在同一调用点给出
 \[
 D=44,616,\qquad U=44,659+7=44,666,\qquad X=44,662+4=44,666.
 \]
-汇合后到 flt3sum 再走 7 层，到 flt3z 与 flt3 各 1 层，所以
+汇合后到 \texttt{flt3sum} 再走 7 层，到 \texttt{flt3z} 与 \texttt{flt3} 各 1 层，所以
 \[
 H(\mathrm{flt3})=9+\max\{D,U,X\}.
 \tag{8.1}
 \]
-还有一路和 \(X\) 共用上游输入，少走一层，因此始终为 \(X-1\)。其余外部输入不超过 3,242。改写 \(A\) 只把立方因子那一支 \(X\) 降了 10 层到 44,656；原来的最大值仍由并列的 \(U=44,666\) 托住。改写 \(B\) 只把 \(U\) 所在的一支 \(I=\max(D,U)\) 降到 44,616；原来的最大值仍由 \(X=44,666\) 托住。两处同时启用，两项分别为 44,656 和 44,616，最大值才降到 44,656，于是
+另一路比 \(X\) 少走一层，其余外部输入都不超过 3,242。只改 \(A\)，\(X\) 降到 44,656，\(U\) 仍为 44,666。只改 \(B\)，\(I=\max(D,U)\) 降到 44,616，\(X\) 仍为 44,666。两处同时改，较长的是 \(X\)，于是
 \[
 H(\mathrm{flt3})=9+44,656=44,665.
 \]
@@ -943,10 +1002,11 @@ H(\mathrm{flt3})=9+44,656=44,665.
 \[
 G(A)+G(B)=0<10=G(A,B)+G(\varnothing),
 \]
-已经违反次模不等式。若一个贪心算法只保留“立即降低高度”的改写，它会在第一步同时丢掉 \(A\) 与 \(B\)，从而永远看不到真正的 10 层收益。\textbf{在取最大值的系统里，两个并列的关键分支必须同时下降。}
+这违反了次模不等式。若每步只保留立即降低高度的改写，第一步就会同时丢掉 \(A,B\)，错过这 10 层收益。
 \end{keybox}
 
 \subsection{\texorpdfstring{\(A\) 与 \(B\)}{A 与 B} 各改了什么}
+\label{sec:ab}
 
 \paragraph{\(A\)：立方因子见证的引入。}
 在 \texttt{ezcubefactornz} 中，最迟到来的前提是 \(P\to R\)；它要把迟到前提接入一个见证引入规则。原来用 \texttt{rspcedvdw}，迟到前提还要走 11 层；用 \texttt{adantl} 把 \(P\) 移到代入前提的左侧后，可以改用 \texttt{rspcedvd}，这一步的距离降到 1。条件是 \(x\) 与 \(P\) 的变量相异，现场代入满足。因此 \(X\) 下降 10 层。
@@ -961,6 +1021,7 @@ G(A)+G(B)=0<10=G(A,B)+G(\varnothing),
 这里 \(A,B\) 只是这篇札记给两处具体局部改写的代号，不是对所有证明普遍适用的两个算子。
 
 \subsection{一行 \texorpdfstring{\texttt{sylc}}{sylc} 改写：大幅降低高度，几乎不动字节}
+\label{sec:sylc}
 
 札记 13 还发现，一行定理改写能改变大量证明的高度比较结果。\texttt{sylc} 把三个蕴含接成结论：按必要假设的原次序写为
 \[
@@ -999,7 +1060,9 @@ W_{\mathrm{old}}(T)-W_{\mathrm{new}}(T)=36\,N(T), \tag{8.3}
 \]
 其中 \(N(T)\) 是 \(T\) 展开中 \texttt{sylc} 的出现次数；在 48,614 条逻辑定理上逐条成立，43,839 条的展开总量减少。对 flt3，展开总量只降约 \(4.20\cdot10^{-17}\)，而高度降 5.62%。这说明“最深路径更浅”不意味着“总工作量大幅减少”——两者是完全不同的测量。
 
-\subsection{首次下降的布尔微积分}
+\subsection{首次下降的布尔微积分（第二遍再读）}
+
+\noindent 初读可跳到\hyperref[sec:workflow]{§9}。第二遍先遮住 §8.1 表格的高度列，只填“降了没有”。两项改写是否启用分别记成 \(a,b\in\{0,1\}\)，四行的答案是 \(0,0,0,1\)，恰好是 \(a\wedge b\)。现在把这张小表推广到任意多个分支。
 
 为了在有限族中判断“哪些改写能让高度首次严格下降”，记
 \[
@@ -1030,7 +1093,7 @@ d_{\max_{i\in I}f_i}=\bigwedge_{i\in J}d_{f_i}, \tag{8.4}
 
 唯一的非单项极小集就是 \(\{A,B\}\)，出现在 flt3sum、flt3z 和 flt3。这里的“首次严格下降”相对于札记 11 的基线；不能据此说所有收益可以相加。
 
-\subsection{一个覆盖 385 个开关的精确公式}
+\subsection{覆盖 385 个开关的精确公式（第二遍再读）}
 
 在札记 12 的 383 个旧证明替换之外再加上 \(A\) 和 \texttt{sylc} 一行，共 385 个二元开关。札记 13 用一个约简决策图和一个独立的上下界传播算法覆盖全部组合；约简后的决策图依赖九个变量：
 \[
@@ -1053,6 +1116,9 @@ H_1&=42,263-M_1-132\ell-b(11+17n),
 M_0=45u+132v+47w+41r,\qquad
 M_1=27u+132v+47w+91r.
 \]
+\noindent\textbf{先还原刚才的四行。}\quad
+只让 \(a,b\) 变化，其余开关全关。(8.5) 变成 \(H_0=44{,}675-10ab\)。§8.4 的 \(a\wedge b\) 回答“降不降”，这里的 \(10ab\) 回答“降多少”。再打开 \(\ell\)，高度变成 \(44{,}625\)，此时再动 \(a,b\) 都没有收益。
+
 最小值 41,806 恰在除 \(a\) 外的八个变量全取 1 时取得；\(a\) 与其余 376 个开关可任意，因此有 \(2^{377}\) 组取到最小值。这个公式同时解释了为什么较早的改写会让协同消失：\(c=1\) 时 \(a\) 从公式中消失——启用 \texttt{sylc} 之后，立方因子分支 \(X\) 不再决定最大高度，而 \(n\) 开始起作用。
 
 决策图方法把 385 个开关压缩到 260 个内部节点，依赖九个变量，产生 115 个不同高度；另一种上下界方法固定这九个变量的全部 \(2^9=512\) 种取值，逐处对自由选择取上下界。两个算法逐行吻合。结论限于这 385 项备选改写，不是所有可能证明的全局最优。
@@ -1073,6 +1139,7 @@ H_M=\max\{7,\ x+1,\ y+4,\ z+6\}.
 \end{keybox}
 
 \section{从想法到可核验改写：工作流与边界}
+\label{sec:workflow}
 
 \subsection{一条可重复的工作流}
 

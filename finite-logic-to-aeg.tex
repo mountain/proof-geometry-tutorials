@@ -109,8 +109,8 @@
 
 \medskip
 \noindent\textbf{继续读}\quad
-想看反例如何少走五步，转到\hyperref[sec:grid]{§9}。
-想研究如何一致地选见证，从\hyperref[sec:quant]{§6}接到\href{proof-width.pdf}{卷三}。
+从\hyperref[guide:local]{§§8--11 符号表}出发，到\hyperref[ex:marks]{§9}看反例怎样少走五步。
+把\hyperref[sec:stab]{§6.3}与\href{proof-width.pdf#section.3}{卷三 §3}对读，看如何一致地选见证。
 
 \newpage
 \pagestyle{plain}
@@ -487,16 +487,18 @@ I_2=T\vee(\neg F\wedge X) \tag{4.4}
 \draw[go,deepteal] (f) -- node[below,sloped]{添 \(e\)} (e);
 \end{tikzpicture}
 \end{center}
-只看添 \(e\) 的那一步。上路的世界总数从 3 变到 4，下路从 4 变到 5。两次增长倍率取对数，相差
+把每一步的\textbf{总质量增长倍率取对数}，记作这一步的贡献（credit）。取对数的好处是两步的贡献可以直接相加。两条路的总贡献都是 \(\log(5/3)\)。
+
+现在只给添 \(e\) 的那一步算账。上路从 3 个世界增到 4 个，下路从 4 个增到 5 个。同样添一个世界，放在前面多得了
 \[
  \log(4/3)-\log(5/4)=\log(16/15).
 \]
-先记住这个数。下面把它从面积积分中再算一次。
+下面要解释，为什么这份差额恰好等于两条路围出的双曲面积。
 \end{examplebox}
 
 \subsection{条件真值比例与仿射变换}
 
-设当前已处理区域的总质量为 \(m\)，其中命题为真的比例为 \(v\)。现在把一块质量为 \(h\) 的新区域加进来。若新块被强制为真（析取），新比例为
+设当前已处理区域的总质量为 \(m\)，其中命题为真的比例为 \(v\)。现在把一块质量为 \(h>0\) 的新区域加进来。若新块被强制为真（析取），新比例为
 \[
 \frac{mv+h}{m+h};\]
 若新块被强制为假（合取），新比例为
@@ -511,13 +513,13 @@ q=\frac{m}{m+h}\in(0,1),
 \mathcal O_q(v)=1-q+qv,\qquad
 \mathcal A_q(v)=qv. \tag{4.5}
 \]
-注意 \(q\) 是“旧部分占新总体的比例”，每一步都按\textbf{当时的范围}重算。
+每一步用当时的总质量重算 \(q\)。旧部分占新总体的 \(q\)，这一步的贡献便是 \(\log((m+h)/m)=-\log q\)。
 
-把比例写成仿射坐标
+为了同时保留分子和分母，令 \(y=m\) 记录总质量，\(-x=mv\) 记录其中为真的质量。读出比例只需作一次除法
 \[
 v=-\frac{x}{y},\qquad y>0.
 \]
-对更一般的仿射变换 \(v\mapsto b+qv\)，取 \(y'=y/q\)、\(x'=x-by/q\)，则
+对更一般的仿射变换 \(v\mapsto b+qv\)（\(q>0\)），取 \(y'=y/q\)、\(x'=x-by/q\)，则
 \[
 -\frac{x'}{y'}=b+q\Bigl(-\frac{x}{y}\Bigr).
 \]
@@ -540,13 +542,23 @@ x=-uv_0-p,\qquad y=u+p+r,\qquad
 
 \subsection{两条路径之间的双曲面积}
 
-以 \(p,r\) 为已经添回的必真、必假质量。作坐标变换 \(\xi=x+y/2\)，得到映射
+记 \(u=\mu(U)>0,\ t=\mu(T),\ f=\mu(F)\)。横轴 \(p\) 记已添的必真质量，纵轴 \(r\) 记已添的必假质量。先添 \(T\) 走矩形的底边、右边，先添 \(F\) 走左边、顶边。
+
+\begin{keybox}[从一小步看出面积元]
+沿底边走一小步 \(dp\)，总质量的对数增加率为 \(1/(u+p)\)。若推迟到顶边，增加率降为 \(1/(u+p+f)\)。把这次下降分摊到每一小段 \(dr\)，用一次求导就能看出
+\[
+  -\frac{\partial}{\partial r}\frac{1}{u+p+r}=\frac{1}{(u+p+r)^2}.
+\]
+因此每小格 \(dp\,dr\) 分到的贡献差，正好按总质量的平方倒数加权。接下来只需认出，这是哪个平面上的面积元。初读也可先到\hyperref[sec:credit]{§4.5}核对两步的账。
+\end{keybox}
+
+由 (4.7) 作坐标变换 \(\xi=x+y/2\)，得到
 \[
 (p,r)\longmapsto(\xi,y),\qquad
 \xi=\frac12\left(u(1-2v_0)-p+r\right),\qquad y=u+p+r
 \tag{4.8}
 \]
-它把参数矩形送到上半平面。这里在 \((\xi,y)\) 坐标上取双曲度量
+它把参数矩形送到上半平面中的平行四边形。在 \((\xi,y)\) 坐标上取双曲度量
 \[
 g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
 \]
@@ -588,13 +600,9 @@ g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
 定理 \ref{thm:area} 用到了 \(T\cap F=\varnothing\)。若两块交叠，最后合取的一路在交叠处答假，最后析取的一路答真。两个终点的距离恰为交叠的总质量。
 \end{examplebox}
 
-\subsection{面积到底量了什么}
+\subsection{面积到底量了什么}\label{sec:credit}
 
-把每一步的质量倍率 \(m_{\text{后}}/m_{\text{前}}=1/q\) 取对数，记
-\[
-\text{credit}=-\log q.
-\]
-沿整条路求和，各步的增长倍率相乘，得到 \(\log((u+t+f)/u)\)，与次序无关。若只看添必真块这一步，先添和后添的贡献之差为
+回到 §4.2 的两条路。沿途各步的贡献 \(-\log q\) 加起来，都是 \(\log((u+t+f)/u)\)。只看添必真块这一步，先添比后添多得
 \[
  \log\frac{u+t}{u}-\log\frac{u+t+f}{u+f}=\mathcal A .
 \]
@@ -612,8 +620,10 @@ g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
 \end{keybox}
 
 \begin{remark}[度量是选择]
-由 credit 的差只能自然确定一个面积元，不能唯一确定长度。上半平面的双曲度量是一个自然的选择；论文也明确说这里的仿射输送不需要是双曲等距变换。因此不要把“面积”误解为“证明路径的内禀长度”，它先是一个由 credit 的微分形式确定的量。
+贡献差确定了面积元。许多度量能给出同样的面积元，因此还不能据此算出唯一的路径长度。这里选择上半平面的双曲度量，仿射输送也不必是等距变换。
 \end{remark}
+
+\noindent\textbf{初读路线}\quad 下一站是\hyperref[sec:obs]{§7}。换一个问题：一次只许问一列，两次能同时读出哪几列？
 
 \section{连接词作为输送算子}
 
@@ -777,6 +787,7 @@ R(x,y)\iff x=y.
 前一句的见证 \(y\) 可以随 \(x\) 移动，后一句要求一条横线同时见证所有列。这个差别在图中立即能读出来，也是第 10 节“闭路各自有不动点不等于有共同不动点”的有限逻辑雏形。
 
 \subsection{见证的等变选择：轨道公式}
+\label{sec:stab}
 
 有限逻辑中，“每个 \(x\) 有见证”只是一个对于每个点的存在命题。若一个群 \(G\) 作用在底集 \(X\) 上，并且每个点还有见证纤维 \(W_x\)，问题就会变成：能不能选一个函数 \(s(x)\in W_x\)，使它与群的搬运相容？形式化如下。
 
@@ -829,9 +840,11 @@ s(hx)=h w_x.
 上述计算给出六个元素的不动点数 \(1,1,1,2,2,5\)（按大小排列）。进一步的分类结论是，五个候选构成这类“每个群元素都有不动点、全群没有共同不动点”的最小有限例子；去掉不忠实的核并重命名后，唯一可能就是 \(S_3\) 在 \(V\sqcup O\) 上的作用。一个更细的计数事实是：\(2V\sqcup O\) 与 \(S_3\sqcup 2\cdot\mathbf 1\) 的元素个数同为 8，每个元素的不动点数也相同，但整个群的不动点数分别为 0 和 2；只知道逐元素计数也挡不住这种歧义。
 \end{example}
 
+\noindent\textbf{初读路线}\quad 带着这五个候选接读\href{proof-width.pdf#section.1}{卷三 §1}，想一想记忆为什么要保留稳定子。
+
 \subsection{从有限到无限：两个必须记住的警告}\label{sec:infinity}
 
-这一小节是供第二遍阅读的“视野”，不依赖它的细节也能读懂后面的几何部分。
+以下两点留到第二遍。
 
 \paragraph{零权世界不能删。}
 把可数句子的布尔代数取商后，可以枚举非零元素（若只有有限多个，循环重复），给每个非零元选一个含它的超滤子，并以 \(2^{-j}\) 加权，得到一个严格正的有限可加概率。所有区间仍由同样的“介于”公式给出。但极限处会出现概率为零的世界。例如只用等号的纯集合理论：\(\sigma_k\) 表示“至少有 \(k\) 个不同元素”，有限大小 \(n\) 的集合给出同一个模型类的一列，而无限纯集的句子集是它们的极限。若给第 \(n\) 个有限结构权重 \(2^{-n}\)、无限结构权重 0，则 \(d(\sigma_k,\bot)\to0\)，而交集 \(\bigcap_k\sigma_k\) 仍由一个零权世界实现。于是“距离趋于零”和“没有反例”不是一回事。在有限正权空间中，非空事件有统一的正测度下界；在无限情形，零权世界仍可能在闭包的拓扑中承担不可删除的逻辑信息。这就是“只凭概率为零不能抹掉逻辑必需条件”的精确来源。
@@ -920,11 +933,56 @@ T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
 \end{center}
 在右图中选一个小面，例如 \(P,Q,T_0\)。问 \(P,Q\) 两次即可把这三列同时写在叶上。右图把环填满了，外面的三个顶点仍然不能由同一棵两问树读出。这两句话可以同时为真。
 
+\begin{keybox}[从观察转到证明]
+能在每个小面上回答问题，为什么还不能把外圈三个答案一起读出？试着数一数三列同时给出了几种不同的行，两问树最多有几个叶子。
+
+沿初读路线，接下来翻到\href{metamath-and-practice.pdf#section.2}{卷二 §2}，看核验器怎样逐字读一份证明。若要顺着几何这条线走，先看\hyperref[guide:local]{下一页的符号表}。
+\end{keybox}
 
 
+
+\clearpage
 \part{算术表达式几何、Cayley 模型与算术}
+\phantomsection\label{guide:local}
+\addcontentsline{toc}{section}{§§8--11 符号表：凭一个读数能认出一个点吗？}
+{\noindent\Large\bfseries\color{deepblue}§§8--11 符号表：凭一个读数能认出一个点吗？\par}
+\medskip
+五世界中，知道错了 \(1/5\)，还得回表里找出错的是 \(c\)。到这里也做一次同样的辨认。先看表的右栏，遇到公式再回来看左栏。
+
+\medskip
+\begingroup
+\renewcommand{\arraystretch}{1.53}
+\noindent\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+记号 & 在本段里做什么 \\
+\midrule
+\multicolumn{2}{@{}l}{\hyperref[sec:cayley]{\textbf{§8 \quad 读数相同，怎样分清两个点？}}}\\
+\(\tau=x+iy,\ a(\tau)=-x/y\) & §4 的比例公式仍能用，但在整个上半平面上，读数可以超出 \([0,1]\)。\\
+\(J,T,\ \Gamma_4=\langle J,T\rangle\) & 用 \(J\) 做负倒数，用 \(T\) 平移 \(\sqrt2\)。把它们和逆变换接起来，就能在轨道上走动。\\
+\(U=JT,\ \eps=(-1+i)/\sqrt2\) & \(U\) 固定 \(\eps\)。从邻点 \(J\eps\) 出发，反复用 \(U\)，依次读到 \(-1,3,7,3\)。\\
+\(P(\tau),\ \calL\) & 连读三次，算出坐标 \((H,X,Y)\)。轨道上的点恰好给出双曲面 \(H^2-X^2-Y^2=1,\ H>0\) 上的全部整数点。\\
+\midrule
+\multicolumn{2}{@{}l}{\hyperref[sec:grid]{\textbf{§9 \quad 同样多的成立格，能认出同一个反例吗？}}}\\
+\(\eta=e^{\pi i/3},\ \Lambda_E=\mathbb Z[\eta]\) & 沿 \(1,\eta\) 两个方向走整数步，得到三角格。\\
+\(\alpha=h+k\eta,\ N=h^2+hk+k^2\) & 把前件的假数 \(h\) 和后件的真数 \(k\) 写成一个格点。两列真值数相等时，\(h+k=n\)，范数 \(N\) 恰好数出成立格。\\
+\(\Lambda_E/\alpha\Lambda_E\) & 在 \(h+k=n\) 时，用 \(\alpha\) 的倍数作周期，合并同余的点。要找 \(c\) 是否落进失败区，还得看标记和原坐标。\\
+\midrule
+\multicolumn{2}{@{}l}{\hyperref[sec:lift]{\textbf{§10 \quad 方向绕一圈能否复原？}}\quad
+\hyperref[sec:boundary-group]{\textbf{§11 \quad 换一套步子能走到哪儿？}}}\\
+\(E,L,J\) & 给三个方向选的名字。此处 \(J\) 是路径字母，与 §8 的负倒数分开读。检验一条证明还要查栈高和公式匹配。\\
+\(R_E(z)=-1/(z+1)\) & 让格点乘 \(\eta\)，看斜率 \(z=h/k\) 怎样变。\\
+\(PSL_2,\ PGL_2\) & 在有限射影直线上比较可达变换。生成的群相同，走到目标的最少步数仍可能不同。\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\medskip
+\noindent\textbf{只走一小段}\quad
+用\hyperref[ex:two-threes]{§8 的两个 3} 算一次坐标，再看\hyperref[ex:marks]{§9 的两幅图}，在各有 19 个成立格的方阵中找出 \(c\)。想先看三卷怎样相接，可直接读\hyperref[sec:bigpicture]{§12}。
+\clearpage
 
 \section{从真假比例到上半平面：Cayley 模型与 \texorpdfstring{\(\Gamma_4\)}{Gamma4}}
+\label{sec:cayley}
 
 \subsection{同一个赋值：\texorpdfstring{\(a=-x/y\)}{a=-x/y}}
 
@@ -998,7 +1056,7 @@ Cayley 论文的主要定理是：
 \[
 P(\Gamma_4\eps)=\calL. \tag{8.7}
 \]
-而且两点距离达到可能的最小值，当且仅当其 Lorentz 配对为 3；这些最小边构成一棵四正则树。换句话说，\(\{\infty,4\}\) 的四叉树、Hecke 群的轨道和整数 Lorentz 格是同一个对象的三张脸。自由生成元可取
+而且两个不同格点之间的距离达到可能的最小值，当且仅当其 Lorentz 配对为 3；这些最小边构成一棵四正则树。换句话说，\(\{\infty,4\}\) 的四叉树、Hecke 群的轨道和整数 Lorentz 格是同一个对象的三张脸。自由生成元可取
 \[
 A=JU^2,\qquad B=U^{-1}AU,
 \]
@@ -1022,6 +1080,19 @@ Cayley 论文还给了两个展示“局部数值不能决定历史”的定理�
 \]
 因此纤维大小就是 \(N_m\) 的正因子个数：例如 \(m=3\) 时 \(N_3=5\)，有两个因子 \(1,5\)，于是两个不同的点都读出 \(3\)。这与第 2 节“距离只给反例的总权重，不给反例的名字”的主题相呼应：这里连一个值都不决定点，必须知道高度/因子或历史。
 
+\begin{examplebox}[遮住后两次读数，再试着认点]
+\phantomsection\label{ex:two-threes}\hypertarget{two-threes}{}
+把 (8.4) 的四个读数首尾相接。从第一个 \(3\) 开始，读到 \(3,7,3\)。从第二个 \(3\) 开始，读到 \(3,-1,3\)。代入 (8.5)：
+\[
+\begin{array}{c|c|c}
+ \tau & (a_0,a_1,a_2)&P(\tau)=(H,X,Y)\\\hline
+ UJ\eps &(3,7,3)&(3,-2,-2)\\
+ U^3J\eps &(3,-1,3)&(3,2,2)
+\end{array}
+\]
+第二眼就能分清。两点的 Lorentz 配对为  \(HH'-XX'-YY'=9+4+4=17\)。
+\end{examplebox}
+
 另一个结果是：若 \(\Gamma_4\eps\) 上两个不同点的读数相同，则它们的 Lorentz 配对至少为 17，并且这个下界可以达到（\(m=3,u=1,5\)）。这提示“重复读数是真实的几何现象，不是坐标选择造成的假象”。
 
 \begin{remark}[不要把 \(\Gamma_4\) 与 \(\Gamma(4)\) 混为一谈]
@@ -1033,7 +1104,7 @@ Cayley 论文还给了两个展示“局部数值不能决定历史”的定理�
 
 \subsection{从两列真值到一个 Eisenstein 整数}
 
-回到 \(n\) 个等权世界组成的集合 \(\Omega\)。取两个非恒定真值列 \(A,B\)，令
+\hyperref[guide:local]{回看符号表}。\quad 回到 \(n\) 个等权世界组成的集合 \(\Omega\)。取两个非恒定真值列 \(A,B\)，令
 \[
 h=|\Omega\setminus A|,\qquad k=|B|,\qquad 0<h,k<n.
 \]
@@ -1149,7 +1220,7 @@ A\models B
 =\frac{1}{n^2}\sum_{w\in\Omega}\bigl(i(w)+j(w)-\ell(i(w),j(w))\bigr).
 \tag{9.10}
 \]
-在五世界 \(P,Q\) 例中，横轴依次取 \(a,b,d,c,e\)，纵轴自下而上取 \(b,e,a,c,d\)。唯一的反例 \(c\) 的格是 \((3,3)\)，其绕路量为 \(6-1=5\)，于是
+\phantomsection\label{ex:marks}\hypertarget{marked-grids}{}在五世界 \(P,Q\) 例中，横轴依次取 \(a,b,d,c,e\)，纵轴自下而上取 \(b,e,a,c,d\)。唯一的反例 \(c\) 的格是 \((3,3)\)，其绕路量为 \(6-1=5\)，于是
 \[
 \frac{d(P,Q)}2=\frac5{25}=\frac15=e(P,Q).
 \]
@@ -1309,7 +1380,7 @@ K_t(x,y)\neq\varnothing
 \begin{examplebox}[把一次合并放在栈上看]
 只看 \(J\) 的传递分支。给两个叶子分别提供 \(A\leftrightarrow B\) 和 \(B\leftrightarrow C\) 的已证见证。依次压入两张表再合并，栈高为 \(1,2,1\)。合并时两表通过中项 \(B\) 相接，留下 \(A\leftrightarrow C\)。
 
-若第二张表只提供 \((B\wedge B)\leftrightarrow C\)，高度依然是 \(1,2,1\)，却少了一份把 \(B\) 接到 \(B\wedge B\) 的见证。到\href{metamath-and-practice.pdf}{卷二 §3.2}，可对照 \texttt{bitri} 的匹配条件。本例只演示关系复合，叶子的可用性由输入给定。
+若第二张表只提供 \((B\wedge B)\leftrightarrow C\)，高度依然是 \(1,2,1\)，却少了一份把 \(B\) 接到 \(B\wedge B\) 的见证。到\href{metamath-and-practice.pdf#subsection.3.2}{卷二 §3.2}，可对照 \texttt{bitri} 的匹配条件。本例只演示关系复合，叶子的可用性由输入给定。
 \end{examplebox}
 
 \begin{cautionbox}[三条不能跳过的界线]

@@ -39,6 +39,30 @@ def geometry():
     print('Boolean interval and error identities: 32^3 triples OK')
 
 
+def repeated_reading():
+    # Volume I, §8. In z = tau/sqrt(2), J is -1/(2z) and T is z+1.
+    def j(x, y):
+        den = 2*(x*x + y*y)
+        return -x/den, y/den
+
+    start = j(F(-1, 2), F(1, 2))
+    x, y = start
+    readings = []
+    for _ in range(4):
+        readings.append(-x/y)
+        x, y = j(x + 1, y)
+    assert (x, y) == start and readings == [-1, 3, 7, 3]
+
+    def point(i):
+        a, b, c = (readings[(i+t) % 4] for t in range(3))
+        return (a+c)/2, (c-b)/2, (a-b)/2
+
+    u, v = point(1), point(3)
+    assert (u, v) == ((3, -2, -2), (3, 2, 2))
+    assert u[0]*v[0] - u[1]*v[1] - u[2]*v[2] == 17
+    print("Two readings of 3: distinct Lorentz points, pairing 17")
+
+
 def grid(n,h,k):
     # Smith coordinates are unnecessary. adj([u v]) * x modulo det([u v])
     # has exactly the period lattice as kernel. A BFS gives the true distances.
@@ -220,6 +244,7 @@ def formula_checks():
             r"\log\frac{(u+t)(u+f)}{u(u+t+f)}", r"\log(16/15)", r"\log(4/3)",
             r"(i,j)\in D \iff i<h\ \text{或}\ j<k",
             r"e(A,B)=\frac{\#\{w:\delta_w>0\}}{n}",
+            r"UJ\eps &(3,7,3)&(3,-2,-2)", r"U^3J\eps &(3,-1,3)&(3,2,2)",
             r"R_E=T^{-1}JT^{(p-1)/2}J"]),
         ("metamath-and-practice", [
             r"\mathcal G&=EB_n\to B_0", r"B_n&=C_n\to R",
@@ -227,11 +252,13 @@ def formula_checks():
             r"H_0&=44,675-M_0-50\ell-10ab(1-\ell)",
             r"H_1&=42,263-M_1-132\ell-b(11+17n)",
             r"M_0=45u+132v+47w+41r", r"M_1=27u+132v+47w+91r",
+            r"H_0=44{,}675-10ab", r"44{,}625",
             r"H(\mathrm{flt3})=9+\max\{D,U,X\}"]),
         ("proof-width", [
             r"(R_k)=(1,b,n,1,1)", r"(U_k)=(1,b,n,2,1)",
             r"b=\binom n2", r"C_{\mathrm{all}}=2+b+2n",
             r"[P_m:F_k]=\prod_{i\le k}[H_i:H_i\cap F_i]",
+            r"R_2^{\mathrm{world}}=p^2", r"\Delta_2=p", r"D_2=p",
             r"\pi\circ s=\mathrm{id}"])]:
         source = (BASE.parent / (name + ".tex")).read_text(encoding="utf-8")
         for fragment in snippets:
@@ -256,6 +283,8 @@ def heights():
     for u,v,w,r,l,n,x,y,c in product(range(2),repeat=9):
         h0=44675-(45*u+132*v+47*w+41*r)-50*l-10*x*y*(1-l)
         h1=42263-(27*u+132*v+47*w+91*r)-132*l-y*(11+17*n)
+        if not any((u, v, w, r, n, c)):
+            assert h0 == (44625 if l else 9 + max(44666-10*x, 44666-50*y))
         h=h1 if c else h0
         b[h]+=1
         assert (h==41806)==all((u,v,w,r,l,n,y,c))
@@ -364,9 +393,52 @@ def report_or_defer():
     print('Report or defer (5,3): 32 policies, sum of separate minima 5, joint minimum 7')
 
 
+def paper_slip():
+    # Volume III, §8.2. Count actual continuations, not just partial sums.
+    def residual_count(words):
+        suffixes = {}
+        for word in words:
+            suffixes.setdefault(word[:2], set()).add(word[2:])
+        return len({frozenset(group) for group in suffixes.values()})
+
+    for p in (2, 3, 5):
+        values = range(p)
+        worlds = set(product(values, repeat=2))
+        words = {(x, y, x, y) for x, y in worlds}
+        assert residual_count(words) == p*p
+        # For any fixed third read, different reports need different states.
+        assert all({w[3] for w in words if w[2] == x} == set(values) for x in values)
+        assert all(w[1] == w[3] for w in words)  # storing y suffices
+
+        # Represent a character by the numerator coefficients modulo p.
+        def readable(a, b, axis):
+            seen = {}
+            for x, y in worlds:
+                key = (x, y)[axis]
+                test = (a*x + b*y) % p
+                if seen.setdefault(key, test) != test:
+                    return False
+            return True
+
+        X, Y = ({u for u in worlds if readable(*u, axis)} for axis in (0, 1))
+        assert X == {(a, 0) for a in values} and Y == {(0, b) for b in values}
+        # Reverse steps 4,3 | 2,1. Enumerate all words first, then choose z3.
+        legal = {word for word in product(Y, X, Y, X)
+                 if all(sum(axis) % p == 0 for axis in zip(*word))}
+        assert residual_count(legal) == p*p
+        assert all(u4[1] == -z2[1] % p for u4, z3, z2, z1 in legal)
+        # Every possible z3 leaves exactly the same obligation in y.
+        for u4, z3 in product(Y, X):
+            assert {w[2] for w in legal if w[:2] == (u4, z3)} == {(0, -u4[1] % p)}
+        strategy = {((0, b), (0, 0), (0, -b % p), (0, 0)) for b in values}
+        assert strategy <= legal and residual_count(strategy) == p
+        print(f"Paper slip mod {p}: forward/reverse residuals {p*p}, answer/strategy {p}")
+
+
 if __name__=='__main__':
     formula_checks()
     geometry()
+    repeated_reading()
     lattice_and_directions()
     grids_and_marks()
     witnesses()
@@ -376,4 +448,5 @@ if __name__=='__main__':
     subgroup_example()
     profile_pair()
     report_or_defer()
+    paper_slip()
     print('All example checks passed.')
