@@ -77,9 +77,12 @@
 \date{2026 年 12 月}
 
 \hypersetup{filecolor=deepteal}
+\newcommand{\VolumeName}{卷二}
+\newcommand{\AnswerPage}{\VolumeName 第 \pageref*{sec:answers} 页}
+\ifdefined\BookOffset\input{tools/bound.tex}\fi
 \begin{document}
 \maketitle
-\thispagestyle{empty}
+\ifdefined\BookOffset\thispagestyle{plain}\else\thispagestyle{empty}\fi
 
 \begin{quotebox}[五个标签，哪一行能通过？]
 目标是证明 \(q\to(p\to q)\) 是一个合式公式。读到 \texttt{wp} 就把 \(p\) 放上栈，读到 \texttt{wq} 就放上 \(q\)。读到 \texttt{w2} 时，取出栈顶两项，把较早的一项放在箭头左边，较晚的一项放在右边，再把新公式压回去。
@@ -96,7 +99,7 @@
 \noindent\textbf{第一次读}\quad
 \hyperref[sec:mini]{§2 看小数据库}\enspace
 \(\longrightarrow\)\enspace\hyperref[sec:stack]{§3 算五步栈}\enspace
-\(\longrightarrow\)\enspace\hyperref[sec:joint]{§8.1 找出并列最长的两支}。
+\(\longrightarrow\)\enspace\hyperref[sec:joint]{§8.1 比较两支}。背景介绍\hyperref[sec:intro]{§1} 选读。
 
 \medskip
 \noindent\textbf{继续读}\quad
@@ -126,7 +129,7 @@
 \subsection*{阅读路线}
 
 \begin{itemize}[leftmargin=1.6em,itemsep=0.15em]
-  \item 第一次接触 Metamath：读第 1--3 章，并在纸上手算第 3 章的 \texttt{wnew} 证明。
+  \item 初读按\hyperref[sec:mini]{§§2--3}、\hyperref[sec:joint]{§8.1} 的顺序，手算 \texttt{wnew} 的五步栈，再算两支的最大值。想先了解 Metamath 的用途，可加读\hyperref[sec:intro]{§1}。
   \item 熟悉语法的读者可从第 4 章的轨道公式读起。符号 \(T,X,K,M,B,H\) 可随时回查下方的表。
   \item 想核算改写收益，可先看第 8 章的两条并列最长路径，再读第 7 章的引理成本和第 9 章的工作流。
 \end{itemize}
@@ -163,6 +166,7 @@
 \part{Metamath 导引}
 
 \section{Metamath 是什么，不是什么}
+\label{sec:intro}
 
 \subsection{一个核验器，不是定理证明器}
 
@@ -1018,7 +1022,7 @@ G(A)+G(B)=0<10=G(A,B)+G(\varnothing),
 合计解码操作从 994 次降到 991 次；统一编码与换行后，两段文件从 2,563 字节降到 2,556 字节。但札记 11 原文件这两段本来只有 2,549 字节，所以按实际文件比较反而增加 7 字节。协同是在 \textbf{高度} 这个指标上；它不是文件字节的免费午餐。
 \end{cautionbox}
 
-这里 \(A,B\) 只是这篇札记给两处具体局部改写的代号，不是对所有证明普遍适用的两个算子。
+这里的 \(A,B\) 只指札记中的两处具体改写。
 
 \subsection{一行 \texorpdfstring{\texttt{sylc}}{sylc} 改写：大幅降低高度，几乎不动字节}
 \label{sec:sylc}
@@ -1052,13 +1056,13 @@ H_{\mathrm{new}}&=\max\{6,\ x+3,\ y+1,\ z+5\}.
 \end{tabular}
 \end{table}
 
-在原来 48,614 条逻辑定理中，42,557 条高度下降，6,057 条不变；逐条可达的逻辑公理和定义集合全部保持不变。可见\textbf{高度、字节、解码操作数三者可以几乎不相关}：高度降了 2,571 层，字节只少 3，操作数反而多 1。
+48,614 条逻辑定理中，42,557 条高度下降，6,057 条不变。逐条可达的逻辑公理和定义集合保持不变。注意，\texttt{flt3} 降了 2,571 层，全库却只少了 3 字节，解码操作还多了 1 次。
 
-札记 13 还进一步计了完全展开后各深度的公理应用总数 \(W(T)\)。它得到
+把证明完全展开，记各深度的公理应用总数为 \(W(T)\)。札记 13 给出
 \[
 W_{\mathrm{old}}(T)-W_{\mathrm{new}}(T)=36\,N(T), \tag{8.3}
 \]
-其中 \(N(T)\) 是 \(T\) 展开中 \texttt{sylc} 的出现次数；在 48,614 条逻辑定理上逐条成立，43,839 条的展开总量减少。对 flt3，展开总量只降约 \(4.20\cdot10^{-17}\)，而高度降 5.62%。这说明“最深路径更浅”不意味着“总工作量大幅减少”——两者是完全不同的测量。
+其中 \(N(T)\) 是展开后 \texttt{sylc} 的出现次数。等式对全部 48,614 条定理成立，43,839 条的展开总量减少。\texttt{flt3} 的展开总量只降约 \(4.20\cdot10^{-17}\)，而高度降 5.62\%。这说明“最深路径更浅”不意味着“总工作量大幅减少”——两者是完全不同的测量。
 
 \subsection{首次下降的布尔微积分（第二遍再读）}
 
@@ -1244,7 +1248,7 @@ B_n&=C_n\to R,\qquad B_0=P\to R.
 
 \clearpage
 \section{自检练习}\label{sec:practice}
-\noindent 做完一组后，可到第 \pageref{sec:answers} 页的\hyperref[sec:answers]{参考解答}核对。
+\noindent 做完一组后，可到\hyperref[sec:answers]{\AnswerPage}的\hyperref[sec:answers]{参考解答}核对。
 
 \begin{exercisebox}[先算一遍，再看对应章节]
 \begin{enumerate}[label=\arabic*.,leftmargin=1.6em]

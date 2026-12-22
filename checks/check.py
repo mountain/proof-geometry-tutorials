@@ -6,6 +6,7 @@ from itertools import combinations, permutations, product
 from math import isclose, log
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import re
 import subprocess
 import sys
 
@@ -209,6 +210,9 @@ def lattice_and_directions():
                 return 0
             return p if x == p-1 else -pow(x+1, -1, p) % p
 
+        if p == 5:
+            assert r(3) == 1 and {shift(3, 1), shift(3, -1), j(3)} == {2, 4}
+            assert shift(shift(3, -1), -1) == 1
         assert all(r(x) == shift(j(shift(j(x), (p-1)//2)), -1) for x in points)
         generators = [tuple(shift(x, 1) for x in points), tuple(map(r, points))]
         for group in ("PSL", "PGL"):
@@ -236,6 +240,48 @@ def lattice_and_directions():
     print("Projective direction checks: p = 5, 7, 11, 13 OK")
 
 
+def second_reading():
+    # I §§8–10. Compare two heights, identify a marked cell and cycle directions.
+    assert [F(-x, y) for x, y in [(0, 1), (0, 2)]] == [0, 0]
+    # After translating by sqrt(2), compare the coefficients of sqrt(2).
+    assert [F(-1, y) for y in (1, 2)] == [-1, F(-1, 2)]
+    assert grid(2, 1, 1) == {(0, 0): 0, (0, 1): 0, (1, 0): 0, (1, 1): 2}
+    directions = [(1, 0)]
+    for _ in range(3):
+        h, k = directions[-1]
+        directions.append((-k % 2, (h + k) % 2))
+    assert directions == [(1, 0), (0, 1), (1, 1), (1, 0)]
+
+    # III §§6–7. Exhaust all 2^4 choices of the middle even addend.
+    A = range(4)
+    costs, symmetric = [], []
+    residuals = set()
+    for y in product((0, 2), repeat=4):
+        last = tuple(-(x+y[x]) % 4 for x in A)
+        residuals.update(last)
+        costs.append(len(set(last)))
+        if all(y[-x % 4] == -y[x] % 4 for x in A):
+            symmetric.append(len(set(last)))
+        if y == (0, 0, 2, 2):
+            assert last == (0, 3, 0, 3)
+    assert (min(costs), min(symmetric), len(residuals)) == (2, 3, 4)
+
+    # III §§8–10. Characters of the parity quotient, complements and formal inputs.
+    assert {j for j in A if all(j*x % 4 == j*(x+2) % 4 for x in A)} == {0, 2}
+    assert all((odd + odd) % 4 not in {0, odd} for odd in (1, 3))
+    # On two bits, addition is XOR. There is a unique decomposition in N + H.
+    assert Counter(n ^ h for n in (0, 2) for h in (0, 1)) == Counter(A)
+    def report(pair):
+        return pair[1]
+    for pair in product((0, 1), repeat=2):
+        if pair[0] == pair[1]:
+            assert report(pair) == pair[0]
+        for t in A:
+            moved = tuple((x+t) % 2 for x in pair)
+            assert report(moved) == (report(pair)+t) % 2
+    print("Second reading: two heights, 2x2 grid, direction cycle, mod 4 widths 2/3/4 OK")
+
+
 def formula_checks():
     # Selected inputs to the independent calculations below. This only guards
     # against transcription changes. It is not a general TeX parser.
@@ -245,10 +291,12 @@ def formula_checks():
             r"(i,j)\in D \iff i<h\ \text{或}\ j<k",
             r"e(A,B)=\frac{\#\{w:\delta_w>0\}}{n}",
             r"UJ\eps &(3,7,3)&(3,-2,-2)", r"U^3J\eps &(3,-1,3)&(3,2,2)",
+            r"(2,-1),(-1,2)", r"R_E(3)=-1/4=1",
             r"R_E=T^{-1}JT^{(p-1)/2}J"]),
         ("metamath-and-practice", [
             r"\mathcal G&=EB_n\to B_0", r"B_n&=C_n\to R",
             r"H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5",
+            r"5.62\%。这说明", "总工作量大幅减少",
             r"H_0&=44,675-M_0-50\ell-10ab(1-\ell)",
             r"H_1&=42,263-M_1-132\ell-b(11+17n)",
             r"M_0=45u+132v+47w+41r", r"M_1=27u+132v+47w+91r",
@@ -259,11 +307,19 @@ def formula_checks():
             r"b=\binom n2", r"C_{\mathrm{all}}=2+b+2n",
             r"[P_m:F_k]=\prod_{i\le k}[H_i:H_i\cap F_i]",
             r"R_2^{\mathrm{world}}=p^2", r"\Delta_2=p", r"D_2=p",
+            r"G_k^{\mathrm{conf}}", r"G_{k+1}^{\mathrm{conf}}", r"w_2=2,\ R_2=4",
             r"\pi\circ s=\mathrm{id}"])]:
         source = (BASE.parent / (name + ".tex")).read_text(encoding="utf-8")
+        # In TeX, a bare % silently removes everything to the end of the line.
+        for n, line in enumerate(source.splitlines(), 1):
+            if not line.lstrip().startswith("%"):
+                assert not re.search(r"\d\s*%", line), (name, n, "escape a printed percent")
+        if name == "proof-width":
+            assert r"\mathsf D_" not in source
         for fragment in snippets:
             assert fragment in source, (name, fragment)
 
+    assert round(100*(45771-43200)/45771, 2) == 5.62
     for u, v in product(range(-3, 4), repeat=2):
         a = complex(u, v*3**0.5)
         b = complex(u, -v*3**0.5)
@@ -445,6 +501,7 @@ if __name__=='__main__':
     metamath()
     heights()
     replay()
+    second_reading()
     subgroup_example()
     profile_pair()
     report_or_defer()

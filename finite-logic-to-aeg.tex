@@ -87,9 +87,12 @@
 \date{2026 年 12 月}
 
 \hypersetup{filecolor=deepteal}
+\newcommand{\VolumeName}{卷一}
+\newcommand{\AnswerPage}{\VolumeName 第 \pageref*{sec:answers} 页}
+\ifdefined\BookOffset\input{tools/bound.tex}\fi
 \begin{document}
 \maketitle
-\thispagestyle{empty}
+\ifdefined\BookOffset\thispagestyle{plain}\else\thispagestyle{empty}\fi
 
 \begin{quotebox}[从五个世界开始]
 设有五个等可能的世界 \(a,b,c,d,e\)。命题 \(P\) 在 \(c,e\) 为真，\(Q\) 在 \(b,e\) 为真。试着回答两个问题。
@@ -105,11 +108,11 @@
 \noindent\textbf{第一次读}\quad
 \hyperref[sec:truth]{§§1--4 距离与两条路}\enspace
 \(\longrightarrow\)\enspace\hyperref[sec:obs]{§7 两问能读出什么}\enspace
-\(\longrightarrow\)\enspace\hyperref[sec:practice]{练习 1--4}。
+\quad 选做\hyperref[sec:practice]{练习 1--4}。
 
 \medskip
 \noindent\textbf{继续读}\quad
-从\hyperref[guide:local]{§§8--11 符号表}出发，到\hyperref[ex:marks]{§9}看反例怎样少走五步。
+从\hyperref[guide:prep]{§§8--11 预备知识}出发，到\hyperref[ex:marks]{§9}看反例怎样少走五步。
 把\hyperref[sec:stab]{§6.3}与\href{proof-width.pdf#section.3}{卷三 §3}对读，看如何一致地选见证。
 
 \newpage
@@ -936,18 +939,69 @@ T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
 \begin{keybox}[从观察转到证明]
 能在每个小面上回答问题，为什么还不能把外圈三个答案一起读出？试着数一数三列同时给出了几种不同的行，两问树最多有几个叶子。
 
-沿初读路线，接下来翻到\href{metamath-and-practice.pdf#section.2}{卷二 §2}，看核验器怎样逐字读一份证明。若要顺着几何这条线走，先看\hyperref[guide:local]{下一页的符号表}。
+沿初读路线，接下来翻到\href{metamath-and-practice.pdf#section.2}{卷二 §2}，看核验器怎样逐字读一份证明。若要顺着几何这条线走，先看\hyperref[guide:prep]{下一页的四道手算题}。
 \end{keybox}
 
 
 
 \clearpage
 \part{算术表达式几何、Cayley 模型与算术}
-\phantomsection\label{guide:local}
+\phantomsection\label{guide:prep}
+\addcontentsline{toc}{section}{第二遍读 §§8--11：预备知识与四道手算题}
+{\noindent\Large\bfseries\color{deepblue}第二遍读 §§8--11：预备知识与四道手算题\par}
+\medskip
+先选一行，动笔做下面同一节的小题。左边的知识够用，就可以先读例子。遇到右边的内容，可以留个记号，回头再看证明。
+
+\medskip
+\begingroup
+\renewcommand{\arraystretch}{1.46}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+去正文 & 读懂例子需要 & 跟着推导还会用到 \\
+\midrule
+\hyperref[sec:cayley]{§8 读数} & 复数的实部、虚部和除法 & 偏导数、双曲度量和群的轨道 \\
+\hyperref[sec:grid]{§9 周期格} & 数有序对，在方格里走步 & 整数格、行列式、商群 \\
+\hyperref[sec:lift]{§10 方向} & 奇偶运算和三元素置换 & 分歧覆盖与亏格、关系的复合 \\
+\hyperref[sec:boundary-group]{§11 斜率} & 模素数的加法和乘法逆元 & 射影直线、矩阵的分式线性作用 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\bigskip
+\noindent\textbf{\color{deepteal}§8\quad 读数相同，平移以后呢？}\quad
+把 \(i\) 和 \(2i\) 代入 \(a(x+iy)=-x/y\)，两次都读到 0。把两点同时向右移 \(\sqrt2\)，先猜两个读数还会不会相等。
+\[
+ a(\sqrt2+i)=-\sqrt2,\qquad a(\sqrt2+2i)=-\sqrt2/2 .
+\]
+原来的读数没有告诉你高度 \(y\)。换一次位置，高度的差异就显出来了。这里取的是上半平面中的任意两个点。\hyperref[ex:two-threes]{§8.3} 再把取点范围收窄到同一条轨道。
+
+\medskip
+\noindent\textbf{\color{deepteal}§9\quad 四格中，哪一格能抄近路？}\quad
+取两个世界 \(a,b\)，前件只在 \(a\) 为真，后件只在 \(b\) 为真。横轴从左到右、纵轴从下到上都排 \(b,a\)，从 0 编号。四个有序对中，只有 \((a,a)\) 失败，它在格点 \((1,1)\)。
+
+此时 \(h=k=1\)。把两个周期 \((2,-1),(-1,2)\) 相加，恰好得到 \((1,1)\)。所以这格与原点同类，原来的两步缩成零步。留下三个成立格，正好是 \(1^2+1\cdot1+1^2=3\)。再看\hyperref[ex:marks]{五世界的两幅图}。
+
+\medskip
+\noindent\textbf{\color{deepteal}§10\quad 三个方向，几步归位？}\quad
+只用 \(\eta^2=\eta-1\)，并把系数按奇偶化简。从 \(1\) 出发，每次乘一次 \(\eta\)，试着填出第三个位置。
+\[
+ 1\ \longmapsto\ \eta\ \longmapsto\ 1+\eta\ \longmapsto\ 1 .
+\]
+第二步用到 \(-1\equiv1\pmod2\)，第三步用到 \(2\eta\equiv0\)。这就算出了三循环。它怎样对应绕五价顶点走一圈，见\hyperref[sec:lift]{§10.1}。
+
+\medskip
+\noindent\textbf{\color{deepteal}§11\quad 一步能走到哪里？}\quad
+在模 5 的算术中从 \(z=3\) 出发。因为 \(4\cdot4\equiv1\)，所以 \(R_E(3)=-1/4=1\)。若只准用 \(T(z)=z+1\)、\(T^{-1}\) 和 \(J(z)=-1/(2z)\)，一步分别到 \(4,2,4\)，都到不了 1。再走一步试试：\(3\xrightarrow{T^{-1}}2\xrightarrow{T^{-1}}1\)。到达同一点，所需的步数可以不同。
+
+\bigskip
+\noindent\hyperref[guide:local]{查本段符号}\qquad
+\hyperref[sec:bigpicture]{先读 §12 的三卷总览}
+\clearpage
+\phantomsection\label{guide:local}\hypertarget{symbols}{}
 \addcontentsline{toc}{section}{§§8--11 符号表：凭一个读数能认出一个点吗？}
 {\noindent\Large\bfseries\color{deepblue}§§8--11 符号表：凭一个读数能认出一个点吗？\par}
 \medskip
-五世界中，知道错了 \(1/5\)，还得回表里找出错的是 \(c\)。到这里也做一次同样的辨认。先看表的右栏，遇到公式再回来看左栏。
+\hyperref[guide:prep]{回到四道手算题}。\quad 五世界中，知道错了 \(1/5\)，还得回表里找出错的是 \(c\)。到这里也做一次同样的辨认。先看表的右栏，遇到公式再回来看左栏。
 
 \medskip
 \begingroup
@@ -1039,6 +1093,9 @@ U=JT.
 -1,\quad 3,\quad 7,\quad 3. \tag{8.4}
 \]
 “3 为什么出现两次”后来成为整篇 Cayley 论文的起点：数值 \(a\) 在轨道 \(V=\Gamma_4\eps\) 上不是单射。
+
+\noindent\textbf{试算第一步。}\quad
+\(J\eps=(1+i)/\sqrt2\)，先平移到 \((3+i)/\sqrt2\)，再取负倒数，得到 \(UJ\eps=(-3+i)/(5\sqrt2)\)。读数从 \(-1\) 变成了 \(3\)。想先试两个更简单的点，可回到\hyperref[guide:prep]{§8 手算题}。
 
 用 \(a_j=a(U^j\tau)\)（下标模 4）可以重建一个三维向量
 \[
@@ -1303,7 +1360,7 @@ Eisenstein 环模 2 有四个元素：
 \[
 \Lambda_E/2\Lambda_E\simeq\mathbb F_4\simeq\mathbb F_2^2\quad\text{（最后一个同构按向量空间理解）}.
 \]
-三个非零类在每个三角格子的顶点上对应三条边的方向。选一组有序基，可以把它们分别叫作时、空、构（或在证明演算的约定下记作 \(E,L,J\)）。换基会把三个名字按 \(S_3\) 置换；乘以 \(\eta\) 则在三个非零类上作三循环。\textbf{几何只给三位一体的方向，逐个命名还要选标架}。
+在三角格的每个顶点，三个非零类对应三条无向边的方向。选一组有序基，可以把它们分别叫作时、空、构（或在证明演算的约定下记作 \(E,L,J\)）。换基会把三个名字按 \(S_3\) 置换；乘以 \(\eta\) 则给出\hyperref[guide:prep]{手算过的三循环}。\textbf{几何只给三位一体的方向，逐个命名还要选标架}。
 
 在 Goldberg 三角剖分上，绕一个顶点走：
 
@@ -1504,7 +1561,7 @@ PGL_2(\mathbb F_p),&2\text{ 非平方}\pmod p.
 \[
 R_E=T^{-1}JT^{(p-1)/2}J. \tag{11.6}
 \]
-所以两套字母表 \(\langle T^{\pm1},J\rangle\) 与 \(\langle T^{\pm1},J,R_E^{\pm1}\rangle\) 生成同一个有限群；在给定步数限制下，可实现的检验可能不同。若任意长的词都算一次报告，两套字母表给出完全相同的可选检验。
+所以两套字母表 \(\langle T^{\pm1},J\rangle\) 与 \(\langle T^{\pm1},J,R_E^{\pm1}\rangle\) 生成同一个有限群；在给定步数限制下，可实现的检验可能不同。试回想\hyperref[guide:prep]{模 5 时从 3 走到 1} 的例子。若任意长的词都算一次报告，两套字母表给出完全相同的可选检验。
 
 \begin{keybox}[\(\Gamma_4\) 与 Eisenstein 的接口不是子群关系]
 \[
@@ -1797,7 +1854,7 @@ Goldberg 细分 & 把正二十面体三角面经 \(\alpha^{-1}\Lambda_E\) 细分
 \end{cautionbox}
 
 \section{自检练习}\label{sec:practice}
-\noindent 做完一组后，可到第 \pageref{sec:answers} 页的\hyperref[sec:answers]{参考解答}核对。
+\noindent 做完一组后，可到\hyperref[sec:answers]{\AnswerPage}的\hyperref[sec:answers]{参考解答}核对。
 
 \begin{exercisebox}[先自己想，再回看对应章节]
 \begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
