@@ -1,0 +1,1738 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+
+% ===== 页面与字体 =====
+\usepackage[top=2.35cm,bottom=2.4cm,left=2.35cm,right=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,
+  urlcolor=blue!50!black,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={真假、路径与曲面：有限逻辑几何与算术表达式几何的教学导引},
+  pdfauthor={据苑明理的论文与研究札记整理},
+  pdfsubject={有限逻辑几何、算术表达式几何、Cayley 模型、Eisenstein 整数与 Goldberg 细分}
+}
+
+\linespread{1.16}
+\setlength{\parskip}{0.28em}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+% ===== 定理环境 =====
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{练习}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem{warning}[theorem]{易混点}
+
+% ===== 颜色与文本框 =====
+\definecolor{deepblue}{RGB}{28,74,115}
+\definecolor{deepteal}{RGB}{20,104,95}
+\definecolor{deepred}{RGB}{143,52,52}
+\definecolor{deepgold}{RGB}{132,96,25}
+
+\newtcolorbox{keybox}[1][要点]{enhanced,breakable,colback=blue!2!white,
+  colframe=deepblue,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{cautionbox}[1][易混点]{enhanced,breakable,colback=red!2!white,
+  colframe=deepred,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{examplebox}[1][例]{enhanced,breakable,colback=teal!2!white,
+  colframe=deepteal,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{quotebox}[1][摘要]{enhanced,breakable,colback=black!1!white,
+  colframe=black!35,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.5pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{exercisebox}[1][自检]{enhanced,breakable,colback=orange!2!white,
+  colframe=deepgold,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+
+% ===== 记号 =====
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\T}{\mathsf T}
+\newcommand{\F}{\mathsf F}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sec}{\operatorname{Sec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\fromto}{\longrightarrow}
+\newcommand{\toapprox}{\rightsquigarrow}
+\newcommand{\ind}{\mathbf 1}
+
+\title{\bfseries 真假、路径与曲面\\[0.4em]
+  \Large 有限逻辑几何与算术表达式几何的教学导引}
+\author{据苑明理的论文与研究札记整理\\[0.25em]
+  \small 教学整理稿}
+\date{2026 年 12 月}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{quotebox}[阅读前先看]
+本稿是一份\textbf{教学性综合}，不是任何一篇原文的替代品。它把两条此前的线索放到同一张地图上：一条从有限真值表出发，问距离与区间能恢复多少逻辑；另一条从算术表达式几何（AEG）出发，把表达式、证明和曲面路径放在一起。中间的两座桥是上半平面上的赋值
+\[
+a(\tau)=-\frac{\Re\tau}{\Im\tau}
+\]
+和由真值计数得到的 Eisenstein 整数 \(h+k\eta\)。
+
+本稿尽量区分\textbf{已证明的结论}、\textbf{有限验证的例}与\textbf{尚属结构性提议或开放问题的图景}。初次阅读可走“基础路线”：第 1--4 节、第 8--9 节、第 12 节；第二遍再补第 5--7 节与第 10--11 节。
+\end{quotebox}
+
+\newpage
+\pagestyle{plain}
+\tableofcontents
+\newpage
+
+\section*{使用说明：这本讲义在讲什么}
+\addcontentsline{toc}{section}{使用说明：这本讲义在讲什么}
+
+\subsection*{四个基本问题}
+
+全稿围绕五个问题逐层展开。
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.8em,itemsep=0.2em]
+  \item 若只留下命题之间的两两距离，再加上“哪个是假”，还能恢复多少逻辑？
+  \item 同一个蕴含关系如果经由两条不同的构造次序实现，两条路之间围出了什么？
+  \item 从有限世界走向一阶量词、从局部检验走向整体见证时，会多出什么障碍？
+  \item 当证明本身成为一条路径时，它的合法性、周期和代价由哪些几何对象决定？
+  \item 同一个历史在证明的各个切割处，最少要记住多少状态，才能保留选答、重放策略或执行一棵证明树？
+\end{enumerate}
+
+前两个问题给出有限逻辑几何的主干：距离、介于、中位数、插值区间和双曲面积。第三个问题引出对称群、轨道判据与见证的等变选择。第四个问题则把上半平面上的 AEG 赋值、Hecke 群 \(\Gamma_4\)、Eisenstein 格与 Goldberg 网格接在一起。第五个问题来自更新的一层：把证明看成带 split/choice 的分层策略树，研究每个切割处的状态宽度、局部等变选择与策略重放；这是配套卷三的主题，也是本卷 §6--7 的自然延伸。
+
+\subsection*{阅读约定}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=0.15em]
+  \item 标为\textbf{定理、命题、引理、推论}的内容，来自所引论文或札记，并在此给出足够理解的证明或证明梗概；个别地方只陈述结论并注明出处。
+  \item 标为\textbf{例}的内容是具体的有限演算或一个已实现的小实验，不用来冒充一般定理。
+  \item \textbf{要点}框是同一段话的压缩版本；\textbf{易混点}框专门标出初学者最容易合并且实际不同的两件事。
+  \item 第 \ref{sec:bigpicture} 节的“大图景”是\textbf{当前材料能够支撑的结构性提议}：它由已证局部定理和多个有限实验驱动，不等同于一个已经证明的范畴等价或万有理论。
+\end{itemize}
+
+\noindent
+材料上，第一篇有限逻辑的论文偏向\textbf{真值语义与模型论}，第二篇把大量计算推进到 Eisenstein 商与 Goldberg 球面；“札记 01--08、II”继续走向局部检验、见证输送、证明周期、合法提升与文件代价；Cayley 论文与笔记 017--020 则给出 AEG 侧的双曲模型、\(\Gamma_4\)、赋值和整数 Lorentz 格。本稿只采用能与这条主线相互校准的部分，并显式保留范围声明。
+
+\bigskip
+
+\noindent\textbf{一条最短路线。}
+如果只想先抓住“几何化”的直觉，可依次读：
+第 1 节（距离）\(\to\) 第 2 节（介于）\(\to\) 第 4 节（同一答案的两条路）\(\to\) 第 8--9 节（Cayley 与 Eisenstein）\(\to\) 第 12 节（融合图景）。
+若你是逻辑或模型论背景，第 5--7 节会告诉你“输送”和“量词”的精确版本；若你是几何或拓扑背景，第 10--11 节给出 Goldberg 三重覆盖和边界群作用。
+
+\medskip
+\noindent\textbf{配套卷二。}
+上述理论怎样落到真实的证明库、怎样按 Metamath 的规则核验、以及每一步到底省了多少，见配套卷二
+\href{metamath-and-practice.pdf}{\emph{从证明路径到证明库：Metamath 导引与算术表达式几何的五个务实案例}}。
+它包含一个精简的 Metamath 导引，以及札记 09--13 的五个案例：轨道与共享见证、顺序与临界路径、统一量词输送、供 383 条定理共用的一份条件证明，以及两处改写“单用无效、合用生效”的严格协同。
+
+\medskip
+\noindent\textbf{配套卷三。}
+证明在每一层最少需要保存多少状态、何时能共用状态、何时必须记住稳定子、观察与证明宽度何时相等，见配套卷三
+\href{proof-width.pdf}{\emph{证明宽度与等变记忆：有限见证塔}}。
+本卷的第 6--7 节、第 10 节分别是它的稳定子前身、观察入口和“路径不等于宽度”的边界说明。
+
+\medskip
+\noindent\textbf{文献依据。}
+本套教材所引苑明理已提交的论文，以
+\href{https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb}{Hexagon 作者页}
+所列的题名、Hexagon 编号、版本与日期为准；未列在该页的内部研究札记与教学整理稿只作补充材料。
+
+\newpage
+
+\part{有限逻辑的几何}
+
+\section{世界、命题与距离}
+
+\subsection{加权真值立方体}
+
+\begin{definition}[有限世界与加权距离]\label{def:weighted-world}
+设 \(\Omega\) 是非空有限集，元素 \(w\in\Omega\) 称为\textbf{世界}。给每个世界正权重 \(\mu_w>0\)，并归一化
+\[
+\sum_{w\in\Omega}\mu_w=1.
+\]
+对 \(A\subseteq\Omega\)，记
+\[
+\mu(A)=\sum_{w\in A}\mu_w,\qquad A^{\mathrm c}=\Omega\setminus A.
+\]
+用子集表示命题：\(w\in A\) 读作“命题 \(A\) 在世界 \(w\) 为真”。定义
+\[
+d(A,B)=\mu(A\mathbin{\triangle} B),\qquad h(A)=\mu(A)=d(\varnothing,A),
+\]
+其中 \(\triangle\) 为对称差。\(\varnothing\) 记作 \(\bot\)，\(\Omega\) 记作 \(\top\)。
+\end{definition}
+
+这里没有把“真”先验地当成一个顶点才定义距离：距离只数两个命题回答不同的世界之权重。\(\bot\) 是之后指定的原点；为了读回“蕴含的方向”，这个原点是必要的。
+
+\begin{proposition}[距离即加权 Hamming 距离]\label{prop:metric}
+对任意 \(A,B,C\subseteq\Omega\)：
+\begin{enumerate}[label=(\roman*)]
+  \item \(d\) 是 \(\mathcal P(\Omega)\) 上的度量；当且仅当 \(A=B\) 时 \(d(A,B)=0\)。
+  \item \(d(A,B)=\sum_{w\in\Omega}\mu_w\,\lvert \ind_A(w)-\ind_B(w)\rvert\)。
+  \item \(d(A,B)+d(B,C)\ge d(A,C)\)，且等号成立当且仅当
+  \[
+  A\cap C\subseteq B\subseteq A\cup C .
+  \tag{1.1}
+  \]
+  \item 对任意 \(D\)，映射 \(A\mapsto A\triangle D\) 是等距；\(A\mapsto A^{\mathrm c}\) 也是等距。
+  \item \(d(A,B)\le 1\)，而离 \(A\) 最远的唯一命题是 \(A^{\mathrm c}\)，距离为 \(1\)。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+逐世界比较指示函数即可：在每个 \(w\) 上，\(\ind_{A\triangle B}=\lvert\ind_A-\ind_B\rvert\)。三角不等式是对每个坐标分别相加。等号情形是：对每个 \(w\)，三元组 \((\ind_A(w),\ind_B(w),\ind_C(w))\) 不能是 \(0,1,0\) 或 \(1,0,1\)，也就是 \(A\cap C\subseteq B\subseteq A\cup C\)。其余结论由定义直接得到；正权保证所有非空对称差有正权重。
+\end{proof}
+
+\begin{keybox}[这张几何的三个名字]
+\[
+\boxed{\ d(A,B)=\mu(A\triangle B)\ }\qquad
+\boxed{\ h(A)=\mu(A)=d(\bot,A)\ }
+\]
+同一个对象可以叫：加权 Hamming 立方体、布尔值距离空间、把命题当作点的“有限逻辑几何”。
+\end{keybox}
+
+\subsection{一个贯穿全稿的五世界例子}
+
+后面反复用一个最小而信息丰富的例子：五个等权世界，三列真值 \(P,Q,R\) 如下。每列恰有两个真值。
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c|ccc}
+\toprule
+世界 & $P$ & $Q$ & $R$\\
+\midrule
+$a$ & 0 & 0 & 0\\
+$b$ & 0 & 1 & 0\\
+$c$ & 1 & 0 & 0\\
+$d$ & 0 & 0 & 1\\
+$e$ & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\caption{五个等权世界。于是
+\(P=\{c,e\}\)，\(Q=\{b,e\}\)，\(R=\{d,e\}\)，且 \(h(P)=h(Q)=h(R)=2/5\)。}
+\label{tab:fiveworlds}
+\end{table}
+
+在这个例子中，\(P\to Q\) 唯一失败于世界 \(c\)。后面会看到：
+\[
+h(P)=h(Q)=\frac25,\qquad d(P,Q)=\mu(\{b,c\})=\frac25.
+\]
+仅仅这三条边长就能算出失败的总权重，但算不出“失败发生在 \(c\)”这项带名字的信息；要指出反例，还需要世界标签或进一步结构。
+
+\begin{warning}[距离等于零不等于信息完整]
+若允许零权重世界，则一个零权重反例不会改变距离。本稿在有限逻辑部分始终要求 \(\mu_w>0\)。到了无限句子代数，零权重点会重新出现，而且不能简单删去；第 \ref{sec:infinity} 节会提到它。
+\end{warning}
+
+\begin{remark}[为什么保留 \(\bot\)]
+所有 \(\mu_w>0\) 时，\(d\) 本身只记得一个“带坐标的立方体”，不记得哪一个顶点是“假”。任意 \(A\mapsto A\triangle D\) 都保距并把 \(\bot\) 送到 \(D\)。因此“从距离恢复蕴含”不是单靠度量，而是靠\textbf{度量 + 原点 \(\bot\)}。\(\top\) 则由 \(\bot\) 的补集恢复。
+\end{remark}
+
+\section{蕴含的介于解释}
+
+\subsection{度量区间}
+
+对任意两点 \(P,Q\)，定义度量区间
+\[
+[P,Q]=\{R:d(P,R)+d(R,Q)=d(P,Q)\}.
+\]
+由上一节的等号条件，立刻有下面的集合描述。
+
+\begin{lemma}[\texorpdfstring{有限情形下的区间}{有限情形下的区间}]\label{lem:interval}
+对 \(P,Q\subseteq\Omega\)，
+\[
+[P,Q]=\{R:P\cap Q\subseteq R\subseteq P\cup Q\}. \tag{2.1}
+\]
+特别地，
+\[
+[\bot,B]=\{R:R\subseteq B\}.
+\]
+\end{lemma}
+
+\begin{proof}
+把式 (1.1) 中的 \(A,C\) 换成 \(P,Q\)：在 \(P,Q\) 都为真的世界上 \(R\) 必须为 1，在两者都为假的世界上 \(R\) 必须为 0；在两者不同的世界上 \(R\) 可自由取 0 或 1。这正是 (2.1)。
+\end{proof}
+
+现在定义命题 \(A\) 到 \(B\) 的\textbf{有向误差}（directed error）
+\[
+e(A,B)=\frac12\bigl(h(A)+d(A,B)-h(B)\bigr). \tag{2.2}
+\]
+
+\begin{theorem}[误差即反例的权；蕴含的介于判据]\label{thm:entailment}
+对任意 \(A,B\subseteq\Omega\)，
+\[
+\boxed{\ e(A,B)=\mu(A\setminus B)\ }
+\tag{2.3}
+\]
+进而以下三件事等价：
+\[
+A\models B
+\quad\Longleftrightarrow\quad
+e(A,B)=0
+\quad\Longleftrightarrow\quad
+A\in[\bot,B]. \tag{2.4}
+\]
+这里 \(\models\) 是在固定有限世界集 \(\Omega\) 上的语义蕴含，也就是 \(A\subseteq B\)。
+\end{theorem}
+
+\begin{proof}
+逐世界看从 \(\bot\) 到 \(A\) 再到 \(B\) 的“路程”。在该世界回答的三元序列中，只有 \(0,1,0\)（即 \(w\in A\setminus B\)）会在 \(h(A)+d(A,B)\) 里把该坐标计两次而 \(h(B)\) 不计，产生 \(2\mu_w\) 的盈余。其余序列的贡献恰等于终点到 \(\bot\) 的距离。对所有世界求和：
+\[
+h(A)+d(A,B)-h(B)=2\mu(A\setminus B).
+\]
+正权下 \(\mu(A\setminus B)=0\) 当且仅当集合包含为空。最后由引理 \ref{lem:interval}，\(A\subseteq B\iff A\in[\bot,B]\)。
+\end{proof}
+
+\begin{keybox}[贯穿全稿的三个等价]
+“\(A\) 蕴含 \(B\)”不是一条外加的箭头，而是一个\textbf{度量事实}：
+\[
+A\models B
+\iff
+\text{从 }\bot\text{ 经 }A\text{ 到 }B\text{ 不绕路}
+\iff
+e(A,B)=0
+\iff
+A\in[\bot,B].
+\]
+误差 \(e(A,B)\) 同时是反例集合 \(A\setminus B\) 的\textbf{总权重}；它是对“推断有多错”的定量读数。
+\end{keybox}
+
+\subsection{回到五世界例子}
+
+在表 \ref{tab:fiveworlds} 中取 \(A=P\)，\(B=Q\)。有
+\[
+h(P)=h(Q)=\frac25,\qquad d(P,Q)=\frac25,\qquad e(P,Q)=\frac15.
+\]
+而 \(P\setminus Q=\{c\}\)，权重恰为 \(1/5\)。三边长度相同并不能指出哪个世界是反例；但误差的数值已经给出了反例的总权重。这一“数值可见、位置需要标签”的对比，是后面需要把坐标标签重新带入的原因。
+
+\begin{remark}[正权假设在哪里用到]
+证明中最后一步用到了“非空集合具有正权重”。没有正权，\(e(A,B)=0\) 只能推出“没有正权反例”。这在有限概率模型中通常仍够用，但在加入无限极限时会产生真正不同的现象：第 \ref{sec:infinity} 节的无重量世界就是典型例子。
+\end{remark}
+
+\subsection{几何限度：等价与路径}
+
+由定理 \ref{thm:entailment}，所有彼此等价的命题在度量空间中本来就是同一点。若一串蕴含的合成回到起点，那么沿途每个命题都与起点等价，于是被压成同一点。此时“环路围住了什么”在这个空间里没有意义。
+
+要看到路径，必须保留两样在取商时被丢掉的东西：\textbf{推导的中间表达式}和\textbf{构造的次序}。这正是算术表达式几何、插值双曲面积和 Goldberg 证明输送进入本稿的原因。我们会在第 4、8、10 节依次看到它们的三个层次。
+
+\section{连接词：从距离中恢复中位数与否定}
+
+\subsection{中位数}
+
+对三个子集 \(A,B,C\)，定义它们的逐世界多数
+\[
+m(A,B,C)=\{w:\text{在 }w\text{ 上 }A,B,C\text{ 至少两个为真}\}. \tag{3.1}
+\]
+在每个坐标上，这就是布尔多数函数：它等于 1 当且仅当三个比特中至少两个是 1。
+
+\begin{lemma}[三区间的交]\label{lem:median}
+对任意 \(A,B,C\subseteq\Omega\)，
+\[
+[A,B]\cap[A,C]\cap[B,C]=\{m(A,B,C)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+逐坐标验证。三个比特的多数值是唯一一个在任意两点之间取“中间”的比特：若三者不全相同，多数值等于出现两次的那个值，且是使三条区间条件同时成立的那个值。由于区间条件也是逐世界成立的，把所有坐标拼起来即得结论。
+\end{proof}
+
+\begin{theorem}[距离、原点生成全部布尔连接词]\label{thm:connectives}
+在 \(\{0,1\}^{\Omega}\) 上，给定 \(d\) 和 \(\bot\)，以下运算都由距离与区间唯一确定：
+\[
+\top=\neg\bot,\qquad
+A\wedge B=m(\bot,A,B),\qquad
+A\vee B=m(\top,A,B),\qquad
+A\to B=\neg A\vee B.
+\]
+而 \(\neg A\) 是离 \(A\) 最远的唯一命题，即 \(A^{\mathrm c}\)。
+\end{theorem}
+
+\begin{proof}
+\(A\wedge B\) 及 \(A\vee B\) 的公式分别由引理 \ref{lem:median} 和“\(A\wedge B\) 是与 \(A,B\) 之间的下确界”逐坐标验证。\(\top=\neg\bot\) 从定义得到。最远点已在命题 \ref{prop:metric}(v) 中证明。最后用 \(A\to B=\neg A\vee B\) 得实质蕴含。
+\end{proof}
+
+\begin{example}[五世界中的连接词]
+在五世界例子中，
+\[
+P\wedge Q=\{e\},\qquad
+P\vee Q=\{b,c,e\},\qquad
+P\to Q=\neg P\vee Q=\{a,b,d,e\}=\Omega\setminus\{c\}.
+\]
+因此 \(P\to Q\) 在 \(c\) 取 0，正是表 \ref{tab:fiveworlds} 中唯一的反例世界。
+\end{example}
+
+\begin{keybox}[“擦去名字，只留距离与假”]
+只要还保留 \(\bot\)，度量就能恢复：
+\[
+\bot,\quad \top=\neg\bot,\quad \text{区间},\quad \text{中位数},\quad \wedge,\vee,\neg,\to .
+\]
+这就是标题里“擦去它们的名字，只留下两两之间的距离，再指出哪个点是假”的精确含义。若连 \(\bot\) 也擦去，只能恢复一个无方向的布尔立方体（相差一个平移 \(A\mapsto A\triangle D\)）。
+\end{keybox}
+
+\subsection{为什么这还不够}
+
+上面的恢复只恢复\textbf{真值函数}。它不能告诉：
+\begin{itemize}[leftmargin=1.5em]
+  \item 同一个命题 \(B\) 是由哪条路径从 \(A\) 推出来的；
+  \item 两条证明为什么有不同的长度、深度或中间式；
+  \item 一个证明树在曲面上的同调类为何不同；
+  \item 一个量词选择的见证能否沿另一条路一致地运回来。
+\end{itemize}
+要回答这些问题，必须从“命题点”进入“表达式/推导路径”。在进入之前，先看第一个把路径量化的例子：同一个插值答案的两种构造次序。
+
+\section{插值：同一个答案的两条构造路径}
+
+\subsection{公共语言与插值区间}
+
+设一个推理把前件 \(A\) 和后件 \(B\) 分开在两种私有数据上：\(A=A(l,s)\)，\(B=B(s,r)\)，其中 \(s\) 是双方共有的数据，\(l,r\) 是各自私有的数据。假设对每个固定的 \(s\)，私有数据的组合都被允许，并且
+\[
+A(l,s)\models B(s,r)\qquad\text{对所有可允许的 }(l,s,r).
+\]
+在公共数据空间 \(S\) 中定义
+\[
+T=\{s:\exists l\,A(l,s)\},\qquad
+F=\{s:\exists r\,\neg B(s,r)\},\qquad
+U=S\setminus(T\cup F). \tag{4.1}
+\]
+直观上，\(T\) 是“无论如何必须答真”的公共区域，\(F\) 是“无论如何必须答假”的公共区域，\(U\) 是真假都能相容的自由区域。
+
+\begin{lemma}\label{lem:TFdisjoint}
+在 \(A\models B\) 的假设下 \(T\cap F=\varnothing\)。并且对任意只谈公共变量 \(s\) 的命题 \(I\)，
+\[
+A\models I\models B
+\]
+当且仅当作为集合的 \(I\) 满足
+\[
+T\subseteq I\subseteq S\setminus F.
+\]
+\end{lemma}
+
+\begin{proof}
+若 \(s\in T\cap F\)，取 \(l\) 使 \(A(l,s)\) 成立，取 \(r\) 使 \(\neg B(s,r)\) 成立；这与 \(A\models B\) 矛盾。于是 \(T\cap F=\varnothing\)。若 \(I\) 满足夹逼，设 \(A(l,s)\) 成立，则 \(s\in T\subseteq I\)，故 \(A\models I\)。若 \(I(s)\) 成立而 \(B(s,r)\) 不成立，则 \(s\in F\)，与 \(I\subseteq S\setminus F\) 矛盾，故 \(I\models B\)。反方向由 \(A\models I\models B\) 和 \(T,F\) 的定义立即得到。
+\end{proof}
+
+\begin{theorem}[有限插值区间]\label{thm:interpolation}
+在有限世界、每个公共子集都可被公式表达的情形，所有插值式按等价取商后恰好是
+\[
+I=[T,\neg F]=\{T\cup X:X\subseteq U\}. \tag{4.2}
+\]
+它们的直径为
+\[
+\operatorname{diam} I=\mu(U). \tag{4.3}
+\]
+\end{theorem}
+
+\begin{proof}
+将引理 \ref{lem:TFdisjoint} 的 \(T\subseteq I\subseteq S\setminus F\) 写成 \(I=T\cup X\)，其中 \(X\subseteq U\)。所有这样的 \(X\) 都可行。任意两个不同的插值只可能在 \(U\) 上不同，而 \(T\) 与 \(S\setminus F=T\cup U\) 在全部 \(U\) 上不同，所以直径为 \(\mu(U)\)。
+\end{proof}
+
+\begin{examplebox}[五世界中的八个插值式]
+取 \(A=P\wedge Q\wedge R=\{e\}\)，\(B=P\vee Q\vee R=\{b,c,d,e\}=\Omega\setminus\{a\}\)。于是
+\[
+T=\{e\},\qquad F=\{a\},\qquad U=\{b,c,d\}.
+\]
+所有插值式恰有 \(2^{3}=8\) 个：\(T\cup X\)，\(X\subseteq U\)。其中 \(P=\{c,e\}\)、\(Q=\{b,e\}\)、\(R=\{d,e\}\) 都是插值式。它们对应 Table \ref{tab:fiveworlds} 中的三列；这也是“中间命题”不只一两个，而是整整一个区间的直接例子。
+\end{examplebox}
+
+\subsection{同一个答案的两种表达式}
+
+设 \(T,F,U\) 如上且两两不交（在直观的集合语言中）。对任意 \(X\subseteq U\)，两种写法
+\[
+I_1=\neg F\wedge(T\vee X),\qquad
+I_2=T\vee(\neg F\wedge X) \tag{4.4}
+\]
+在每个世界取值相同，都等于 \(T\cup X\)。用分配律及 \(T\cap F=\varnothing\) 可直接验证。现在把最外层运算遮住：
+
+\begin{itemize}[leftmargin=1.5em]
+  \item 左边先暴露 \(T\vee X\)，然后才与 \(\neg F\) 合取：先\textbf{添必真块}，再\textbf{添必假块}；
+  \item 右边先暴露 \(\neg F\wedge X\)，然后才与 \(T\) 析取：先\textbf{添必假块}，再\textbf{添必真块}。
+\end{itemize}
+两条路径的起点和终点是同一个集合，但中间命题不同。要度量“次序造成什么差异”，需要把这种差别变成一个数值。
+
+\subsection{条件真值比例与仿射变换}
+
+设当前已处理区域的总质量为 \(m\)，其中命题为真的比例为 \(v\)。现在把一块质量为 \(h\) 的新区域加进来。若新块被强制为真（析取），新比例为
+\[
+\frac{mv+h}{m+h};\]
+若新块被强制为假（合取），新比例为
+\[
+\frac{mv}{m+h}.\]
+令
+\[
+q=\frac{m}{m+h}\in(0,1),
+\]
+则这两步分别是
+\[
+\mathcal O_q(v)=1-q+qv,\qquad
+\mathcal A_q(v)=qv. \tag{4.5}
+\]
+注意 \(q\) 是“旧部分占新总体的比例”，每一步都按\textbf{当时的范围}重算。
+
+把比例写成仿射坐标
+\[
+v=-\frac{x}{y},\qquad y>0.
+\]
+对更一般的仿射变换 \(v\mapsto b+qv\)，取 \(y'=y/q\)、\(x'=x-by/q\)，则
+\[
+-\frac{x'}{y'}=b+q\Bigl(-\frac{x}{y}\Bigr).
+\]
+因此仿射变换提升为上半平面的变换
+\[
+(x,y)\longmapsto\left(x-\frac{by}{q},\ \frac{y}{q}\right). \tag{4.6}
+\]
+这里 \(b=0\) 或 \(b=1-q\) 分别对应“添必假块”和“添必真块”。
+
+从起点 \((x,y)=(-uv_0,u)\) 出发，先添必真块（质量 \(p\)）再添必假块（质量 \(r\)），或反过来，终点的坐标为
+\[
+x=-uv_0-p,\qquad y=u+p+r,\qquad
+-\frac{x}{y}=\frac{uv_0+p}{u+p+r}. \tag{4.7}
+\]
+它只依赖于 \(p,r\) 的总和和起点比例，与两块的先后无关；但中间路径不同。
+
+\begin{keybox}[不要用全局比例替代条件比例]
+上一步的 \(v\) 必须是“当前已恢复范围内”的真值比例。若一开始就换成全空间的比例，添块后的数值会错。例：当 \(T,F,U\) 三块等重且 \(X\) 在 \(U\) 中占一半时，先用 \(T\) 与先用 \(F\) 的中间比例分别是 \(3/4\) 与 \(1/4\)；若用全空间比例，两者会混淆。
+\end{keybox}
+
+\subsection{两条路径之间的双曲面积}
+
+现在把 \(p\) 看成必真块的质量、\(r\) 看成必假块的质量。地图
+\[
+(p,r)\longmapsto(\xi,y),\qquad
+\xi=\frac12\left(u(1-2v_0)-p+r\right),\qquad y=u+p+r
+\tag{4.8}
+\]
+把 \((p,r)\) 正方形送到上半平面的双曲度量
+\[
+g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
+\]
+中。注意它把“先后添块”变成两条端点相同、路径不同的曲线：先加 \(p\) 再走 \(r\) 是两条直角边，另一条是交换次序的另一组边。
+
+\begin{theorem}[次序差的双曲面积]\label{thm:area}
+令 \(u=\mu(U)>0\)，\(t=\mu(T)\)，\(f=\mu(F)\)。矩形
+\[
+0\le p\le t,\qquad 0\le r\le f
+\]
+在上述映射下的像的双曲面积等于
+\[
+\boxed{\displaystyle
+\mathcal A=\int_0^t\!\!\int_0^f \frac{dr\,dp}{(u+p+r)^2}
+=\log\frac{(u+t)(u+f)}{u(u+t+f)}
+=\log\left(1+\frac{tf}{u}\right).}
+\tag{4.9}
+\]
+\end{theorem}
+
+\begin{proof}
+（\(p,r\) 坐标下的）面积元是 \(\frac{dp\,dr}{(u+p+r)^2}\)。因为 \(\xi_p=-\frac12,\ \xi_r=\frac12,\ y_p=y_r=1\)，Jacobi 行列式的绝对值为
+\[
+\left|\det\begin{pmatrix}\xi_p&\xi_r\\ y_p&y_r\end{pmatrix}\right|
+=\left|\left(-\frac12\right)(1)-(1)\left(\frac12\right)\right|=1,
+\]
+故双曲面积正是该二重积分。计算：
+\[
+\int_0^t\int_0^f\frac{dr\,dp}{(u+p+r)^2}
+=\frac{1}{u}-\frac{1}{u+t}-\frac{1}{u+f}+\frac{1}{u+t+f}
+=\log\frac{(u+t)(u+f)}{u(u+t+f)}.
+\]
+\end{proof}
+
+\begin{examplebox}[\(u=t=f=1\)]
+此时面积是 \(\log(16/15)\)。若 \(T,F\) 有一块交叠，则 \(I_1\) 和 \(I_2\) 在交叠处不相等：左边该处最后合取，答假；右边最后析取，答真。两条路的终点不再相同，距离恰是交叠的总质量。定理 \ref{thm:area} 的闭合性依赖于 \(T\cap F=\varnothing\)。
+\end{examplebox}
+
+\subsection{面积到底量了什么}
+
+把每一步的质量倍率 \(m_{\text{后}}/m_{\text{前}}=1/q\) 取对数，记
+\[
+\text{credit}=-\log q.
+\]
+沿一条路径把所有 credit 相加，得到 \(\log((u+t+f)/u)\)，只依赖端点；但“析取得到的那一份 credit”与“合取得到的那一份 credit”在交换次序时不同。它们之差正好是面积 \ref{thm:area}。这就是一篇论文中图 2--3 的核心读法：\textbf{面积不是普通的概率，不是熵，而是两种运算次序对“对数增长贡献”的差额。}
+
+\begin{keybox}[两条路，三个对象]
+\[
+\text{真值比例 }v
+\ \xrightarrow{\ \text{条件化}\ }\
+\text{仿射变换 }\mathcal O_q,\mathcal A_q
+\ \xrightarrow{\ \text{上半平面提升}\ }\
+\text{双曲面积}
+\]
+同一个插值命题的两种构造可以有不同的几何路径；路径围出的面积只依赖三个质量 \(u,t,f\)，与起始比例 \(v_0\) 无关。
+\end{keybox}
+
+\begin{remark}[度量是选择]
+由 credit 的差只能自然确定一个面积元，不能唯一确定长度。上半平面的双曲度量是一个自然的选择；论文也明确说这里的仿射输送不需要是双曲等距变换。因此不要把“面积”误解为“证明路径的内禀长度”，它先是一个由 credit 的微分形式确定的量。
+\end{remark}
+
+\section{连接词作为输送算子}
+
+到目前为止，\(\to,\wedge,\vee,\neg\) 都被理解为真值函数。现在给它们加上“换坐标”的动作：一个命题在一个置换下被搬到另一个命题，蕴含怎样跟着搬？这一节给出札记 01、02 中的精确“输送公式”。它在第 \ref{sec:boundary-group} 节会与有限域上的 Möbius 变换相遇。
+
+\subsection{实质蕴含是一个投影}
+
+固定有限世界集 \(X\)。对 \(S\subseteq X\)，定义
+\[
+\Pi_S(U)=(X\setminus S)\cup U=(\neg S)\cup U. \tag{5.1}
+\]
+这就是把 \(S\) 当前件的实质蕴含 \(S\to U\)。它满足
+\[
+\Pi_S\Pi_T=\Pi_{S\cap T},\qquad \Pi_S^2=\Pi_S,\qquad
+\Pi_S\subseteq\Pi_T\iff T\subseteq S, \tag{5.2}
+\]
+其中包含是逐点值的包含，即对每个 \(U\) 都有 \(\Pi_S(U)\subseteq\Pi_T(U)\)。\(\Pi_S\) 保序、幂等且扩张（\(\Pi_S(U)\supseteq U\)）。
+
+若 \(g\) 是 \(X\) 上的置换，让它按正像作用在子集上：\(gU=\{gw:w\in U\}\)。定义
+\[
+F_{S,g}(U)=\Pi_S(gU)=(X\setminus S)\cup gU. \tag{5.3}
+\]
+逐点地，
+\[
+F_{S,g}(U)(w)=
+\begin{cases}
+1,&w\notin S,\\[2pt]
+\ind_U(g^{-1}w),&w\in S.
+\end{cases} \tag{5.4}
+\]
+解释十分清楚：\(S\) 是“有效集”；在它外面算子恒答真，在它里面它在输出点 \(w\) 读取输入点 \(g^{-1}w\)。因此 \(F_{S,g}\) 只依赖于\textbf{有效集 \(S\) 与部分双射 \(g^{-1}|_S\)}。它也说明为什么它不是一个普通平移：它是“恒真默认值 + 若干坐标的置换”。
+
+\begin{proposition}[输送的复合与序]\label{prop:transport-comp}
+对置换 \(g,h\) 和集合 \(S,T\subseteq X\)，有
+\[
+F_{S,g}\circ F_{T,h}=F_{S\cap gT,\,gh}, \tag{5.5}
+\]
+而且
+\[
+F_{S,g}\subseteq F_{T,h}
+\iff
+T\subseteq S\ \text{且}\ g^{-1}|_T=h^{-1}|_T. \tag{5.6}
+\]
+固定 \(S\) 时，不同的算子个数是
+\[
+[G:G(S)],
+\]
+其中 \(G(S)=\{g\in G:gw=w\text{ 对所有 }w\in S\}\) 是逐点稳定子（当置换来自有限群 \(G\) 时）。
+\end{proposition}
+
+\begin{proof}
+直接算：
+\[
+F_{S,g}(F_{T,h}(U))=(X\setminus S)\cup g((X\setminus T)\cup hU)
+=(X\setminus(S\cap gT))\cup ghU=F_{S\cap gT,gh}(U).
+\]
+对 (5.6)，先用 \(U=\varnothing\) 得 \(X\setminus S\subseteq X\setminus T\)，即 \(T\subseteq S\)。再取 \(w\in T\)（于是 \(w\in S\)）和 \(U=\{g^{-1}w\}\)：左边在 \(w\) 处为 1，所以右边必须为 1，即 \(h^{-1}w=g^{-1}w\)。反过来时有效处读取同一坐标，其余点右边恒真。最后，两算子相等当且仅当互为包含，由 (5.6) 得 \(g^{-1}|_S=h^{-1}|_S\)，即 \(hg^{-1}\) 逐点固定 \(S\)。
+\end{proof}
+
+\begin{keybox}[输送判据的读法]
+\[
+F_{S,g}\subseteq F_{T,h}
+\iff
+\underbrace{T\subseteq S}_{\text{有效集变小}}
+\ \text{且}\
+\underbrace{g^{-1}|_T=h^{-1}|_T}_{\text{在有效处读取同一世界}}.
+\]
+左边是“算子层面的蕴含”；右边把它化成了两个关于有效集和部分映射的可检查条件。这个公式是由有限真值表几何走向“可移动的检验”和“有限群作用”的门。
+\end{keybox}
+
+\begin{remark}[单一文字情形]
+若 \(g=h=\id\)，就得到 \(\Pi_S\Pi_T=\Pi_{S\cap T}\) 与 \(\Pi_S\subseteq\Pi_T\iff T\subseteq S\)。从通常逻辑看，\(S\subseteq T\) 即 \(S\to T\) 恒真。
+\end{remark}
+
+\subsection{不变插值式}
+
+现在把置换推广到作用在共同语言上的群 \(G\)。设 \(A\subseteq X\) 是前件，\(B\subseteq X\) 是后件，且 \(A\subseteq B\)。称 \(I\) 为 \(G\)-不变的，如果 \(gI=I\) 对所有 \(g\in G\) 成立。定义
+\[
+\Diamond_G A=\bigcup_{g\in G}gA,\qquad
+\Box_G B=\bigcap_{g\in G}gB. \tag{5.7}
+\]
+\(\Diamond_G A\) 是包含 \(A\) 的最小不变集；\(\Box_G B\) 是含于 \(B\) 的最大不变集。
+
+\begin{proposition}[对称下的插值]\label{prop:invariant-interpolation}
+存在 \(G\)-不变的插值式 \(I\) 满足 \(A\subseteq I\subseteq B\)，当且仅当
+\[
+\Diamond_G A\subseteq \Box_G B. \tag{5.8}
+\]
+此时所有解恰好是
+\[
+I=\Diamond_G A\ \cup\ \bigcup\mathcal O,
+\]
+其中 \(\mathcal O\) 遍历 \(\Box_G B\setminus\Diamond_G A\) 中的任意若干条 \(G\)-轨道。
+\end{proposition}
+
+\begin{proof}
+若 \(I\) 不变且 \(A\subseteq I\)，则 \(gA\subseteq gI=I\) 对所有 \(g\) 成立，故 \(\Diamond_G A\subseteq I\)。同理 \(I\subseteq\Box_G B\)。反之，\(\Diamond_G A\) 本身不变；从它出发，只能整条轨道地加入差集中仍落在 \(\Box_G B\) 内的点。条件 (5.8) 保证每一步都不越过 \(B\)。
+\end{proof}
+
+\begin{remark}[两种“对称”不要混]
+置换 \(g\) 是作用在\textbf{世界}上，从而作用在命题上；\(G\)-不变插值式要求这个作用不动集合。它与后面“群沿纤维移动见证”不是同一个要求，尽管都用“轨道”和“稳定子”的语言。
+\end{remark}
+
+
+\section{量词：柱集、伴随与见证的一致性}
+
+有限集合上的 \(\exists,\forall\) 本来只是有限析取和合取，似乎没有新东西。但有两点使它成为几何化的关键：
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item 从 \(X\) 到 \(X\times Y\) 需要指定\textbf{怎样添加一个变量}。只给出每一层的布尔代数和度量并不足以指定量词；还要给出投影（柱集）映射。
+  \item 在对称群下，逐个点存在的见证未必能选成与群作用相容的“整体见证”。这是从“局部为真”到“整体一致”的第一道真障碍。
+\end{enumerate}
+
+\subsection{存在与全称是柱集投影的伴随}
+
+设 \(X,Y\) 有限，\(p:X\times Y\to X\) 为遗忘第二个坐标的投影。对 \(C\subseteq X\)，记柱集
+\[
+p^*C=C\times Y.
+\]
+对关系 \(V\subseteq X\times Y\)，定义
+\[
+\exists_Y V=\{x\in X:\exists y\in Y,\ (x,y)\in V\},
+\qquad
+\forall_Y V=\{x\in X:\forall y\in Y,\ (x,y)\in V\}.
+\]
+有两条伴随式：
+\[
+\boxed{\ \exists_Y V\subseteq C\iff V\subseteq p^*C\ } \tag{6.1}
+\]
+\[
+\boxed{\ C\subseteq\forall_Y V\iff p^*C\subseteq V\ } \tag{6.2}
+\]
+对所有 \(C\subseteq X\) 成立。
+
+\begin{proof}
+(6.1)：若 \(\exists_Y V\subseteq C\)，取 \((x,y)\in V\)，则 \(x\in\exists_Y V\)，故 \(x\in C\)，即 \((x,y)\in p^*C\)。反过来若 \(V\subseteq p^*C\) 且 \(x\in\exists_Y V\)，取见证 \(y\)，则 \((x,y)\in V\subseteq p^*C\)，所以 \(x\in C\)。(6.2) 同理，把“所有 \(y\)”的闭包写清楚即可。
+\end{proof}
+
+例如，若纤维上的真值模式是 \(0,0,1\)，那么
+\[
+\exists_Y V\text{ 在该纤维上成为 }(1,1,1),\qquad
+\forall_Y V\text{ 成为 }(0,0,0).
+\]
+存在量词给出“包住原关系的最小柱集”，全称量词给出“含于原关系的最大柱集”。这也是直接看出来它们是由 \(p^*\) 和包含序唯一确定的：所有候选柱集中，最小上界与最大下界。
+
+\begin{keybox}[量词也是几何]
+\[
+\exists_Y V\ \text{是最小柱集包含 } V,\qquad
+\forall_Y V\ \text{是最大柱集含于 } V.
+\]
+如果给每一层都选好了权重和带原点的距离，那么 (6.1)--(6.2) 中的包含关系就是第 2 节的度量介于关系，因此量词也可以由距离和层间投影读出。
+\end{keybox}
+
+\subsection{量词不必交换：对角线例}
+
+取任意至少有两个元素的有限集 \(D\)，在 \(X=Y=D\) 上令
+\[
+R(x,y)\iff x=y.
+\]
+每一列都有恰好一个真点，但没有一行是满的。因此
+\[
+\forall x\,\exists y\,R(x,y)\quad\text{为真},
+\qquad
+\exists y\,\forall x\,R(x,y)\quad\text{为假}. \tag{6.3}
+\]
+前一句的见证 \(y\) 可以随 \(x\) 移动，后一句要求一条横线同时见证所有列。这个差别在图中立即能读出来，也是第 10 节“闭路各自有不动点不等于有共同不动点”的有限逻辑雏形。
+
+\subsection{见证的等变选择：轨道公式}
+
+有限逻辑中，“每个 \(x\) 有见证”只是一个对于每个点的存在命题。若一个群 \(G\) 作用在底集 \(X\) 上，并且每个点还有见证纤维 \(W_x\)，问题就会变成：能不能选一个函数 \(s(x)\in W_x\)，使它与群的搬运相容？形式化如下。
+
+设 \(G\) 有限，作用在有限集合 \(X\) 上，且对每个 \(x\) 有有限集 \(W_x\)；群元素 \(g\) 给出双射 \(W_x\to W_{gx}\)，保持恒等与复合。对子群 \(H\le G\)，称 \(s:X\to\bigcup_x W_x\) 为 \(H\)-等变截面，如果
+\[
+s(x)\in W_x,\qquad s(hx)=h\,s(x)\quad(h\in H).
+\]
+记 \(H_x=\{h\in H:hx=x\}\) 为稳定子，\(W_x^{H_x}\) 为它在纤维上的共同不动点集。
+
+\begin{theorem}[轨道--稳定子截面公式]\label{thm:orbit-section}
+有自然双射
+\[
+\boxed{\displaystyle
+\Sec_H(W)\ \cong\ \prod_{[x]\in H\backslash X} W_x^{H_x}.}
+\tag{6.4}
+\]
+特别地，等变截面的存在性可判为：对每条 \(H\)-轨道的一个代表元 \(x\)，都有
+\[
+W_x^{H_x}\neq\varnothing. \tag{6.5}
+\]
+\end{theorem}
+
+\begin{proof}
+若 \(s\) 是等变截面，则对 \(h\in H_x\)，有 \(s(x)=s(hx)=hs(x)\)，故 \(s(x)\in W_x^{H_x}\)。反过来，在每条轨道的代表元 \(x\) 处选 \(w_x\in W_x^{H_x}\)，令
+\[
+s(hx)=h w_x.
+\]
+若 \(hx=kx\)，则 \(k^{-1}h\in H_x\)，由 \(w_x\) 被 \(H_x\) 固定可得 \(h w_x=k w_x\)，与代表元的选择无关。因此 \(s\) 良定义且等变。两个方向互逆。
+\end{proof}
+
+\begin{keybox}[三种不同要求]
+\[
+\forall x\exists w,\qquad
+\exists w\forall x,\qquad
+\Sec_H(W)\neq\varnothing
+\]
+彼此独立。前两种把见证当作同一个全局元素或允许逐点变化；第三种要求它沿群作用所选路径可输送。第 5 节讲的是“值”的插值；这里讲的是“见证”的一致选择。
+\end{keybox}
+
+\begin{example}[五点钟的 \(S_3\) 障碍]
+令 \(V=\{b,c,d\}\) 是三角形三个顶点，\(O=\{+,-\}\) 是两个循环方向，\(W=V\sqcup O\)，让 \(S_3\) 作用于它们（旋转 \(V\)、置换 \(O\) 的符号，反射固定一个顶点并交换两个方向）。则：
+
+\begin{itemize}[leftmargin=1.5em]
+  \item 非恒等旋转固定 \(O\) 中一个方向，但不固定 \(V\) 中顶点；
+  \item 反射固定 \(V\) 中一个顶点，但不固定 \(O\) 中方向；
+  \item 于是“每个 \(h\in S_3\) 都有某个 \(w\in W\) 被 \(h\) 固定”为真；
+  \item 但“存在一个 \(w\in W\) 被所有 \(h\) 固定”为假，等变截面也不存在。
+\end{itemize}
+因此五个候选是这类“每个群元素都有不动点、全群没有共同不动点”的最小有限例子；去掉不忠实的核并重命名后，唯一可能就是 \(S_3\) 在 \(V\sqcup O\) 上的作用。一个更细的计数事实是：\(2V\sqcup O\) 与 \(G\sqcup 2\cdot\mathbf 1\) 的元素个数同为 8，每个元素的不动点数也相同，但整个群的不动点数分别为 0 和 2；只知道逐元素计数也挡不住这种歧义。
+\end{example}
+
+\subsection{从有限到无限：两个必须记住的警告}\label{sec:infinity}
+
+这一小节是供第二遍阅读的“视野”，不依赖它的细节也能读懂后面的几何部分。
+
+\paragraph{零权世界不能删。}
+把可数句子的布尔代数取商后，可以枚举非零元素，给每个非零元选一个含它的超滤子，并以 \(2^{-j}\) 加权，得到一个严格正的有限可加概率。所有区间仍由同样的“介于”公式给出。但极限处会出现概率为零的世界。例如只用等号的纯集合理论：\(\sigma_k\) 表示“至少有 \(k\) 个不同元素”，有限大小 \(n\) 的集合给出同一个模型类的一列，而无限纯集的句子集是它们的极限。若给第 \(n\) 个有限结构权重 \(2^{-n}\)、无限结构权重 0，则 \(d(\sigma_k,\bot)\to0\)，而交集 \(\bigcap_k\sigma_k\) 仍由一个零权世界实现。于是“距离趋于零”和“没有反例”不是一回事。在第 2 节我们靠正权使两者等价；在无限情形，零权世界仍可能在闭包的拓扑中承担不可删除的逻辑信息。这就是“只凭概率为零不能抹掉逻辑必需条件”的精确来源。
+
+\paragraph{量词消去通常不连续。}
+把语言扩充为完全可数理论 \(T\) 的逐层公式代数 \(B_n(T)\)，令
+\[
+E_n:B_{n+1}(T)\to B_n(T),\qquad E_n(R)=\exists x_{n+1}R.
+\]
+在每层任选严格正权重测度 \(d_n\) 后，下面几件事等价：每个 \(E_n\) 在 \(\bot\) 处连续；每个 \(E_n\) 处处连续；每个 \(B_n(T)\) 有限；\(T\) 可数范畴（可数模型在同构意义下唯一）。这是 Ryll--Nardzewski 的一个标准表述。直观上，若某一层有无穷多个越来越小的原子，每一个“存在闭包”都等于真，但它们的距离趋于零；量词会把细小差异放大成 1。因而有限世界部分的直觉不能不加说明地推到无限逻辑。
+
+\begin{warning}[两种连续性]
+“把带 \(n+1\) 个变元的完整答卷限制到前 \(n\) 个变元”是连续的（只需查同样的问题），但“把公式 \(R\) 投影成 \(\exists yR\)”未必连续（小区域可以投影成整层）。命题 3 的等价条件讨论的是后者，不是前者。
+\end{warning}
+
+\medskip
+\begin{keybox}[走向卷三：从见证选择到等变记忆]
+上面的轨道--稳定子公式解决了“给定纤维中能否一致选见证”。若把“历史”也当作状态，就要问：一个状态能忘掉多少历史，仍然保留以后所有选择？卷三把有限证明组织成 \textbf{witness tower}
+\[
+X_m\to X_{m-1}\to\cdots\to X_0,
+\]
+每一步是 split（处理所有字母）或 choice（选一个字母），从叶反向剪枝到所有能出现在获胜策略中的历史。一个等变表示 \(q_k:X_k\twoheadrightarrow Q_k\) 必须满足确定更新 \(q_{k+1}(ha)=\delta_k(q_k(h),a)\)；其层宽是 \(|Q_k|\)。这里出现四个不同的量：后缀残差宽度 \(R_k\)、保留所有局部等变问答的 \(B_k\)、重放全部指定策略的 \(U_k\)、只执行一棵最优证明树的 \(E_k\)。尤其是：要让 \(q_k(h)\) 保留所有等变局部答案，必须且只须保持稳定子
+\[
+\Gamma_{q_k(h)}=\Gamma_h,\qquad
+B_k=\sum_{[r]}\sum_{[H]}[\Gamma:H].
+\]
+因此卷三把本节的“等变选择”推进为“等变记忆”：状态不仅要记得哪些后缀合法，还要记得历史在群作用下的对称性。详见配套卷三第 2--4 章。
+\end{keybox}
+
+
+\section{观察：决策树、共同可观察性与一个环}
+
+\label{sec:observation}
+前几节把命题当作真值函数，把插值当作中间命题。现在问一个更接近“认识过程”的问题：一个观察者实际能\textbf{共同得到}哪些答案？这会把“区间”变成“单形”。这一节不只是趣味的收尾：与卷三的 witness tower 和 proof width 相连，它是“观察／策略／状态宽度”这一条主线的入口。
+
+\noindent{\small 为避免与卷三的残差宽度 \(R_k\)、反向特征宽度 \(D_k\) 混淆，本节的两个观测专用量记作 \(D_k^{\mathrm{obs}},R_k^{\mathrm{obs}}\)。}
+
+设每个问题只能读取一个比特，下一位问什么可以依赖以前的回答；按最坏情形计问题数。给定有限世界集（或一个承诺集）\(\Omega\) 和允许的基础问题，深度不超过 \(k\) 的二叉决策树的每片叶子代表一群尚未区分的世界。若某叶子同时含有必真区域 \(T\) 与必假区域 \(F\)，不论怎样填答案都可能错；否则它的回答被强制，或在 \(U\) 中自由。给所有自由叶填好真假，就得到一个插值式。
+
+\begin{definition}[共同可观察复形]
+固定允许的问题。称一族插值式\textbf{可由同一棵深度不超过 \(k\) 的树共同读出}，如果每个叶子上能同时写出这族答案的真值。把每个可得的答案作为一个顶点，把能由同一棵树共同读出的 \(r+1\) 个答案张成一个 \(r\)-单形；所得单纯复形记作 \(K_k\)。
+\end{definition}
+
+记
+\[
+D_k^{\mathrm{obs}}=\max\{\,d(I,J):I,J\text{ 都可由深度}\le k\text{ 的树给出}\,\},
+\]
+\[
+R_k^{\mathrm{obs}}=\max\{\,\mu(\text{一棵合格树的自由叶并}):\text{树深}\le k\,\}.
+\]
+有
+\[
+R_k^{\mathrm{obs}}\le D_k^{\mathrm{obs}}\le R_{2k}^{\mathrm{obs}}\le u. \tag{7.1}
+\]
+中间一步的理由是：若两棵树分别给出相距 \(D_k^{\mathrm{obs}}\) 的两个答案，把第二棵树接到第一棵的每片叶后，合起来至多 \(2k\) 问；凡两答案不同的叶子必仍落在 \(U\) 中。上界之所以用 \(2k\) 而不只是 \(k\)，正说明“两种观察可以两两分别完成”不等于“能由一次考察共同完成”；这个界对每个正整数 \(k\) 都是锐的。
+
+\begin{examplebox}[五世界中的三个答案与一个填面]
+在表 \ref{tab:fiveworlds} 的五行承诺下，任意两个 \(P,Q,R\) 都可由两次提问共同读出（问两个相应坐标）。但三列一起能把五行分开；深度 2 的树至多有 \(2^2=4\) 片叶，故三者不张成 \(K_2\) 的一个二维面，只留下三条边组成的环。
+
+然而
+\[
+T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
+\]
+是第四个插值答案：只要读出 \(P,Q\) 就能同时得到 \(T_0\)，另外两对也一样。于是 \(P,Q,T_0\) 三点可由同一棵两问树得到，\(Q,R,T_0\) 及 \(R,P,T_0\) 也是。三个小三角形填满了原来那个大环——尽管没有任何一棵两问树能同时给出 \(P,Q,R\) 三者。
+\end{examplebox}
+
+这说明“一个环在复形里是否被填掉”取决于我们是否把\textbf{其他可由同一观察得到的答案}也算进来。若只画三个人读到的三个答案，看不到这张面；补上第四列后，大环被三个小三角面填掉，虽然大三角面本身仍不属于 \(K_2\)。这一观察会把证明几何中的“环”与“填面”引入下一部分：在 Goldberg 网格上，闭路可以被额外的路径、额外的中间公式或额外的提问填掉。
+
+
+
+\part{算术表达式几何、Cayley 模型与算术}
+
+\section{从真假比例到上半平面：Cayley 模型与 \texorpdfstring{\(\Gamma_4\)}{Gamma4}}
+
+\subsection{同一个赋值：\texorpdfstring{\(a=-x/y\)}{a=-x/y}}
+
+第 4 节把条件真值比例写成 \(v=-x/y\)。在算术表达式几何中，这个赋值不是权宜的坐标，而是主空间上的一个基本函数。设
+\[
+\mathbb H=\{\tau=x+iy:y>0\},\qquad
+g_{\mathrm{hyp}}=\frac{dx^2+dy^2}{y^2},
+\]
+定义
+\[
+a(\tau)=-\frac{\Re\tau}{\Im\tau}=-\frac{x}{y}. \tag{8.1}
+\]
+在双曲度量 \(g_{\mathrm{hyp}}\) 下取向量场
+\[
+E=-y\partial_x,\qquad F=-y\partial_y.
+\]
+直接计算：
+\[
+Ea=-\frac1y\cdot(-y)=1,\qquad
+Fa=-\frac{x}{y^2}\cdot(-y)=\frac{x}{y}=a,
+\]
+且
+\[
+|\nabla a|^2_{g_{\mathrm{hyp}}}
+=y^2\left(\frac1{y^2}+\frac{x^2}{y^4}\right)=1+a^2. \tag{8.2}
+\]
+\(E\) 的流平移 \(a\mapsto a+t\)（加法）；\(F\) 的流把 \(a\mapsto e^t a\)（乘法）。所以第 1--4 节用来量真假比例的函数，在 AEG 中同时是“加法方向”和“乘法方向”的势函数。水平线是加法流线，竖直线是乘法流线；\(a\) 的等值线则是从原点出发的射线。更细的规范见笔记 020 对早期说法的订正。
+
+\begin{keybox}[两个几何在这里第一次接上]
+有限逻辑的插值部分把真值比例 \(v\) 提升到 \((x,y)\) 的仿射变换；AEG 把同一个 \(a=-x/y\) 当作整个上半平面的赋值。两者共享的不是比喻，而是\textbf{同一个函数}：
+\[
+v=-\frac{x}{y}=a(\tau),\qquad |\nabla a|^2_{g}=1+a^2.
+\]
+“\(a\) 的等值线是什么、流是什么、哪些离散对称保持它”——这些问题把第 4 节带向 \(\Gamma_4\)。
+\end{keybox}
+
+\subsection{四阶 Hecke 群与 \texorpdfstring{\(\{\infty,4\}\)}{{∞,4}} 模型}
+
+在 \(\mathbb H\) 上取 Möbius 变换
+\[
+J\tau=-\frac1\tau,\qquad T\tau=\tau+\sqrt2,\qquad
+\Gamma_4=\langle J,T\rangle. \tag{8.3}
+\]
+这是参数为 \(2\cos(\pi/4)=\sqrt2\) 的 Hecke 三角群，也就是 \(q=4\) 的 Hecke 群，orbifold 类型为 \((2,4,\infty)\)。它来自 \(\{\infty,4\}\) 铺砌（1-骨架是四正则树，对偶是 \(\{4,\infty\}\) 的理想四边形铺砌）：一个四边形面的“中心”被四阶旋转固定，群的生成元由一个二阶椭圆元素和一个抛物平移组成。令
+\[
+U=JT.
+\]
+则 \(U\) 是四阶椭圆元素，固定点恰为
+\[
+\eps=\frac{-1+i}{\sqrt2}.
+\]
+确实 \(a(\eps)=1\)，而四个相邻点 \(U^jJ\eps\)（按循环次序）给出读数
+\[
+-1,\quad 3,\quad 7,\quad 3. \tag{8.4}
+\]
+“3 为什么出现两次”后来成为整篇 Cayley 论文的起点：数值 \(a\) 在轨道 \(V=\Gamma_4\eps\) 上不是单射。
+
+用 \(a_j=a(U^j\tau)\)（下标模 4）可以重建一个三维向量
+\[
+P(\tau)=\frac12\bigl(a_0+a_2,\ a_2-a_1,\ a_0-a_1\bigr)=(H,X,Y). \tag{8.5}
+\]
+直接代入可得
+\[
+H^2-X^2-Y^2=1,\qquad H>0. \tag{8.6}
+\]
+令 \(\calL\) 为这个双曲面上的整数点格：
+\[
+\calL=\{(H,X,Y)\in\mathbb Z^3:H^2-X^2-Y^2=1,\ H>0\}.
+\]
+Cayley 论文的主要定理是：
+\[
+P(\Gamma_4\eps)=\calL. \tag{8.7}
+\]
+而且两点距离达到可能的最小值，当且仅当其 Lorentz 配对为 3；这些最小边构成一棵四正则树。换句话说，\(\{\infty,4\}\) 的四叉树、Hecke 群的轨道和整数 Lorentz 格是同一个对象的三张脸。自由生成元可取
+\[
+A=JU^2,\qquad B=U^{-1}AU,
+\]
+而 \(A,B\) 自由地、单传递地作用于 \(\calL\)；这棵树就是自由群 \(F_2\) 的 Cayley 图。
+
+\begin{keybox}[Cayley 模型的准确定义]
+按较新的 Cayley 论文，\textbf{Cayley 模型}指：
+\[
+\text{带标号的四叉树}\ +\ \Gamma_4\text{ 的 Hecke 实现}\ +\ \text{赋值 }a.
+\]
+欧氏二进方框图只是早期用于记录字数顺序的对照图；它的 Manhattan 深度度量在分支脊上有分布曲率，不能直接当作全局光滑的双曲模型。019 的 Schwarz--Christoffel 方盘则是同一条 \(\{\infty,4\}\) 路径的另一个光滑实现。
+\end{keybox}
+
+\subsection{两个小结果：读数与纤维}
+
+Cayley 论文还给了两个展示“局部数值不能决定历史”的定理。对任意奇数 \(m\)，令 \(N_m=(m^2+1)/2\)。在线性轨道上，
+\[
+\{\tau\in V:a(\tau)=m\}
+=
+\left\{\frac{-m+i}{\sqrt2\,u}:u\in\mathbb Z_{>0},\ u\mid N_m\right\}. \tag{8.8}
+\]
+因此纤维大小就是 \(N_m\) 的正因子个数：例如 \(m=3\) 时 \(N_3=5\)，有两个因子 \(1,5\)，于是两个不同的点都读出 \(3\)。这与第 2 节“距离只给反例的总权重，不给反例的名字”的主题相呼应：这里连一个值都不决定点，必须知道高度/因子或历史。
+
+另一个结果是：若 \(\Gamma_4\eps\) 上两点的读数相同，则它们的 Lorentz 配对至少为 17，并且这个下界可以达到（\(m=3,u=1,5\)）。这提示“重复读数是真实的几何现象，不是坐标选择造成的假象”。
+
+\begin{remark}[不要把 \(\Gamma_4\) 与 \(\Gamma(4)\) 混为一谈]
+\(\Gamma_4\) 是 q=4 Hecke 群 \(H(\sqrt2)\)，其一个模型由 \(J,T\) 生成，orbifold 是 \((2,4,\infty)\)。主同余子群 \(\Gamma(4)\) 是另一个对象。记号相同只是传统缩写相同。
+\end{remark}
+
+
+\section{Eisenstein 整数：真值计数的算术}
+
+\subsection{从两列真值到一个 Eisenstein 整数}
+
+回到有限世界集 \(\Omega\)，取两列真值 \(A,B\)（\(A\) 前者、\(B\) 后者）。令
+\[
+h=|\Omega\setminus A|,\qquad k=|B|\quad\text{（当世界等权时便是质量）}.
+\]
+取
+\[
+\eta=e^{\pi i/3},\qquad \eta^2=\eta-1,\qquad
+\Lambda_E=\mathbb Z[\eta]=\mathbb Z[\omega]\quad(\omega=\eta^2),
+\]
+并定义
+\[
+\alpha=h+k\eta\in\Lambda_E. \tag{9.1}
+\]
+它的 Eisenstein 范数是
+\[
+N(\alpha)=|\alpha|^2=h^2+hk+k^2. \tag{9.2}
+\]
+当两列真值数相等（\(|A|=|B|\)，等价于 \(h+k=n\)）时，
+\[
+N(\alpha)=n^2-hk
+\]
+正好是满足 \(A(u)\to B(w)\) 的有序世界对 \((u,w)\) 的数量：此时有 \(k=n-h\) 个世界使 \(A\) 为真、\(h=n-k\) 个世界使 \(B\) 为假，故失败对为 \(hk\)，成功对为 \(n^2-hk\)。若两列真值数不等，则 \(h+k\ne n\)，这一等式一般不再成立；这是后面所有“单个 Eisenstein 商”结论的前提。
+
+\begin{keybox}[等真值数条件]
+\[
+\begin{gathered}
+|A|=|B|
+\iff h+k=n
+\iff \text{周期格在 }\eta\text{ 下不变}\\
+\iff \text{一个 }\alpha\text{ 同时控制网格、范数与 Goldberg}.
+\end{gathered}
+\]
+一般情形仍然有 L 形最短距离图，但不能硬套六重对称和单个 \(\alpha\) 的 Goldberg 商。
+\end{keybox}
+
+\subsection{周期格、商与最短闭路}
+
+把 \(A\) 的假位置排在前面、\(B\) 的真位置排在前面，得到 \(n\times n\) 的方阵；世界对 \((u,w)\) 对应一个格子。设 \(h\) 是 \(A\) 的假数，\(k\) 是 \(B\) 的真数；在等真值数情形 \(h+k=n\)。周期格由
+\[
+u=(n,-(n-k)),\qquad v=(-(n-h),n) \tag{9.3}
+\]
+生成，记 \(L=\mathbb Z u+\mathbb Z v\)。把格点 \((i,j)\) 用 \(\Lambda_E\) 的坐标 \(i+j\eta\) 来读；有一个漂亮的旋转判据：
+\[
+\eta L=L\quad\Longleftrightarrow\quad |A|=|B|.
+\tag{9.4}
+\]
+在等真值数时，
+\[
+L=(h+k\eta)\Lambda_E=\alpha\Lambda_E. \tag{9.5}
+\]
+于是
+\[
+G_\alpha=\Lambda_E/\alpha\Lambda_E,\qquad
+|G_\alpha|=N(\alpha). \tag{9.6}
+\]
+这个有限 Abelian 群的 \(N\) 个点是周期网格的“端点等价类”。
+
+还有一条更接近“闭合走法”的读法。把一列真值表的 0 读作加 1，把 1 读作加 \(\eta\)，在 \(G_\alpha\) 中走：一个有 \(h\) 个 0、\(k\) 个 1 的长度 \(n\) 的词，其总位移就是
+\[
+h\cdot1+k\cdot\eta=\alpha\equiv0\pmod{\alpha\Lambda_E}.
+\]
+所以\textbf{每个含这组计数的真值列都给出一个长度 n 的闭路}。反过来可以证明（Cayley/Hübl 的原始论证，此处只陈述）：从固定起点出发，最长的真闭路长度是 \(n\)，而这些最短非空闭路恰好就是这些 \(\binom{n}{k}\) 个真值列。这把“真值表列”变成了“群里的最短闭合词”。
+
+\begin{example}[\((h,k)=(3,2)\)，\(N=19\)]
+取五世界中的 \(P,Q\)：\(P\) 有 3 个假位置，\(Q\) 有 2 个真位置，故
+\[
+\alpha=3+2\eta,\qquad N=3^2+3\cdot2+2^2=19.
+\]
+\(G_\alpha\) 有 19 个元素。五个世界中 \(c\) 的真值对为 \((P(c),Q(c))=(1,0)\)，是 \(P\to Q\) 的唯一反例。后面在 L 形图中它会对应一个“多走 5 步”的格子；这个 5 正是 \(|P\setminus Q|\) 的权重贡献。
+\end{example}
+
+\subsection{L 形最短距离图：反例就是捷径}
+
+这一小节给出第二篇论文的另一条主要链：它不使用 \(h+k=n\)，而先对任意 \(h,k>0\) 构造方阵。
+
+设 \(A,B\) 非恒定，\(h=|\Omega\setminus A|\)，\(k=|B|\)，\(n=|\Omega|\)。在 \(n\times n\) 的格子上，格子 \((i,j)\) 代表有序世界对 \((u,w)\)，其中 \(i\) 是 \(u\) 在“\(A\) 的假位置优先”排序中的位置，\(j\) 是 \(w\) 在“\(B\) 的真位置优先”排序中的位置。格子检验实质蕴含 \(A(u)\to B(w)\)；它不成立的区域正是
+\[
+(i,j)\in D \iff i<h\ \text{或}\ j<k. \tag{9.7}
+\]
+所以 \(D\) 是一个 L 形区域。由同一个世界在两个排序中的位置得到的格子 \((i(w),j(w))\) 称为\textbf{标记格}。
+
+用周期格 \(L\) 把格点按同余类粘起来，记 \(\ell(i,j)\) 为从原点到 \((i,j)\) 所在类的最短东/北步数。对 \(D\) 中的每个类取唯一代表，论文证明
+\[
+i+j-\ell(i,j)=(h+k)\min\!\left\{\left\lfloor\frac i h\right\rfloor,
+\left\lfloor\frac j k\right\rfloor\right\}. \tag{9.8}
+\]
+这是从原点到该格子的步数超过最短值的“绕路量”。在标记格上，正绕路量当且仅当该世界是 \(A\to B\) 的反例。因此
+\[
+A\models B
+\iff
+\text{所有标记格都已是最短走法}. \tag{9.9}
+\]
+若只计正绕路格的密度，则它就是有向误差：
+\[
+\varepsilon(A,B)=\frac{1}{n^2}\#\{w\in\Omega:i(w)+j(w)>\ell(i(w),j(w))\}
+\]
+（一般情形；等权情形下即 \(\mu(A\setminus B)\)）。在等真值数情形，进一步有
+\[
+\frac{d(A,B)}{2}=\varepsilon(A,B)
+=\frac{1}{n^2}\sum_{w\in\Omega}\bigl(i(w)+j(w)-\ell(i(w),j(w))\bigr).
+\tag{9.10}
+\]
+在五世界 \(P,Q\) 例中，唯一的反例 \(c\) 的格是 \((3,3)\)，其绕路量为 \(6-1=5\)，于是
+\[
+\frac{d(P,Q)}2=\frac5{25}=\frac15=e(P,Q).
+\]
+这就是“反例成为捷径”的精确读法：\textbf{一个世界反驳蕴含，等价于它的标记格在周期网格上可以少走几步。}
+
+\subsection{Goldberg 细分}
+
+在等真值数 \(h+k=n\) 的情形，\(N=|\alpha|^2\) 还控制一个 Goldberg--Coxeter 细分：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 把正二十面体的三角面展开到 Eisenstein 平面 \(\Lambda_E\) 上；
+  \item 画细网格 \(\alpha^{-1}\Lambda_E\)，把细边穿过接缝按展开继续；
+  \item 取对偶：每个细顶点周围放一个多边形，就得到 Goldberg 多面体；
+  \item 商 \(\Lambda_E/\alpha\Lambda_E\) 的剩余类标记细顶点/面片。
+\end{itemize}
+此时每一步原三角形被细分为 \(N\) 个小三角形，所以球面三角剖分有
+\[
+20N\ \text{个小三角形},\qquad
+\#\{\text{对偶多面体的面}\}=10N+2.
+\]
+对偶多面体有 12 个五边形和 \(10(N-1)\) 个六边形。对 \(\alpha=3+2\eta\)（\(N=19\)），就是 12 个五边形加 180 个六边形。
+
+\begin{remark}[同一范数的两种参数]
+Eisenstein 范数不是单射：例如 \((h,k)=(6,5)\) 与 \((9,1)\) 都给出 \(N=91\)，但最短闭路长度分别为 11 与 10。因此“同一个半径（范数）”可以有不同的返回长度；几何上不能只记 \(N\)，还要记 \(\alpha\) 的方向或参数对。
+\end{remark}
+
+\begin{keybox}[算术链]
+\[
+(h,k)\xrightarrow{\ \alpha=h+k\eta\ }\Lambda_E
+\xrightarrow{\ N(\alpha)=h^2+hk+k^2\ }
+\begin{cases}
+\text{满足 }A(u)\to B(w)\text{ 的有序对数}\\
+\text{商 }\Lambda_E/\alpha\Lambda_E\text{ 的大小}\\
+\text{Goldberg 细分的参数 }N
+\end{cases}
+\]
+这条链只在等真值数时由一个 \(\alpha\) 统一；它是“有限逻辑几何”第一次真正进入 Eisenstein 的整数算术。
+\end{keybox}
+
+
+\section{三方向、三重覆盖与证明输送}
+
+\subsection{三个方向从哪里来}
+
+Eisenstein 环模 2 有四个元素：
+\[
+\Lambda_E/2\Lambda_E\simeq\mathbb F_2^2.
+\]
+三个非零类在每个三角格子的顶点上对应三条边的方向。选一组有序基，可以把它们分别叫作时、空、构（或在证明演算的约定下记作 \(E,L,J\)）。换基会把三个名字按 \(S_3\) 置换；乘以 \(\eta\) 则在三个非零类上作三循环。\textbf{几何只给三位一体的方向，逐个命名还要选标架}。
+
+在 Goldberg 三角剖分上，绕一个顶点走：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 六价顶点：平行移动后三个方向各自复原；
+  \item 五价顶点：三个方向循环置换一次。
+\end{itemize}
+所以要把三个名字在整个球面上一致地带回来，必须取一个覆盖来消去这个三阶 holonomy。最小连通覆盖是三重覆盖；它只在十二个五价顶点处分歧。紧化后由 Riemann--Hurwitz
+\[
+2g-2=3(-2)+12(3-1)=18
+\]
+得
+\[
+g=10,\qquad H_1(C,\mathbb Z)\simeq\mathbb Z^{20}. \tag{10.1}
+\]
+这个方向覆盖与 Goldberg 细分参数无关：在同一个展开球面上所有参数给出同一张“标架曲面”。
+
+\subsection{旗标图与带颜色的路径}
+
+最粗的 Goldberg 网格有 20 个定向三角面。一个\textbf{旗标}是“面 \(i\) 加上它的一条指定边”，记作
+\[
+3i+r,\qquad i=0,\dots,19,\quad r\in\mathbb Z/3,
+\]
+共 60 个。每走过一面的一条边，就在新面上按下面规则给另一条边定色。若从面 \(i\) 的边 \(a\) 越过邻面 \(j\) 的边 \(b\)，则新余数与其颜色为
+\[
+r'=r+b-a\pmod3,\qquad
+\text{颜色}=a-r\pmod3\in\{0,1,2\}. \tag{10.2}
+\]
+约定三种颜色依次代表
+\[
+E,\quad L,\quad J.
+\]
+于是颜色词就是曲面上的路径词。每种颜色都是对合：沿原边返回时颜色重复，路径回到原旗标。
+
+但路径词要成为证明，必须满足三条额外条件：
+\begin{enumerate}[leftmargin=1.6em]
+  \item 它要能被解析成某棵后序树的动作词；
+  \item 对每个非空前缀，\(\#E-\#J>0\) 且最终 \(\#E-\#J=1\)（证明栈不能在中途取空）；
+  \item 实际连接时中项公式要逐字匹配，不能只匹配“形状”。
+\end{enumerate}
+几何上相邻同色对可以直接删去，得到约化词
+\[
+\operatorname{red}(xx)=\varnothing\quad(x\in\{E,L,J\}).
+\]
+但\textbf{约化不是逻辑操作}：\(EE\) 在几何上回到原点，在证明栈上却是两次压栈。这是后面“同调允许、证明不合法”的第一层原因。
+
+\subsection{输送算子}
+
+\paragraph{关系栈。}
+栈上的每一项是一张关系表：条目 \((x,y)\) 记录 \(W(x)\leftrightarrow W(y)\) 的全部证明见证，其中
+\[
+W(x_1\cdots x_n)=x_1\to(x_2\to(\cdots\to(x_n\to Z)))
+\]
+的末项 \(Z\) 固定，\(x_i\) 是单个前件字母。路径每读一个颜色，就按相应规则压栈、替换栈顶或合并栈顶两张表。两路径相接记作 \(pq\)，其算子是
+\[
+T_{pq}=T_q\circ T_p. \tag{10.3}
+\]
+更精确地，三种颜色把可能的证明规则作形式求和（其中 \(e,S,D,B,u,m\) 是若干已证派生规则的缩写；\(\Lambda_k\) 表示剥去 \(k\) 个共同外层前件；不必逐个记住展开式，关键是它们把同一颜色词可能对应的见证作形式求和）：
+\[
+\begin{aligned}
+K_E&=e[E]+S[S]+D[D]+B[B],\\
+K_L(A)&=(\Lambda_1A)[L]+(\Lambda_3A)[T]+(A\cdot u)[U],\\
+K_J(A,B)&=(A\cdot B)[J]+(A\cdot B\cdot m)[M],
+\end{aligned}
+\]
+其中 \(\cdot\) 是关系复合，\(\Lambda_k\) 要求 \(k\) 个共同前件，\([r]\) 只是在见证上记下所用规则。于是有\textbf{输送引理}：
+\[
+K_t(x,y)\neq\varnothing
+\iff
+\text{颜色词 }t\text{ 能解析为 }W(x)\leftrightarrow W(y)\text{ 的合法标注证明}. \tag{10.4}
+\]
+系数还计数不同的合法标注，故可作精确的证明计数与反推。这里是“证明输送”的硬核：路径操作的对象是关系/见证，而不是第 5 节的真值函数。
+
+\begin{cautionbox}[三条不能跳过的界线]
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{真值输送} \(F_{S,g}(U)=\neg S\cup gU\) 只在集合/真值层成立；它不产生证明路径。
+  \item \textbf{几何闭路}（约化颜色词、同调类）只是证明的候选；它不保证栈合法或中项公式存在。
+  \item \textbf{同调类}填面会把有向边计数 \(C\) 抹掉；有些命题只在同调 \(H\) 下能缩短，在固定有向链 \(C\) 下不能。
+\end{enumerate}
+\end{cautionbox}
+
+\subsection{三项资源与几个代表性现象}
+
+证明树有三个自然的资源读数：
+\[
+\begin{array}{ll}
+T & =\text{树高（以原始改写叶为第 0 层）},\\
+X & =\text{先左后右求值时的证明值栈峰值（不算语法项）},\\
+K & =\text{一元提升/派生调用的次数}.
+\end{array}
+\]
+三者不是同一个次序的代理。以下都是札记中实际算出的有限例或形式化结果，用来说明“几何不能只靠一个数”：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.29\textwidth}X}
+\toprule
+现象 & 内容\\
+\midrule
+同统计量而不同周期 &
+两份证明可同有 \(T=7,X=4,K=7\)，相邻有序动作对计数也相同，却在亏格 10 曲面上给出不同的 \(H_1\) 类；旋转轨道可生成指数 4 的子格，商只剩两个奇偶量。\\
+同 \((T,X,K)\) 而不同字节 &
+CABCBA 的两棵括号树都给出 \((7,4,7)\)，压缩证明却分别占 180 与 205 字节；不同的“中间公式宽度/跨切口共享量”没有被三项统计量记录。\\
+沿面改道可少一次调用 &
+在保持填面后同调类 \(H\) 时，540 个六字母入口中有 87 个从 14 步降到 13 步；若固定有向链 \(C\)，不能降。改道把六条边换成九条边，看似绕远，证明反而更短。\\
+深度换字节 &
+保持约化轨迹的括号重排可把 \(n=80\) 的依赖深度从 85 降到 14，但字节从 1979 涨到 4281；再用共享引理 \(H_2\) 生成全部 20 个往返，深度到 10，完整文件 2276 字节（原链 2950），同时达到“深度 10 时至少 40 次额外改写”的下界。\\
+\bottomrule
+\end{tabularx}
+\caption{证明几何中的资源非单调性。数值取决于固定的语法、规则、编码与有限实验范围。}
+\end{table}
+
+\begin{keybox}[证明几何的教训]
+几何轨迹和同调类提供\textbf{候选}，但合法证明还要求：
+\[
+\text{后序树条件}\ +\ \text{证明栈前缀高度}\ +\ \text{精确中间公式匹配}.
+\]
+同一命题的最短路径、最小依赖深度、最少改写、最小文件字节可以是不同的对象。用任何一个单一指标替代其余指标，都会产生反例。
+\end{keybox}
+
+\medskip
+\noindent\textbf{延伸（配套卷二的计量层）。}
+本节的 \(T,X,K\) 是抽象改写树的资源读数。进入真实 \texttt{set.mm} 证明库还要加入：Metamath 的 RPN 验证栈、\texttt{\$d} 互异变量条件、固定编码下的解码操作数 \(M\) 与字节数，以及把全部定理引用递归展开后的逻辑高度 \(H\)。例如札记 09 的 flt3lemD 改写使局部深度 \(20\to12\)，但 flt3 的全展开高度只从 \(45{,}771\) 降到 \(45{,}756\)，因为它还要与其他最长路径竞争。详见卷二第 2--5、8 章。
+
+\medskip
+\noindent\textbf{另一条延伸（配套卷三的宽度层）。}
+不要把这里的 \(T,X,K\) 或卷二里的字节数，混同于卷三的 \textbf{proof width}。后者是在证明的每个切割处，按等变确定更新压缩历史后，每层最少的状态类数；它计数的是层上顶点，不计数栈深、展开高度或原语步数。卷三的中心发现是：即使分别给出最优的后缀识别宽度、局部等变宽度、策略重放宽度，也可能无法以常数因子控制一棵最优证明的总成本；逐切割的最小值 \(\sum E_k\) 与全局最优树成本 \(C_\Gamma\) 可以相差无界倍。\textbf{“我们目前测了哪些成本”与“最小状态记忆是多少”是两个不同的问题。}
+
+\subsection{一个小型“捷径”计数}
+
+笔记 06 的 \(A(u)\to B(w)\) 图也提醒：把证明写成路径后，“少一次调用”与“少一次原始改写”不是同一概念。由同调允许的 87 个入口从 14 步降到 13 步，但其中 68 个入口展开后的原始改写次数反而上升；有的入口通过多走几步（从六边改成九边）换来了更浅的树。这里“步数”应理解为所选派生规则的语言长度，不是曲面上的欧氏长度。
+
+
+\section{边界上的会合：\texorpdfstring{\(\Gamma_4\)}{Gamma4}、Eisenstein 乘法与三次式检验}
+
+\label{sec:boundary-group}
+
+到现在为止，\(\Gamma_4\) 是上半平面上的双曲等距群，Eisenstein 整数是真值计数和 Goldberg 细分的算术，Goldberg 网格是证明路径的曲面。还缺一座有限域上的桥，它来自三点的“Goldberg 三次式”和斜率坐标。
+
+\subsection{从 \texorpdfstring{\(\Gamma_4\)}{Gamma4} 到有理边界}
+
+沿用第 8 节的 \(\tau\) 坐标，令
+\[
+z=\frac{\tau}{\sqrt2}.
+\]
+在 \(z\) 坐标下，\(\Gamma_4\) 的生成元变成
+\[
+T(z)=z+1,\qquad J(z)=-\frac{1}{2z}. \tag{11.1}
+\]
+注意这两个 Möbius 变换的系数现在落在 \(\mathbb Z[1/2]\) 中，因此可以对几乎每个素数 \(p\) 约化到射影直线 \(\mathbb P^1(\mathbb F_p)\)。这一步不是把上半平面“模掉”，而是把群的字作用看成边界上的射影变换；对有限域上的检验而言，\(z=h/k\) 直接是一个有限斜率。
+
+\subsection{Eisenstein 乘法给出的三阶变换}
+
+另一方面，取斜率
+\[
+z=\frac{h}{k}\in\mathbb P^1,
+\]
+让 Eisenstein 单位 \(\eta=e^{\pi i/3}\) 乘以 \(h+k\eta\)：
+\[
+(h+k\eta)\eta=h\eta+k\eta^2=-k+(h+k)\eta.
+\]
+故在斜率上它诱导
+\[
+R_E(z)=\frac{-k}{h+k}=-\frac1{z+1}. \tag{11.2}
+\]
+\(R_E\) 是三阶射影变换。它循环置换三个点
+\[
+D=\{z:hk(h+k)=0\}=\{\infty,0,-1\}. \tag{11.3}
+\]
+具体地，
+\[
+\infty\longmapsto0\longmapsto-1\longmapsto\infty.
+\]
+这就是札记中所谓的\textbf{Goldberg 三次式}检验的三个根。模 2 时 \(-1\equiv1\)，所以 \(D\) 的约化恰好是 \(\Lambda_E/2\Lambda_E\) 中三个非零类在 \(\mathbb P^1(\mathbb F_2)\) 上的像；这就是前面“三个方向”的算术来源。
+
+\subsection{在 \texorpdfstring{\(\mathbb P^1(\mathbb F_p)\)}{P1(Fp)} 上的群}
+
+设 \(p\ge5\) 为素数。把 (11.1)--(11.2) 约化到 \(\mathbb P^1(\mathbb F_p)\)，得到有限的 Möbius 变换。一个基本事实是
+\[
+\langle T,R_E\rangle=PSL_2(\mathbb F_p), \tag{11.4}
+\]
+而加入 \(J\) 后
+\[
+\langle T,R_E,J\rangle=
+\begin{cases}
+PSL_2(\mathbb F_p),&2\text{ 是平方}\pmod p,\\
+PGL_2(\mathbb F_p),&2\text{ 非平方}\pmod p.
+\end{cases} \tag{11.5}
+\]
+等价地，\(p\equiv\pm1\pmod8\) 时留在 \(PSL_2\)，\(p\equiv\pm3\pmod8\) 时扩为 \(PGL_2\)。此外在 \(\mathbb P^1(\mathbb F_p)\) 上有
+\[
+R_E=T^{-1}JT^{(p-1)/2}J. \tag{11.6}
+\]
+所以两套字母表 \(\langle T^{\pm1},J\rangle\) 与 \(\langle T^{\pm1},J,R_E^{\pm1}\rangle\) 生成同一个有限群；改变的是表达同一检验所需的字长与报告数。群相等不等于路径代价相等（这也是第 10 节“多项式长度不能代替字长”的另一个版本）。
+
+\begin{keybox}[\(\Gamma_4\) 与 Eisenstein 的接口不是子群关系]
+\[
+\Gamma_4\subset PSL_2(\mathbb R)\quad\text{来自 }\mathbb Q(\sqrt2)\text{ 的四叉树；}\qquad
+R_E\text{ 来自 }\mathbb Q(\sqrt{-3})\text{ 的单位。}
+\]
+两者不能互为子群，也没有同一个 Weyl 作用。它们真正相遇在
+\[
+\boxed{\ \mathbb P^1(\mathbb F_p),\quad T(z)=z+1,\quad J(z)=-\frac1{2z},\quad
+R_E(z)=-\frac1{z+1},\quad D=\{\infty,0,-1\}.}
+\]
+\end{keybox}
+
+\subsection{三点检验与移动检验}
+
+令 \(D=\{\infty,0,-1\}\)。在 \(\mathbb P^1(\mathbb F_p)\) 上，一个变换 \(g\) 把三点检验搬到 \(gD\)。第 5--6 节的“不变插值”与“见证输送”在有限域上有了具体的检验集合：对 \(gD\) 的像取交、取否定、按群移动，就能用较少的观察分离点。这里不展开所有计数，只记录与主题有关的几点：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 三点集的对称子群是 \(S_3\)，由 \(R_E\) 与反射生成；在 \(PSL_2\) 中只留下部分对称。
+  \item 若只用 \(\mathbb Z[2^{-1}]\) 的两个生成元 \(T,J\)，原像集合的选择受限；加入 \(R_E\) 可能减少所需报告数，即使它已经在同一个有限群里。这正是“同一群、两种代价”的简单例子。
+  \item 当 \(p=11\) 时，\(D\) 的轨道在 \(PSL_2\) 与 \(PGL_2\) 下都覆盖全部 \(\binom{12}{3}=220\) 个三点集；两种一致方向的选择在 \(PGL_2\) 下消失。两个具体闭路分别是 \(R_E\) 与 \(L=P^{-1}JP\)（其中 \(P=T^{-1}JTJ\)）：\(R_E\) 保持 \(D\) 上两个循环方向，\(L\) 固定顶点 \(\infty\)，它们的共同不动点集为空。这又是“每个变换有不动点不等于全群有共同不动点”的例子。
+\end{itemize}
+
+\begin{remark}[看得到多远]
+第 11 节的有限域群作用是“移动检验/决策树”的算术层。它与第 10 节 Goldberg 网格上的证明输送共享 \(D\) 和三个方向，但\textbf{不是同一个作用}：前者作用在 \(\mathbb P^1(\mathbb F_p)\) 的点上，后者是 Goldberg 三角剖分旗标图上的路径词。两者通过 \(\Lambda_E/2\Lambda_E\) 与同一个 \(h+k\eta\) 关联；不能把一个的路径同调当成另一个的群元素。
+\end{remark}
+
+
+\section{大图景：三张几何、四个层次、一条可能的路}
+
+\label{sec:bigpicture}
+
+\subsection{三张几何，而不是一个群}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth}
+>{\raggedright\arraybackslash}p{0.25\textwidth}
+>{\raggedright\arraybackslash}p{0.23\textwidth}
+>{\raggedright\arraybackslash}X}
+\toprule
+& 几何/群 & 算术 & 在融合图景中\\
+\midrule
+Cayley &
+上半平面 \(\mathbb H\)、\(\Gamma_4\)（Hecke \((2,4,\infty)\)）、四叉树 &
+\(\mathbb Q(\sqrt2)\)、\(\mathbb Z[\sqrt2]\)；Lorentz 格 \(\calL\)；Pell 方程 &
+历史/表达式树；\(a=-x/y\) 的真值比例是同一函数；边界约化给出 \(T,J\).\\
+\addlinespace
+Eisenstein &
+平坦复环面 \(E=\mathbb C/\Lambda_E\)、\(\mu_6\) 旋转、三角格 &
+\(\mathbb Q(\sqrt{-3})\)、\(\Lambda_E=\mathbb Z[\eta]\)；范数 \(N(\alpha)=h^2+hk+k^2\) &
+真值计数、满足对数、周期格、商 \(G_\alpha\)、Goldberg 细分的参数.\\
+\addlinespace
+Goldberg &
+二十面体球面三角剖分、\(A_5\)；五价/六价顶点 &
+\(N=|\alpha|^2\)；次数 \(60N\) 的分歧覆盖；商剩余类 &
+三方向标架；三重方向覆盖（亏格 10）；证明路径、周期与输送.\\
+\bottomrule
+\end{tabularx}
+\caption{融合图景的三张几何。它们不是彼此同构的空间；共享的是赋值、计数数据和有限域斜率。}
+\end{table}
+
+可以把三条几何想象成三种“观察同一份算术数据”的方式：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{双曲的} \(\Gamma_4\) 把 \(a=-x/y\) 的加法和乘法流、四叉树和历史放在 \(\mathbb H\) 上；
+  \item \textbf{平坦的} Eisenstein 格把真值表的计数 \((h,k)\) 变成 \(h+k\eta\) 的范数、商和最短闭路；
+  \item \textbf{球面的} Goldberg 三角剖分把三个方向与五价顶点的 holonomy 组织成证明路径所在的覆盖曲面。
+\end{itemize}
+
+\subsection{四层融合图}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},node distance=1.45cm]
+\node[draw,rounded corners,fill=blue!5,align=center] (aeg) at (0,0)
+ {AEG 赋值\\ $a(\tau)=-\Re\tau/\Im\tau$\\ $|\nabla a|^2=1+a^2$};
+\node[draw,rounded corners,fill=teal!6,align=center] (gamma) at (-4.7,-2.35)
+ {$\Gamma_4$ / Cayley\\ 四叉树、Lorentz 格\\ 历史 $F_2$};
+\node[draw,rounded corners,fill=orange!7,align=center] (eis) at (0.1,-2.35)
+ {Eisenstein 整数\\ $\alpha=h+k\eta$\\ $N=|\alpha|^2$};
+\node[draw,rounded corners,fill=green!7,align=center] (gold) at (4.7,-2.35)
+ {Goldberg 细分\\ $\Lambda_E/\alpha\Lambda_E$\\ 二十面体};
+\node[draw,rounded corners,fill=purple!7,align=center] (finite) at (-3.1,-4.75)
+ {$\mathbb P^1(\mathbb F_p)$\\ $T,J$ 与 $R_E$ 的三点检验};
+\node[draw,rounded corners,fill=purple!7,align=center] (proof) at (2.8,-4.75)
+ {三方向与三重覆盖\\ 旗标路径、$H_1$、证明输送};
+
+\draw[->] (aeg) -- (gamma) node[midway,left,font=\scriptsize]{同一赋值};
+\draw[->] (aeg) -- (eis) node[midway,right,font=\scriptsize]{真值计数};
+\draw[->] (eis) -- (gold) node[midway,above,font=\scriptsize]{$\alpha,N$};
+\draw[->] (gamma) -- (finite) node[midway,left,font=\scriptsize]{边界约化};
+\draw[->] (eis) -- (finite) node[midway,right,font=\scriptsize]{$R_E$, $D$};
+\draw[->] (eis) -- (proof) node[midway,left,font=\scriptsize]{$\Lambda_E/2\Lambda_E$};
+\draw[->] (gold) -- (proof) node[midway,right,font=\scriptsize]{三角剖分};
+\draw[dashed,->] (finite) -- (proof) node[midway,below,font=\scriptsize]{共同的三方向};
+\end{tikzpicture}
+\caption{一张可能的融合图。实线表示本稿已给出明确公式或构造的联系；虚线表示共享三点结构、但尚不是一个统一的证明函子。}
+\end{figure}
+
+\subsection{三条路径连接，以及一条独立的宽度连接}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{赋值连接（第 4、8 节）}：
+  \[
+  v=-\frac{x}{y}=a(\tau),\qquad
+  \text{仿射条件化 }v\mapsto b+qv\quad\longleftrightarrow\quad \text{上半平面提升}.
+  \]
+  这把半平面面积与 AEG 的双曲几何接在一起；它是最“硬”的桥梁，因为公式逐字相同。
+
+  \item \textbf{计数连接（第 9 节）}：
+  \[
+  (h,k)\longrightarrow \alpha=h+k\eta,\qquad
+  N(\alpha)=h^2+hk+k^2.
+  \]
+  当 \(h+k=n\) 时，同一个 \(N\) 同时数满足对、数商的大小、数 Goldberg 细分的小三角形。这把有限真值表与 Eisenstein/Goldberg 接在一起。
+
+  \item \textbf{斜率连接（第 11 节）}：
+  \[
+  z=\frac{h}{k}\in\mathbb P^1(\mathbb F_p),\qquad
+  R_E(z)=-\frac1{z+1},\qquad
+  D=\{\infty,0,-1\}.
+  \]
+  这把 \(\Gamma_4\) 的边界作用、Eisenstein 单位乘法和“三个方向”接在一起。它只在有限域/边界上成立；不要把这种会合误写成三个实几何群的同构。
+
+  \item \textbf{等变记忆连接（第 6--7 节的延伸）}：
+  把“历史能否共用状态”写成等变商 \(q_k:X_k\twoheadrightarrow Q_k\)，则“保留所有等变局部问答”恰好要求
+  \[
+  \Gamma_{q_k(h)}=\Gamma_h.
+  \]
+  这条线用有限群稳定子与分层自动机刻画 proof width，并由卷三给出 \(R_k,B_k,U_k,E_k\) 的精确关系。它与前三条路径连接独立：卷三没有使用 \(\Gamma_4\)、Goldberg 同调或双曲面积；它检验的是有限逻辑的“观察／策略／状态记忆”一侧。
+\end{enumerate}
+
+\begin{keybox}[一则字面上的统一声明]
+目前材料能支撑的最强表述是：
+\begin{quote}
+有限逻辑真值表给出加权 Hamming 几何；它的等权计数产生 Eisenstein 整数与 Goldberg 细分；在等真值数时，Eisenstein 商同时编码满足对数、周期和 Goldberg 参数。AEG 的赋值 \(a=-x/y\) 把这条算术线与上半平面/\(\Gamma_4\) 的 Cayley 模型连接；在有限域上，\(\Gamma_4\) 的 \(T,J\) 与 Eisenstein 乘子 \(R_E\) 共同作用在三点集 \(D\) 上。三重方向覆盖把三个方向变成证明路径，但“证明合法性”需要额外的栈和公式匹配条件。
+\end{quote}
+\end{keybox}
+
+\medskip
+\noindent\textbf{卷三的宽度补充。}
+上述“统一声明”仍然只描述路径侧。卷三增加的是第二条独立轴线：把证明看成 split/choice 的分层策略树，研究等变状态商、稳定子和每层最小状态数。它与路径侧共享“轨道--稳定子”和“局部见证一致性”，但不共享同调、双曲面积或 Goldberg 覆盖。把两条轴线画成互不相交的“路径”和“宽度”两个方向，是比把一切压进一条线性阶梯更忠实的图景。
+
+\subsection{哪些是定理，哪些是愿景}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.19\textwidth}X}
+\toprule
+状态 & 内容\\
+\midrule
+已证/已严格检查（在原文所列假设下） &
+距离--蕴含--连接词恢复；插值区间与面积公式；\(F_{S,g}\) 复合与包含判据；\(\exists/\forall\) 的伴随式；轨道截面公式；Cayley 轨道 = 整数 Lorentz 格；Eisenstein 范数与周期判据；方向覆盖的亏格 10；以及多项形式化 Metamath 校验.\\
+有限例/有条件 &
+五世界的几何、\(N=19\) 的 Goldberg 多面体、许多证明压缩数字；它们依赖特定语法、编码、规则集、标记起点和有限枚举.\\
+结构性提议/开放 &
+“三张几何是一套统一理论”的完整表述；给任意有限逻辑命题/任意证明赋予一致的 AEG 路径；证明代价与双曲面积的一般定量关系；量词连续性以外的无限推广；记号与公理层面的统一.\\
+\bottomrule
+\end{tabularx}
+\caption{当前材料的状态分层。结构性提议不等于已证定理。}
+\end{table}
+
+\medskip
+\noindent\textbf{务实篇的实证接口。}
+札记 09--13 在固定 set.mm 快照上验证了这一图景中较靠近“证明重写”的部分：用轨道--稳定子判据抽取共享见证（09）、用临界路径 \(H=\max(c,\max(h_i+d_i))\) 追踪局部改写的实际影响（10）、用统一量词判据 \(\mathcal G=EB_n\to B_0\) 把一份条件证明供全库 383 条定理使用（11--12），以及两处各自不降低高度、合用却降 10 层的严格协同（13）。它们同时表明：局部收益未必到达根，字节与深度可反向，几何轨迹相同也不保证统一匹配。它们\textbf{没有}检验双曲面积、\(\Gamma_4\) 或 Goldberg 三重覆盖，故不能把这些实证写成对整个图景的验证。详见配套卷二。
+
+\subsection{这个图景最值得继续追问的问题}
+
+\begin{enumerate}[label=\textbf{(Q\arabic*)},leftmargin=2.8em]
+  \item \textbf{规范性问题：}给定任意有限布尔公式及其证明，是否存在一个由公式本身规范决定的表达式历史/Cayley 树字？现在有效的是固定尾项、原子前件的嵌套蕴含链和特定重写规则；从“任意公式”到“路径”仍缺一个函子。
+  \item \textbf{面积--长度问题：}第 4 节的双曲面积量的是两种构造次序的 credit 差，第 10 节的证明长度有 \(T,X,K\) 和字节等多种量。面积能否一般地解释为某类证明重写的成本下界或交换子长度？目前没有这样的定理。
+  \item \textbf{表示数问题：}Eisenstein 商 \(G_\alpha\) 只看 \((h,k)\) 和相等真值数；不同的 \(\alpha\) 可以同范数，不同的证明可以同 \((T,X,K)\) 而不同字节。怎样把“证明的等价类”而不是只用指标写成新的算术对象？
+  \item \textbf{有限—无限问题：}零权世界在极限中保留逻辑信息，量词消去在无限理论中通常不连续。有限世界的紧致性、有限可加权重和闭包是否有一个共同的“带权 Stone 空间 + AEG 路径”描述？
+  \item \textbf{三方向的动力学：}五价顶点的三阶 holonomy 给出亏格 10 的覆盖；\(\Gamma_4\) 的曲率 \(-1\)、Eisenstein 的平坦结构、Schwarz--Christoffel 的正方形实现之间，能否构造一个统一的复解析/组合函子，而不是只在有限域边界上共用 \(D\)？
+  \item \textbf{路径与宽度：}卷三的 \(E_k,B_k,R_k\) 与卷一的 \(T,X,K\)、同调类、逻辑展开高度 \(H\) 是否有一般不等式关系？同调类的下界能否转成最小状态宽度的下界？
+  \item \textbf{等变记忆与量词：}把“历史状态”换成“公式上的见证选择”时，\(\Gamma_{q(h)}=\Gamma_h\) 的条件是否能统一量词传输、重放策略和模型论中的类型省略？两者共享稳定子，但现有结果仍属不同演算。
+\end{enumerate}
+
+\begin{keybox}[本讲义的最后一句话]
+几何化不是把命题“画成点”就结束。真正的层次是：
+\[
+\begin{gathered}
+\text{真值/反例}\ \to\ \text{区间与次序}\ \to\ \text{两条构造路径}
+\ \to\ \text{表达式历史}\\
+\to\ \text{Eisenstein 算术与 Goldberg 标架}
+\ \to\ \text{合法证明路径}.
+\end{gathered}
+\]
+每往上一层，都会得到新的结构，也失去一些被压缩掉的信息。好的教学不是把符号换成图形，而是知道每一步保留了什么、丢掉了什么，以及为什么恰好在那一步要补回它。
+\end{keybox}
+
+\begin{keybox}[第二版补记：两条并行的轴]
+在卷三出现之后，本讲义不再把“证明几何”说成一条从真值到合法路径的单线。更准确的图景是两条相互独立、偶尔会合的轴：
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{路径轴}：真假比例 \(\to\) 区间/面积 \(\to\) 表达式历史 \(\to\) 方向覆盖与合法路径（第 4、8--11 节）；
+  \item \textbf{宽度轴}：观察与决策 \(\to\) 后缀残差 \(\to\) 等变局部选择 \(\to\) 策略重放与单树成本（第 6--7 节，卷三）。
+\end{itemize}
+两条轴都从“真值+群作用+轨道--稳定子”出发，却不能互相代替。路径轴解释“怎样走”，宽度轴解释“最少记多少”。把二者放在一张图上，才是对当前进展更忠实的“大图景”。
+\end{keybox}
+
+\appendix
+
+\section{公式速查}
+
+\begin{align*}
+d(A,B)&=\mu(A\mathbin{\triangle}B),\qquad h(A)=\mu(A),\\
+e(A,B)&=\tfrac12(h(A)+d(A,B)-h(B))=\mu(A\setminus B),\\
+A\models B&\iff e(A,B)=0\iff A\in[\bot,B],\\
+m(A,B,C)&=\text{逐世界多数},\qquad A\wedge B=m(\bot,A,B),\\
+A\vee B&=m(\top,A,B),\qquad \neg A=A^{\mathrm c}\ \text{（唯一最远点）},\\
+[T,\neg F]&=\{T\cup X:X\subseteq U\},\qquad
+\operatorname{diam}[T,\neg F]=\mu(U),\\
+\mathcal O_q(v)&=1-q+qv,\qquad \mathcal A_q(v)=qv,\qquad
+q=\frac{m}{m+h},\\
+\mathcal A_{\mathrm{hyp}}&=\log\frac{(u+t)(u+f)}{u(u+t+f)}
+=\log\!\left(1+\frac{tf}{u}\right),\\
+\Pi_S(U)&=(X\setminus S)\cup U,\qquad
+F_{S,g}(U)=\Pi_S(gU)=(X\setminus S)\cup gU,\\
+F_{S,g}F_{T,h}&=F_{S\cap gT,gh},\\
+F_{S,g}\subseteq F_{T,h}
+&\iff T\subseteq S,\quad g^{-1}|_T=h^{-1}|_T,\\
+\exists_Y V\subseteq C&\iff V\subseteq p^*C,\qquad
+C\subseteq\forall_Y V\iff p^*C\subseteq V,\\
+\Sec_H(W)&\cong\prod_{[x]\in H\backslash X}W_x^{H_x},\\
+a(\tau)&=-\frac{\Re\tau}{\Im\tau},\qquad
+|\nabla a|^2_{g_{\mathrm{hyp}}}=1+a^2,\\
+\Gamma_4&=\langle J,T\rangle,\quad J\tau=-\frac1\tau,\quad
+T\tau=\tau+\sqrt2,\quad \eps=\frac{-1+i}{\sqrt2},\quad U=JT,\\
+P(\tau)&=\tfrac12(a_0+a_2,a_2-a_1,a_0-a_1),\\
+P(\Gamma_4\eps)&=\{(H,X,Y)\in\mathbb Z^3:
+H^2-X^2-Y^2=1,\ H>0\},\\
+\eta&=e^{\pi i/3},\quad \eta^2=\eta-1,\qquad
+N(h+k\eta)=h^2+hk+k^2,\\
+G_\alpha&=\Lambda_E/\alpha\Lambda_E,\quad
+|G_\alpha|=N(\alpha),\quad
+L=\alpha\Lambda_E\ \text{当 }|A|=|B|,\\
+\frac{d(A,B)}2&=\varepsilon(A,B)
+=\frac{1}{n^2}\sum_{w\in\Omega}\bigl(i(w)+j(w)-\ell(i(w),j(w))\bigr),\\
+R_E(z)&=-\frac1{z+1},\qquad D=\{\infty,0,-1\},\\
+T(z)&=z+1,\quad J(z)=-\frac1{2z},\qquad
+\langle T,R_E\rangle=PSL_2(\mathbb F_p).
+\end{align*}
+
+\section{术语表}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+术语 & 本稿中的含义\\
+\midrule
+\endhead
+世界 \(w\) & 有限集 \(\Omega\) 的一个元素；命题是世界的子集.\\
+有向误差 \(e(A,B)\) & 反例 \(A\setminus B\) 的总权重；等价于 \(A\) 在 \([\bot,B]\) 中.\\
+介于区间 \([P,Q]\) & 满足 \(d(P,R)+d(R,Q)=d(P,Q)\) 的 \(R\).\\
+插值式 & 在公共语言中夹在 \(A\) 与 \(B\) 之间的命题 \(I\).\\
+有效集 \(S\) & 在 \(F_{S,g}(U)=\neg S\cup gU\) 中真正被读取的坐标集合；其余坐标恒答真.\\
+柱集 \(p^*C\) & \(C\times Y\)；存在量词的最小含入柱集、全称量词的最大包含柱集.\\
+等变截面 & \(s(hx)=h\,s(x)\) 的见证选择；存在性由轨道公式判定.\\
+Cayley 模型 & 带标号四叉树、\(\Gamma_4\) 的 Hecke 实现与赋值 \(a\) 的组合.\\
+\(\Gamma_4\) & \(q=4\) 的 Hecke 群 \(H(\sqrt2)\)，\(\langle J,T\rangle\)，orbifold 型 \((2,4,\infty)\).\\
+Eisenstein 整数 & \(\Lambda_E=\mathbb Z[\eta]\)，\(\eta=e^{\pi i/3}\)；范数 \(h^2+hk+k^2\).\\
+Goldberg 细分 & 把正二十面体三角面经 \(\alpha^{-1}\Lambda_E\) 细分后取对偶得到的球面多面体.\\
+三方向 & \(\Lambda_E/2\Lambda_E\simeq\mathbb F_2^2\) 的三个非零类；可作为 Goldberg 三角剖分的三条边方向.\\
+方向覆盖 & 消去五价顶点处三阶标架轮换的三重覆盖；紧化后亏格 10.\\
+\(T,X,K\) & 证明树高、证明值栈峰值、一元提升/派生调用数；三项不互相决定.\\
+\bottomrule
+\end{longtable}
+
+\section{材料来源、验证状态与阅读提示}
+
+本稿是对以下材料的教学性综合，不是独立的新研究论文。具体证明、反例、程序与形式验证均以原文为准。
+
+\begin{itemize}[leftmargin=1.5em]
+  \item 苑明理，\href{https://hexagonmath.org/2612.01389v1}{\emph{A Geometry of Finite Logic}}（Hexagon 2612.01389v1，2026-12-12）：五世界例子、距离/区间、Eisenstein 格、L 形图、Goldberg 与观察复形的主要来源。
+  \item 苑明理与 OpenAI Codex，\emph{逻辑的几何 v0.2}（2026-12-11）：从有限权重世界到 Stone 空间、紧致性、量词连续性、\(K_k\) 的更大视图。
+  \item 研究札记 01--13 与 II：局部检验、群对称、插值面积、\(\Gamma_4\) 与 Eisenstein 的有限域作用、Goldberg 证明输送、合法提升、同调周期、资源 \(T,X,K\)、共享引理与文件代价。札记 09--13 已在配套卷二中按“轨道/顺序/量词/全库/协同”重编为务实案例。它们多为内部研究稿；数值与验证范围随原文。
+  \item 苑明理，\href{https://hexagonmath.org/2612.01745v1}{\emph{The Cayley model of arithmetic expression geometry: cyclic readings and integral hyperbolic coordinates}}（Hexagon 2612.01745v1，2026-12-14），以及 017--020 号 AEG 笔记：赋值 \(a=-x/y\)、\(\Gamma_4\)、Cayley 树、整数 Lorentz 格、Cayley 读数的纤维、Lorentz 重建和 \(\{\infty,4\}\) 的三种实现。017--020 是较早的探索性笔记；正式定义与修正后的陈述应以 Cayley 论文为准。
+  \item 019 号笔记给出的 Schwarz--Christoffel 方盘是另一条光滑实现；它不取代 Cayley/Hecke 的整数轨道，只说明同一 \(\{\infty,4\}\) 结构可以有不同正则化的共形模型。020 号笔记对“加线/乘线”的早期说法有订正，并给出图上的势、边值可满足性与尖点四边形。
+  \item Norman Megill with David A. Wheeler，\emph{Metamath: A Computer Language for Mathematical Proofs}（2019）：Metamath 的语言、RPN 核验语义、frame、\texttt{\$d}、压缩证明与 \texttt{set.mm} 的说明；配套卷二第 1--3 章取材于其 §1.4、§4.1--4.3、§4.4.5 与 §4.5。
+  \item 苑明理，\href{https://hexagonmath.org/2612.04209v1}{\emph{A Geometry of Proof}}（Hexagon 2612.04209v1，2026-12-19；副标题 implication, descent and dual observation）：卷三 proof-width 的直接前作。
+  \item 苑明理，\href{https://hexagonmath.org/2612.04202v1}{\emph{Moving Observers in Finite Logic: worlds, routes and the cost of a joint answer}}（Hexagon 2612.04202v1，2026-12-19）：观察者移动与共同回答的成本。
+  \item 苑明理，\href{https://hexagonmath.org/2612.04944v1}{\emph{Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies}}（Hexagon 2612.04944v1，R2，2026-12-20）：配套卷三的直接来源；把证明状态宽度、等变记忆与有限 Abelian 对偶系统化。
+  \item 苑明理，\href{https://hexagonmath.org/2610.00682v1}{\emph{Arithmetic Expression Spaces: Expansion and Motion, Eikonal Equation, Horocycle Pullbacks, Commutativization, Contact Structure, and Tearing}}（Hexagon 2610.00682v1，2026-10-31）：AEG 基础与更广的算术表达式空间背景。
+\end{itemize}
+
+\begin{cautionbox}[关于引用的边界]
+本稿未把下面这些项目列为已证定理：把所有有限公式都编码为证明路径；把 \(T,X,K\) 或字节数化简为某个几何不变量；把 Goldberg 的方向覆盖与 \(\Gamma_4\) 的实双曲平面视为同一空间；把零权极限删掉而不影响逻辑；把量词连续性的有限条件推广到任意无限理论。它们是需要单独论证的结构性提议或开放问题。
+\end{cautionbox}
+
+\section{自检练习}
+
+\begin{exercisebox}[先自己想，再回看对应章节]
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
+  \item 若 \(\Omega=\{1,2,3\}\)，\(\mu_1=\mu_2=\mu_3=1/3\)，\(A=\{1,2\}\)，\(B=\{2,3\}\)。求 \(h(A),d(A,B),e(A,B)\)，并验证 \(e(A,B)=\mu(A\setminus B)\)。
+  \item 为什么任意 \(A\mapsto A\triangle D\) 保距却不能保“蕴含”？要使蕴含从距离中恢复，最少还需要指出哪个顶点？
+  \item 证明：在有限布尔立方体中，\(m(A,B,C)\) 是三个两两区间唯一的公共点。
+  \item 在五世界例子中，列出全部 8 个插值式和它们对应到 \(U=\{b,c,d\}\) 的子集。
+  \item 取 \(T,F\) 不相交且 \(U\) 空时，两个表达式 \(\neg F\wedge(T\vee X)\) 与 \(T\vee(\neg F\wedge X)\) 还给出不同的路径吗？双曲面积公式此时怎样解释？
+  \item 写出 \(\exists_Y\) 与 \(\forall_Y\) 的伴随式，并解释为何它们分别是最小“包含柱集”和最大“含于柱集”。
+  \item 用 \(S_3\) 在 \(V\sqcup O\) 上的作用说明：
+  “每个群元素有不动点”为什么不能推出“存在全群共同不动点”？轨道截面公式给出的判据是什么？
+  \item 在等真值数 \(h+k=n\) 时，为什么 \(N(h+k\eta)=n^2-hk\) 能数满足的有序对？若 \(h+k\ne n\)，这条等式为何一般会失败？
+  \item 五世界 \(P\to Q\) 中，\(c\) 的标记格 \((3,3)\) 为什么贡献 \(5/n^2=1/5\)？把它与 \(e(P,Q)=1/5\) 对上。
+  \item 画出一条颜色词经过 Goldberg 五价顶点后三个方向轮换的示意；说明为什么需要三重覆盖而不是二重覆盖。
+  \item 为什么 \(EE\) 在几何约化中是空词，在证明栈上不是？“合法证明”还需要哪两类信息？
+  \item 用任一个第 10 节的反例说明：只用 \(T,X,K\) 或只用同调类，为什么不能预测最短的压缩文件字节数。
+\end{enumerate}
+\end{exercisebox}
+
+\noindent\small 苑明理已提交的论文以
+\href{https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb}{Hexagon 作者页}
+的记录为主；下列研究札记、讨论稿与教学整理稿是该页之外的补充材料，不是 Hexagon 提交物。
+
+\begin{thebibliography}{99}
+\bibitem{GF}
+Mingli Yuan. \emph{A Geometry of Finite Logic}.
+\href{https://hexagonmath.org/2612.01389v1}{Hexagon 2612.01389v1}, 12 December 2026.
+
+\bibitem{GL}
+苑明理，OpenAI Codex. \emph{逻辑的几何 v0.2（内部讨论稿，非 Hexagon 条目）}. 2026 年 12 月 11 日.
+
+\bibitem{Cayley}
+Mingli Yuan. \emph{The Cayley model of arithmetic expression geometry: cyclic readings and integral hyperbolic coordinates}.
+\href{https://hexagonmath.org/2612.01745v1}{Hexagon 2612.01745v1}, 14 December 2026.
+
+\bibitem{AES}
+Mingli Yuan. \emph{Arithmetic Expression Spaces: Expansion and Motion, Eikonal Equation, Horocycle Pullbacks, Commutativization, Contact Structure, and Tearing}.
+\href{https://hexagonmath.org/2610.00682v1}{Hexagon 2610.00682v1}, 31 October 2026.
+
+\bibitem{N01}
+\emph{局部推理与整体对称性}. AEG / 有限逻辑几何，研究札记 01.
+
+\bibitem{N02}
+\emph{证明的几何压缩：局部输送与整体对称性}. 研究札记 02.
+
+\bibitem{N03}
+\emph{三尖点与证明的几何压缩：Goldberg 球面上的时、空、构}. 研究札记 03.
+
+\bibitem{N04}
+\emph{证明树与内部周期：亏格十覆盖上的一对证明}. 研究札记 04.
+
+\bibitem{N05}
+\emph{从环路缩短到合法证明}. 研究札记 05.
+
+\bibitem{N06}
+\emph{Goldberg 网格上的证明输送：沿一个面绕远，证明反而可以更短}. 研究札记 06.
+
+\bibitem{N07}
+\emph{四个入口与路径保持：一个局部判据，一种保持几何轨迹的证明重排}. 研究札记 07.
+
+\bibitem{N08}
+\emph{多个往返，共用一份见证：整体对称性、证明深度与实际文件长度}. 研究札记 08.
+
+\bibitem{N09}
+\emph{证明轨道与共享见证：费马大定理三次情形中的循环对称性}. 研究札记 09.
+
+\bibitem{N10}
+\emph{三次费马证明中的蕴含输送：爱森斯坦共轭因子与两条等长的推理路径}. 研究札记 10.
+
+\bibitem{N11}
+\emph{多重见证的整体输送：一个统一检验与紧的依赖深度界}. 研究札记 11.
+
+\bibitem{N12}
+\emph{共享一份输送证明：三个见证、383 份证明与五处决定性的改写}. 研究札记 12.
+
+\bibitem{N13}
+\emph{两处证明改写何时协同：从三次费马定理的递降证明看最长路径}. 研究札记 13.
+
+\bibitem{MMBook}
+Norman Megill, with extensive revisions by David A. Wheeler.
+\emph{Metamath: A Computer Language for Mathematical Proofs}.
+Lulu Press, 2019.
+
+\bibitem{GProof}
+Mingli Yuan. \emph{A Geometry of Proof: implication, descent and dual observation}.
+\href{https://hexagonmath.org/2612.04209v1}{Hexagon 2612.04209v1}, 19 December 2026.
+
+\bibitem{MovingObs}
+Mingli Yuan. \emph{Moving Observers in Finite Logic: worlds, routes and the cost of a joint answer}.
+\href{https://hexagonmath.org/2612.04202v1}{Hexagon 2612.04202v1}, 19 December 2026.
+
+\bibitem{FWT}
+Mingli Yuan. \emph{Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies}.
+\href{https://hexagonmath.org/2612.04944v1}{Hexagon 2612.04944v1}, R2, 20 December 2026.
+
+\bibitem{NII}
+\emph{量词与见证的一致输送}. 局部推理与整体对称性 II.
+
+\bibitem{N17}
+\emph{017 --- Cayley 模型与 \(\{\infty,4\}\) 的共形双曲统一}. AEG 研究笔记.
+
+\bibitem{N18}
+\emph{018 --- Cayley 模型上的赋值、对偶、加乘分解与 Eikonal 填充}. AEG 研究笔记.
+
+\bibitem{N19}
+\emph{019 --- 正方形上的 Schwarz--Christoffel ``天圆地方'' 共形双曲模型}. AEG 研究笔记.
+
+\bibitem{N20}
+\emph{020 --- Cayley 模型上的加乘线、图的势、边值可满足性与尖点四边形}. AEG 研究笔记.
+\end{thebibliography}
+
+\end{document}

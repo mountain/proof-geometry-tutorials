@@ -1,0 +1,1211 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+
+% ===== 页面与字体 =====
+\usepackage[top=2.35cm,bottom=2.4cm,left=2.35cm,right=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,
+  urlcolor=blue!50!black,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={从证明路径到证明库：Metamath 导引与算术表达式几何的五个务实案例},
+  pdfauthor={据苑明理的论文与研究札记整理},
+  pdfsubject={Metamath、证明核验、证明压缩、AEG 务实案例}
+}
+
+\linespread{1.16}
+\setlength{\parskip}{0.28em}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+% ===== 定理环境 =====
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{练习}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem{warning}[theorem]{易混点}
+
+% ===== 颜色与文本框 =====
+\definecolor{deepblue}{RGB}{28,74,115}
+\definecolor{deepteal}{RGB}{20,104,95}
+\definecolor{deepred}{RGB}{143,52,52}
+\definecolor{deepgold}{RGB}{132,96,25}
+
+\newtcolorbox{keybox}[1][要点]{enhanced,breakable,colback=blue!2!white,
+  colframe=deepblue,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{cautionbox}[1][易混点]{enhanced,breakable,colback=red!2!white,
+  colframe=deepred,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{examplebox}[1][例]{enhanced,breakable,colback=teal!2!white,
+  colframe=deepteal,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{quotebox}[1][摘要]{enhanced,breakable,colback=black!1!white,
+  colframe=black!35,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.5pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{exercisebox}[1][自检]{enhanced,breakable,colback=orange!2!white,
+  colframe=deepgold,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+
+% ===== 记号 =====
+\newcommand{\calX}{\mathcal X}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Sec}{\operatorname{Sec}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\eps}{\varepsilon}
+
+\title{\bfseries 从证明路径到证明库\\[0.4em]
+  \Large Metamath 导引与算术表达式几何的五个务实案例}
+\author{据苑明理的论文、研究札记与 Metamath 文献整理\\[0.25em]
+  \small 教学整理稿（《真假、路径与曲面》配套卷二）}
+\date{2026 年 12 月}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{quotebox}[本卷与卷一的关系]
+\href{finite-logic-to-aeg.pdf}{卷一《真假、路径与曲面》}回答的是：命题怎样成为几何对象，证明怎样成为路径，算术与三个方向怎样相遇。本卷回答下一步的问题：\textbf{这些几何语言怎样落到一个真正可核验的证明库上？}
+
+本卷前半是一个精简的 \textbf{Metamath 导引}：只讲读这些务实案例所必需的语法、逻辑验证语义和计量口径；后半是札记 09--13 的五个案例，以及把它们组织起来的工作流程。它们共同构成从“几何上可以怎样改”到“固定编码下究竟省多少、哪里省、怎样验证”的桥。
+\end{quotebox}
+
+\medskip
+\noindent\textbf{配套卷三。}
+本卷的五种读数（\(T,X,K,M,B,H\)）都不是 \emph{proof width}。后者是证明的每个切割处按等变确定更新压缩历史后所需的状态类数，最早系统化于
+\href{proof-width.pdf}{\emph{证明宽度与等变记忆：有限见证塔}}。
+本卷只把该理论当作边界与视角：\\
+\emph{它解释“最少要记多少”，本卷测量“固定编码下实际花了多少”。}
+
+\medskip
+\noindent\textbf{文献依据。}
+本卷所引苑明理已提交的论文，以
+\href{https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb}{Hexagon 作者页}
+所列题名、Hexagon 编号、版本与日期为准；内部研究札记、教学整理稿与 Metamath 原书是补充材料。
+
+\newpage
+\pagestyle{plain}
+\tableofcontents
+\newpage
+
+\section*{使用说明：为什么还要读这一卷}
+\addcontentsline{toc}{section}{使用说明：为什么还要读这一卷}
+
+课堂上看完卷一的“双曲面积”“Goldberg 三重覆盖”与“证明输送”之后，最自然的两个问题是：
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.8em,itemsep=0.2em]
+  \item 这些抽象路径，怎样变成一份计算机能逐步核验的证明文本？
+  \item 一份改写究竟省了多少？省的是操作数、字节、依赖深度，还是只是把代价挪到了别处？
+\end{enumerate}
+
+本卷不重复卷一的证明，也不把务实案例说成新版几何理论。它的目标是让读者能够独立读懂这类叙述：
+
+\begin{quote}
+“在固定的 set.mm 快照上，用同一编码重排证明；计入两条新引理后，某定理的逻辑深度从 45,771 降到 45,756，改动区域省 1,066 字节。”
+\end{quote}
+
+读出这句话背后的每一个词，就需要知道：\texttt{\$a} 和 \texttt{\$p} 是什么、RPN 核验栈怎样工作、逻辑深度和证明树高为什么不是一个量、编码后的字节怎样统计、以及验证器究竟核对了什么。
+
+\subsection*{阅读路线}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=0.15em]
+  \item 第一次接触 Metamath：读第 1--3 章，并在纸上手算第 3 章的 \texttt{wnew} 证明。
+  \item 已了解卷一与 Metamath：直接从第 4 章的轨道公式读起；需要时回查第 3 章的计量表。
+  \item 只关心“怎样省”：第 4--8 章每章末尾都有一个“与卷一的连接”框；第 9 章给出完整工作流。
+\end{itemize}
+
+\subsection*{本卷反复使用的读数}
+
+务实札记里有许多看起来都叫“深度”的数。先把它们分开：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.13\textwidth}
+>{\raggedright\arraybackslash}p{0.24\textwidth}X}
+\toprule
+符号 & 名称 & 含义\\
+\midrule
+\(T\) & 树高 & 抽象改写/派生规则调用树的最高叶深；原始改写叶取 0 层。\\
+\(X\) & 证明值栈峰值 & 先左后右求值时同时存活的证明值数；略去语法项与保存表。\\
+\(K\) & 一元构造数 & 提升或一元派生调用的次数；视所用模型而计。\\
+\(M\) & 解码操作数 & 固定编码下，把证明图解码所需的“推入/调用/保存”操作总数。\\
+\(B\) & 字节数 & 固定编码、标签排序和排版下的正文字节或整份声明字节。\\
+\(H\) & 逻辑展开高度 & 把所有被引用的定理递归展开到逻辑公理/定义应用后的最长路径；每次应用计一。\\
+\bottomrule
+\end{tabularx}
+\caption{本卷的六种读数。没有单一数能代替其余所有数；它们也都不是卷三的 proof width。}
+\end{table}
+
+前三种 \(T,X,K\) 是卷一的资源向量；\(M,B\) 是工程账本；\(H\) 是“展开到底之后”的依赖高度。后续表格会明确标出每一列是哪一种。
+
+\begin{cautionbox}[本卷没有测量 proof width]
+卷三把“证明状态在每一层最少需要多少个”定义为该层的 proof width。它数的是等变状态商 \(Q_k\) 的顶点数；本卷的 \(X\) 是求值栈峰值，\(H\) 是最长逻辑展开，\(M,B\) 是解码操作与字节。它们之间没有已证的普遍不等式。新论文还明确说明：这些顶点数不直接给出 Metamath 原语步数的界。卷三的结论可以改变我们对“记忆”与“压缩”的看法，但不能直接套到下面的 set.mm 数字上。
+\end{cautionbox}
+
+\begin{cautionbox}[最短的提醒]
+“更短”“更浅”“更省字节”在这里都不是同义词。把它们写进一句话之前，先说清是哪一个量、相对哪一条基线。
+\end{cautionbox}
+
+\newpage
+
+\part{Metamath 导引}
+
+\section{Metamath 是什么，不是什么}
+
+\subsection{一个核验器，不是定理证明器}
+
+Metamath 是一部证明语言和一个相应的程序。它把数学陈述看成符号串，由使用者提供：
+\[
+\text{符号} \quad+\quad \text{公理或推理规则}.
+\]
+它只检查“每一步是否由这些规则和先前定理推得”，本身并不“知道”集合、数、函数是什么。Metamath 的数据库可以由使用者选择任意形式系统：经典的或直觉主义的、集合论的或高阶逻辑的。\texttt{set.mm} 是最大的一个，采用经典逻辑和带选择公理的 ZFC，并包含大量分析、代数、初等数论的形式证明。
+
+因此读本卷时要记住三个不同的角色：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth}X}
+\toprule
+角色 & 它做什么，不做什么\\
+\midrule
+证明核验器 & 给定一套公理/规则、一个目标公式、一串证明标签，检查最后的栈是否恰好等于目标。它不做搜索。\\
+证明助理 & 帮助人从后向前或从前向后构造证明、显示缺步、搜索匹配；它仍不替你发明数学。\\
+自动定理证明器 & 自动搜索证明；Metamath 的核心语言不是这种系统。\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+所以本卷里的“验证通过”始终指：\textbf{在这部证明核验器及其语义下通过}，不是“计算机发现了证明”，也不是“该结论已被一般数学界接受为定理”。
+
+\subsection{为什么务实笔记以 set.mm 为基线}
+
+札记 09--13 的工作对象是固定版本的 \texttt{set.mm}。每篇都记录一个快照（例如 09--11 的 \texttt{4117c0ce}\allowbreak\texttt{d28d}），并尽量固定：
+\begin{itemize}[leftmargin=1.6em]
+  \item 原命题、必要假设、变量互异条件；
+  \item 使用的逻辑公理与定义；
+  \item 编码器、标签排序、折行方式和是否启用共享；
+  \item 对照的新旧版本各自计入哪些声明。
+\end{itemize}
+只要这些条件改变，字节数和深度都可能改变。因此不要把不同文章、不同快照中的数直接相减；只能先检查它们是否使用同一基线。
+
+\begin{keybox}[Metamath 的三个“不是”]
+\begin{enumerate}[leftmargin=1.4em]
+  \item 它不是\{只有一阶逻辑的语言\}：类型码、语法、公理都由数据库决定.
+  \item 它不内建“公理”和“定义”的区别：\texttt{\$a} 同时用来写两者；\texttt{set.mm} 另有自己的定义规范.
+  \item 它的“证明长度”不是普通数学教材的行数：连公式的语法构造也逐项参与栈.
+\end{enumerate}
+\end{keybox}
+
+\section{数据库的最小语法}
+
+\subsection{关键字与声明}
+
+一个 Metamath 数据库只是由空白分隔的记号序列。最主要的记号以 \texttt{\$} 开头：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.11\textwidth}
+>{\raggedright\arraybackslash}p{0.33\textwidth}X}
+\toprule
+关键字 & 语法（大意） & 作用\\
+\midrule
+\texttt{\$c} & \texttt{\$c 符号... \$.} & 声明常量符号.\\
+\texttt{\$v} & \texttt{\$v 变量... \$.} & 声明变量（更准确地说是元变量）方案.\\
+\texttt{\$f} & \texttt{标号 \$f 类型码 变量 \$.} & 变量类型假设（floating hypothesis）.\\
+\texttt{\$e} & \texttt{标号 \$e 类型码 符号... \$.} & 本质假设（essential hypothesis），即普通数学里“假设……”.\\
+\texttt{\$d} & \texttt{\$d 变量 变量 \$.} & 互异变量限制；代入后的表达式不能有公共变量.\\
+\texttt{\$a} & \texttt{标号 \$a 类型码 符号... \$.} & 公理或定义的断言.\\
+\texttt{\$p} & \texttt{标号 \$p 类型码 符号... \$= 证明 \$.} & 可证断言，带一串待核验的证明标签.\\
+\texttt{\$\{} \ \texttt{\$\}} & 作用域块 & 限定声明和假设的活跃范围.\\
+\bottomrule
+\end{tabularx}
+\caption{基本关键字。注释 \texttt{\$(} ... \texttt{\$)} 与文件包含 \texttt{\$[} ... \texttt{\$]} 等辅助记号从略。}
+\end{table}
+
+\subsection{一个小数据库}
+
+取 Metamath 书第 4 章的最小例子。它只构造“良构公式”（\texttt{wff}），没有任何逻辑公理：
+
+\begin{verbatim}
+$c ( ) -> wff $.
+$v p q $.
+wp $f wff p $.
+wq $f wff q $.
+w2 $a wff ( p -> q ) $.
+wnew $p wff ( q -> ( p -> q ) ) $= wq wp wq w2 w2 $.
+\end{verbatim}
+
+读法如下：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \texttt{\$c} 声明四个常量符号：左括号、右括号、箭头、类型码 \texttt{wff}；
+  \item \texttt{\$v p q} 声明 \texttt{p,q} 两个变量；
+  \item \texttt{wp} 说的是“若把 \texttt{p} 看作一个公式，则 \texttt{wff p}”；\texttt{wq} 同理；
+  \item \texttt{w2} 是一条可重复使用的\textbf{构造规则}：给两个公式 \(p,q\)，能形成公式 \((p\to q)\)。它的类型是 \texttt{wff}，不是真理断言；
+  \item \texttt{wnew} 断言：若 \texttt{p,q} 是公式，则 \(q\to(p\to q)\) 是公式。后面的 \texttt{wq wp wq w2 w2} 是它的 RPN 证明。
+\end{itemize}
+
+这个例子故意没有 \texttt{|-}（turnstile，表示“可证”）。它展示的是 Metamath 连“公式形成”也当作形式推理的一部分来核验。
+
+\subsection{一个 frame 与两种假设}
+
+一个断言连同它相关的 \texttt{\$d}、\texttt{\$f}、\texttt{\$e} 组成一个 \textbf{frame}。例如命题逻辑中假言推理的规则：
+
+\begin{verbatim}
+$v P Q $.
+$c wff |- -> ( ) $.
+wp $f wff P $.
+wq $f wff Q $.
+maj $e |- ( P -> Q ) $.
+min $e |- P $.
+mp $a |- Q $.
+\end{verbatim}
+
+这里 \texttt{wp,wq} 是 \texttt{\$f}（类型假设），\texttt{maj,min} 是 \texttt{\$e}（实质假设），\texttt{mp} 是 \texttt{\$a}。引用 \texttt{mp} 时，必须按它出现的顺序提供两个本质前提，且 \texttt{P,Q} 的统一由目标匹配自动决定。
+
+\begin{keybox}[必须记住的两点]
+\begin{itemize}[leftmargin=1.5em]
+  \item \texttt{\$f} 是“变量属于某个类型”的假设，\texttt{\$e} 才是数学意义上的前提；二者都参与统一的栈匹配.
+  \item \texttt{\$a} 同时容纳“公理”和“定义”。\texttt{set.mm} 以严格规范写的定义也是 \texttt{\$a}；因此“未新增公理”的核验不能只看 \texttt{\$a} 总数是否增加，还要看这些 \texttt{\$a} 是否确实是保守定义.
+\end{itemize}
+\end{keybox}
+
+\subsection{\texorpdfstring{\texttt{\$d}}{d} 到底限制什么}
+
+\texttt{\$d x y \$.} 的准确含义不是“\(x\ne y\)”。它说的是：在本题证明中，若把某条被引用定理的变量分别代入成可能包含多个符号的表达式，则这两个表达式的变量必须\textbf{没有公共变量}。它也可以表示“\(x\) 不在公式 \(\varphi\) 中”：比如 \texttt{\$d x ph \$.}。
+
+这与卷一的“关于 \(x\) 的非自由性”密切相关：形式化证明中常用的“变量相异条件”往往不是一条显式数学假设，而是 \texttt{\$d} 的自动核验条件。卷一札记里反复出现的“删去 \texttt{\$d} 后在第 384 步被拒绝”等叙述，指的就是这一层。
+
+\subsection{作用域与“局部前提”}
+
+\texttt{\$\{ ... \$\}} 让新声明的变量、假设只在块内活跃。一个 \texttt{\$p} 断言的\textbf{必需假设}（mandatory hypotheses）是它所在 frame 中的 \texttt{\$f} 与 \texttt{\$e}；其他活跃而不属于它的假设是可选假设（optional hypotheses）。本卷不需要背下全部作用域规则，但要记住：改变字符串顺序或移动声明可能改变哪些假设是“必需”的，从而使合法调用失效。
+
+\section{证明是栈上的计算}
+
+\subsection{一行证明的逐步运行}
+
+继续看上面的 \texttt{wnew}：
+\[
+\texttt{wnew \$p wff ( q -> ( p -> q ) ) \$= wq wp wq w2 w2 \$}.
+\]
+栈从空开始，每一步如下（栈从左到右为由底到顶）：
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{cll}
+\toprule
+步 & 读到的标签 & 栈（底 \(\to\) 顶）\\
+\midrule
+1 & \texttt{wq} & \texttt{wff q}\\
+2 & \texttt{wp} & \texttt{wff q},\ \texttt{wff p}\\
+3 & \texttt{wq} & \texttt{wff q},\ \texttt{wff p},\ \texttt{wff q}\\
+4 & \texttt{w2} & \texttt{wff q},\ \texttt{wff ( p -> q )}\\
+5 & \texttt{w2} & \texttt{wff ( q -> ( p -> q ) )}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+第 4 步读到一个\textbf{断言}时，核验器做四件事：把 \texttt{w2} 的必需假设与栈顶两张公式匹配；求出一个替换（这里是 \(p\mapsto p,\ q\mapsto q\)）；把结论压栈；弹出被用掉的两项。第 5 步同理，取 \(p\mapsto q,\ q\mapsto(p\to q)\)。结束时栈恰好只有一个公式，并且和 \texttt{\$p} 后声明的公式逐符号相同，才算通过。
+
+\begin{keybox}[RPN 核验的实质]
+\[
+\text{假设：压栈；断言：匹配必需假设、统一、弹出并压入结论}.
+\]
+最后栈长必须为 1，且等于目标。这里没有“证明是否可信”的判断，只有“这串标签能否按规则在栈上算出目标”的确定计算。
+\end{keybox}
+
+\subsection{统一、失败与“几何忘掉的东西”}
+
+匹配是\textbf{统一}（unification）：寻找替换，使断言的必需假设与栈顶公式变成相同。Metamath 的类型码系统使这种统一在本语言里比较简单、并且最一般替换唯一（书 §4.3.1）。失败即证明被拒绝。
+
+这正是卷一 §10.5 那个例子的意义：两个替换在几何上给出相同的展开颜色（比如把某条引理换成另一条后有相同的约化颜色词），但连接处需要的中间公式不逐字相同，所以下一页的 \texttt{bitri} 在具体步数处拒绝连接。\textbf{几何轨迹只是候选；核验器要的是逐符号的统一。}
+
+\subsection{\texorpdfstring{\texttt{\$d}}{d} 的检查时机}
+
+每次对断言作替换时，核验器还检查：
+\begin{itemize}[leftmargin=1.6em]
+  \item 被引用断言标记为 \texttt{\$d} 的两个变量，代换后的两个表达式不能含公共变量；
+  \item 这些公共变量限制还必须由当前 \texttt{\$p} 的活跃 \texttt{\$d} 条件“继承”下来。
+\end{itemize}
+这解释了为什么改变变量名或移动前提看似不影响“逻辑真值”，实际上会使证明在具体步骤失败。
+
+\subsection{Normal proof 与 compressed proof}
+
+书 §4.3 的标签序列叫\textbf{普通证明}。因为 Metamath 把每个语法构造也写出，普通证明中常有大量重复和很长的符号串。于是有\textbf{压缩证明}格式：
+
+\[
+\texttt{\$= (label-list) compressed-proof \$}.
+\]
+
+其中 \texttt{label-list} 列出证明引用到的断言（不列必需假设），后面的紧凑编码引用它；必需假设的顺序在压缩格式中不能随意改变。书中强调：压缩格式只是另一种编码，解压后仍是同一串 RPN 证明。读本卷时，知道“有普通/压缩编码这一层”就足够；不需要记住字母编码的具体算法。
+
+\begin{warning}[“证明文本大小”有很多层]
+札记里的“证明正文”“声明字节”“文件字节”“解码操作数”不是同一列。有的计入标签表，有的计入作用域括号和空白，有的把引理声明另计，有的则折算成栈机器的一次操作。引用任何数字前，先翻回该文的口径说明。
+\end{warning}
+
+\subsection{逻辑展开高度：为什么会出现 45,771}
+
+除了栈式的操作计数，札记还大量使用一种\textbf{逻辑高度}。若一条被引用的断言的本质前提的证明高度为 \(h_i\)，从该前提走到结论的最长后缀为 \(d_i\)，则该应用展开后的高度具有
+\[
+H=\max\Bigl\{c,\ \max_i(h_i+d_i)\Bigr\}, \tag{3.1}
+\]
+其中 \(c\) 是与任何前提无关的最长内部路径。展开时：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 每条逻辑公理或定义的应用计一层；
+  \item 把它上面的推理递归展开，等价于把 \(h_i\) 加上从它出发的最长后缀；
+  \item 纯语法构造、保存和复用并不增加逻辑高度；
+  \item 不存在的前提/分支略去。
+\end{itemize}
+
+最大与加法在这个类里封闭，所以无需真的生成指数巨大的展开树，就能精确算出高度。札记 10 的 \(H_{\pi}(h_1,\dots,h_r)\) 与札记 11、12 的 max-plus 公式都是它的实例。
+
+\begin{keybox}[三种“深度”]
+\begin{enumerate}[leftmargin=1.4em]
+  \item \(T\)：抽象改写树的高度，叶子算第 0 层；
+  \item 某个局部块的深度：块内部还是另一套调用树深度时，必须看该文定义；
+  \item \(H\)：\textbf{把全部引理递归展开到逻辑公理}后的高度（如 flt3 的 45,771）.
+\end{enumerate}
+它们不在一个坐标轴上。特别是，局部 \(T\) 从 20 降到 12 并不自动让 \(H\) 也降 8：最长路径可能由别处决定。
+\end{keybox}
+
+
+\part{五个务实案例}
+
+\section{轨道、稳定子与可共享的见证}
+
+\subsection{从点上的轨道公式到证明接口}
+
+卷一的第 6 章证明了：若有限群 \(H\) 作用于底集 \(X\)，每点有见证纤维 \(W_x\)，则等变截面满足
+\[
+\Sec_H(W)\cong
+\prod_{[x]\in H\backslash X}W_x^{H_x}. \tag{4.1}
+\]
+现在把“点”换成“带类型推导”，把“纤维”换成“能接成同一接口的不同见证”。
+
+设 \(G\) 作用于有类型的推导集合 \(W\) 与接口集合 \(B\)。设 \(p:W\to B\) 保留选定的边界数据，并与 \(G\) 作用交换。对 \(w\in W\)，记
+\[
+b=p(w),\qquad K=\Stab_G(w)\subseteq H=\Stab_G(b). \tag{4.2}
+\]
+在从轨道 \(Gw\) 到轨道 \(Gb\) 的投影中，\(b\) 上方的纤维是 \(Hw\cong H/K\)，所以每个接口恰有
+\[
+[H:K] \tag{4.3}
+\]
+个见证。存在把 \(b\) 送到 \(w\) 的 \(G\)-等变选择，当且仅当
+\[
+\boxed{H=K.} \tag{4.4}
+\]
+
+证明只需读两行：若把 \(gb\) 送到 \(gw\)，同一点的两个代表 \(gb=hb\) 要求 \(gw=hw\)；这必须在 \(Hw\) 与 \(H(hw)\) 一致时成立，即 \(h\) 固定 \(w\)；所以要有 \(H\subseteq K\)。反向因 \(K\subseteq H\) 自动。实现上，同一点的两个代表相差 \(H\) 的元素，等变选择的良定义性正需要它们固定 \(w\)。
+
+\begin{keybox}[这里“不能选择”不是“没有见证”]
+\(H>K\) 时，每个接口上方有多个见证，它们各自都可用；只是没有一个选择能沿群路径一致地输送。\textbf{局部见证存在}与\textbf{等变选择存在}是两个问题，区别就是稳定子的包含是否取等。
+\end{keybox}
+
+\subsection{三次循环见证：把三个分支抽成一条规则}
+
+三次费马定理的奇偶性归约中，有三个循环排列的见证分支。把抽象前提变量和约束变量固定，轮换自由变量 \((A,B,C)\)，三个分支分别对应
+\[
+(A,B,C),\qquad(B,C,A),\qquad(C,A,B). \tag{4.5}
+\]
+若只把接口投影留在最终结论上，结论里已经看不见这三个有序的自由变量。于是
+\[
+G=C_3,\quad H=C_3,\quad K=1,
+\]
+每个输出下面有三份有序的推导，且不能在结论上等变地选出一份。如果恢复有序前提，使三者可区分，则 \(H=K=1\)，选择重新成为函数。
+
+把这一轨道上的三份见证引入抽成一条带参数的派生规则 \texttt{g9f}，就把三份重复的推理只存一次。这里群作用的对象是“抽去分支条件的开放推导”，它未必保持某一分支原有的算术假设；每次实际调用仍须交出四份与分支相关的证明。这个细节防止把“轨道对称”误读成“公式本身有同一个群作用”。
+
+\subsection{记账：从轨道大小到实际节省}
+
+轨道的大小 \(|G|/|K|\) 不等于字节节省；同一轨道中哪些节点还要被外部引用、引理需要多少参数、新引理本身要写多长，都会改变总账。
+
+把一份证明内的相同有根子树合并成有向无环图，边从父结点指向参数，按重数计。记 \(a(v)\) 为结点 \(v\) 的参数数，\(Z\) 为至少有两条入边的非叶结点数（每个这样的结点只保存一次）。在固定编码下，解码操作数恰是
+\[
+M=1+\sum_v a(v)+Z. \tag{4.6}
+\]
+根贡献一次输出，每条参数边贡献一次调用或回指，重复的非叶结点另付一次保存指标。
+
+若在一个有限群作用封闭的部分里，每轨道 \(O\) 选代表 \(v_O\)，\(e_O\) 是切开后仍需保留的该轨道结点数，\(b\) 是封闭部分以外被移走的总元数，则释放的参数位置数为
+\[
+D=b+\sum_O a(v_O)
+\left(\frac{|G|}{|\Stab_G(v_O)|}-e_O\right). \tag{4.7}
+\]
+若新引理有 \(m\) 个参数，被调用 \(q\) 次，内部总元数为 \(A\)，新证明和引理合计保存 \(Z'\) 次，且保留结点元数不变、无新合并，则
+\[
+\Delta M=D-qm-A-1+Z-Z'. \tag{4.8}
+\]
+若这些前提不满足，就要分别重算两个图；子项自身有共享时不能把长度直接相加。这也是为什么所有实验要固定编码和“共享哪一棵子树”的策略。
+
+\subsection{算例：flt3lemD 的局部与全局}
+
+札记 09 在固定 set.mm 快照上，对五条现有证明做了实验；最清楚的一例是通向 flt3 的奇偶性归约引理 \texttt{flt3lemD}：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+计量对象 & 原证 & 新证\\
+\midrule
+解码操作数 & 1771 & 1278\\
+证明正文字节 & 4156 & 2708\\
+改动区域字节 & 4818 & 3752\\
+局部深度 & 20 & 12\\
+展开到逻辑公理的深度（到 flt3lemD） & 13796 & 13769\\
+flt3 完全展开深度 & 45771 & 45756\\
+\bottomrule
+\end{tabular}
+\caption{循环提取 + 判断输送后的 flt3lemD。数字只适用于该快照与编码。}
+\end{table}
+
+直接结果是：
+\[
+\text{局部深度 }20\to12,\qquad
+\text{改动区域省 }1066\text{ 字节},\qquad
+\text{flt3 的全展开高度只降 }15.
+\]
+为什么不是“省 8 层就到处省 8 层”？因为 \(H\) 由最长路径决定，改动只能影响经过 \texttt{flt3lemD} 的那些路径；另一支在别处更长时，最深路径会把它覆盖。札记进一步把整条最长路径按类别分开，算出各支的竞争关系；这说明\textbf{局部候选的收益要沿依赖图走到终点才能定值}。
+
+同一札记的三角形例子 \texttt{grtriproplem}、\texttt{grtrif1o} 用同一条无序对规则 \texttt{g9t}，两份证明计入新规则后节省 1,045 字节；但单看轨道大小与稳定子阶数，仍算不出这个字节数。轨道给出“可以试”，接口和编码给出“最后省多少”。
+
+\begin{keybox}[与卷一的连接]
+本节的 \(H=K\) 判据就是卷一 §6.3 的轨道公式在“带类型推导/接口”上的版本。卷一的有限集合及 \(S_3\) 五候选例子是它的抽象模型；这里的三次循环见证是它在 set.mm 中的第一个真正应用。
+\end{keybox}
+
+\medskip
+\noindent\textbf{卷三的推广。}
+这里把“见证沿轨道能否一致选”写成了 \(H=K\)。卷三进一步把同一历史压成证明状态时要求保留的不只是见证类型，而是整个历史的稳定子：若 \(q_k(h)\) 是状态，则保留所有等变局部选择当且仅当
+\(\Gamma_{q_k(h)}=\Gamma_h\)。
+把精确稳定子也计入后，最小局部宽度为
+\[
+B_k=\sum_{[r]}\sum_{[H]}[\Gamma:H].
+\]
+所以本节的轨道–稳定子公式是“状态宽度”理论的一个局部特例；卷三的 \(R_k,B_k,U_k,E_k\) 和单树总成本 \(C_\Gamma\) 不是本卷的 \(M,H,B\) 数值。详见配套卷三第 2--4 章。
+
+
+\section{顺序、临界路径与 Eisenstein 共轭}
+
+\subsection{两种顺序，同一个终点}
+
+卷一 §4 已经说明：同一个插值答案可以沿“先添必真块、再添必假块”或反过来的两条路径得到。本节不量两条路径的双曲面积，而量另一件事：\textbf{把一个逻辑判断移到分支汇合之前或之后，最长依赖路径会发生什么变化？}
+
+一般框架仍是卷一的“顺序重要”。但证明库中的“顺序”不是连续质量流，而是由析取、合取、分离规则和量词构成的有向依赖图。若一个规则的逻辑输入证明高度为 \(h_i\)，从第 \(i\) 个输入到出口的最长后缀为 \(d_i\)，与输入无关的最长内部路径为 \(c\)，那么输出高度是
+\[
+H=\max\{c,\ \max_i(h_i+d_i)\}. \tag{5.1}
+\]
+这是卷二的“临界路径公式”；它和卷一 §4 的连续面积公式没有已知的恒等关系。一个是 max-plus（最大加）递归，一个是二重积分。两者都叫“顺序的代价”，但属于不同层次。
+
+\subsection{Eisenstein 共轭的两个分支}
+
+札记 10 考虑的是 \(S=\mathbb Z[\omega]\) 中的三次因子情形：在条件 \(P\) 下
+\[
+a=(A\in S),\ b=(B\in S),\ c=(C\in S),\ d=(AB=C^3),
+\]
+并设 \(A,B\) 生成全环理想；要证
+\[
+X=\exists x\in S\ \exists y\in S\
+\bigl(|y|^2=1\ \wedge\ A=yx^3\bigr).
+\]
+证明中有两个成员资格子证 \(F_A=P\to a\)、\(F_B=P\to b\)，原高度分别是 1392 与 1478 层（见札记 10 的表）。按原顺序，第二个成员资格证完以后，在 \texttt{ezcubefactor} 内还要走 1,478 层；改写的目标是把其中大部分推理提前到两个成员资格证明之前。
+
+这部分改写之所以自然，是因为有\textbf{复共轭}关系。取库中的三次本原单位根 \(\omega\) 和
+\[
+t=1+2\omega=i\sqrt3,\qquad
+A=u+vt,\qquad B=u-vt. \tag{5.2}
+\]
+于是 \(B=\overline A\)（在选取的整数参数上），两算术分支只分别在 \(\gcd(2U,X)=1\) 和 \(\gcd(2U,X)=3\) 的条件下，取 \((u,v)=(U,V)\) 或 \((V,U/3)\)。证明中被复用的恒等式是
+\[
+u+v(1+2\omega)=u+\ii(v\sqrt3)
+=u-\ii(v\sqrt3)=u-v(1+2\omega). \tag{5.3}
+\]
+“共轭”在这里是真实的代数对称：换两输入的成员资格证明，保留其余互素理想条件。但它不是“对整个证明统一换公式”的无条件群作用；哪一条边可以换、换后哪一个目标公式还要哪个条件支持，必须逐项检查。
+
+\begin{warning}[不要把这里的 Eisenstein 与卷一的计数商混同]
+卷一的 \(h+k\eta\mapsto N(\alpha)=h^2+hk+k^2\) 是从\textbf{真值表的零一样本计数}产生的 Eisenstein 范数。这里出现的是同一个环 \(\mathbb Z[\omega]\) 在\textbf{三次费马方程的代数证明}中的系数环，以及 \(u\pm vt\) 的共轭关系。两者的共同点仅是环和复对称；不能说“Goldberg 范数定理压缩了 flt3”。
+\end{warning}
+
+\subsection{把汇合提前之后}
+
+札记 10 的构造先在不使用两个成员资格证明的条件下，预先把“公共后续推理”做出；再用投影、非零记号转换以及分离规则将两个成员资格接入。一个有用的具体形式是：记
+\[
+K=(((a\wedge b\wedge c)\wedge d\wedge j)\wedge\neg(A=0)),\qquad
+N=(K\to X),
+\]
+\[
+T=((F_A\wedge F_B\wedge N)\wedge P).
+\]
+在 \(T\) 下先用 \(P,F_A,F_B\) 得 \(a,b\) 并合成 \(K\)，再由 \(N\) 得 \(X\)；用 \(pm2.61dan\) 合并 \(A=0\) 与 \(A\ne0\)，最后三次 \texttt{ax-mp} 的先后给出不同的后缀顺序。把三份事实接入的次序写成 \(A,B,N\)，后缀长度分别为 \(3,2,1\)；可以逐一排列这六种合法接入次序。有限元推理给出了下界：若三份必要条件必须完整保留作叶子，外层只允许二元分离等规则，则最短后缀排序正是 \(1,2,3\)。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+计量对象 & 札记 09 & 基础版 & 扩展版\\
+\midrule
+经 gcd\(=1\) 的调用至 flt3sum & 45669 & 44732 & 44693\\
+经 gcd\(=3\) 的调用至 flt3sum & 45754 & 44731 & 44692\\
+flt3 展开后的逻辑深度 & 45756 & 44734 & 44695\\
+改动区域解码操作数 & 8530 & 6965 & 7064\\
+改动区域源文件字节 & 22877 & 19574 & 19986\\
+\bottomrule
+\end{tabular}
+\caption{札记 10 的基础版与扩展版；“扩展版”进一步用无自由出现证明消除三处变量相异限制。}
+\end{table}
+
+把两分支的先后改对，再加上量词消去与见证作用域的调整，终点高度确实显著下降；但改动的“成本”也变化：例如只把三个成员资格合在一起接入的因子证明更短，却比把 ABN 次序提前的方案多 17 层。收益依赖你优选的量。
+
+\subsection{灵敏度：为什么只改一条边会停住}
+
+由 (5.1)，一个变短只有在相应 \(h_i+d_i\) 是唯一最大值时才会改变根高度。札记 10 把到 flt3sum 的路径分为三类：绕开两个输入边的、经过第一边的、经过第二边的。它给出类似于
+\[
+H=\max\{44732,\ h_1+72,\ h_2+71\}
+\]
+的精确分段式（数字是札记 10 自身的基线）。把两条输入的高度一同增加 120 层，根高度仍不变；两条实际共轭路径的高度甚至只到 44,612、44,611。这说明：“更贵的一条局部证明”不一定让根变深；只要它没碰到当前的最大值即可。
+
+\begin{keybox}[三条教训]
+\begin{enumerate}[leftmargin=1.4em]
+  \item 局部深度是候选，\(H=\max(c,\max(h_i+d_i))\) 才是终点读数；
+  \item 多个改动可能相互影响：一个变短，另一条会接替成为最长路径；
+  \item 同样深度不代表同样字节，两个分支在不同次序下可能同深而成本不同.
+\end{enumerate}
+\end{keybox}
+
+
+\section{量词的统一输送：一个判定式管所有见证谓词}
+
+\subsection{问题的标准形}
+
+卷一的第 6 章把存在与全称写成投影的左右伴随，并指出：逐点有见证不等于能在群下等变地选择一个。这里再做一层推广：\textbf{把证明的最后一步看作“接收”一个算术语境证明，能否在它到来之前先预备好一整段与见证谓词无关的推理？}
+
+固定 \(n\ge1\)、外部条件 \(P\)、结论 \(R\)、每个测试 \(m_i=(x_i\in A_i)\)。保留原有括号与量词次序，定义
+\[
+C_0=P,\qquad C_i=(C_{i-1}\wedge m_i),\qquad B_i=(C_i\to R). \tag{6.1}
+\]
+记 \(U\) 为普通全称闭包，\(E\) 为逐层的有界存在量化：
+\[
+UX=\forall x_1\cdots\forall x_nX,\qquad
+EX=\exists x_1\in A_1\cdots\exists x_n\in A_nX.
+\]
+对任意见证谓词 \(Q\)，令
+\[
+J(Q)=C_n\to(Q\to R),\qquad
+Y(Q)=P\to(EQ\to R), \tag{6.2}
+\]
+以及“预备条件式”
+\[
+T(Q)=UJ(Q)\to Y(Q). \tag{6.3}
+\]
+如果 \(T(Q)\) 已经证明，那么拿到 \(J(Q)\) 的证明后，只需按 \(x_n,\dots,x_1\) 作 \(n\) 次全称推广，再用一次分离规则就得到 \(Y(Q)\)。问题是：怎样在不知道 \(Q\) 的任何证明时，先证明 \(T(Q)\)？
+
+\subsection{一个决定性的见证谓词}
+
+取特殊的
+\[
+B_n=C_n\to R. \tag{6.4}
+\]
+注意 \(J(Q)=C_n\to(Q\to R)\) 与 \(Q\to B_n=Q\to(C_n\to R)\) 逻辑等价（只交换前提）；所以 \(B_n\) 是“\(Q\) 位置上可代入的最强陈述”。
+
+\begin{theorem}[统一量词输送判据]\label{thm:uniform-quantifier}
+在固定的计量化演算和合法的可代入公式范围内，以下三者等价：
+\[
+\forall Q\,\vdash T(Q)
+\iff
+\vdash T(B_n)
+\iff
+\vdash\mathcal G,
+\qquad
+\mathcal G=EB_n\to B_0. \tag{6.5}
+\]
+这里 \(\mathcal G\) 不含 \(Q\)。它是对整族 \(Q\) 的\textbf{统一判据}：只要一个与见证谓词无关的条件式 \(\mathcal G\) 可证，所有 \(Q\) 的输送都可复用同一份证明。(札记原文把这个条件证明记作 \(G\)；本卷为避免与第 4 章的群 \(G\) 混淆，记作 \(\mathcal G\)。)
+\end{theorem}
+
+证明思路如下。必要性取 \(Q=B_n\)：从 \(B_n\to B_n\) 交换前提得 \(J(B_n)\)，全称推广得 \(UJ(B_n)\)，从 \(T(B_n)\) 得 \(P\to(EB_n\to R)\)，再交换前提即得 \(\mathcal G\)。充分性用一个能保持量词次序的映射规则：
+\[
+\frac{L\to(X\to Z)}
+{(\forall xL)\to\bigl((\exists x\in A X)\to(\exists x\in A Z)\bigr)}. \tag{6.6}
+\]
+从 \(J(Q)\to(Q\to B_n)\) 出发，由内向外重复 \(n\) 次，得到
+\[
+UJ(Q)\to(EQ\to EB_n);
+\]
+再与 \(\mathcal G=EB_n\to B_0\) 复合，交换前提即得 \(T(Q)\)。
+
+\begin{keybox}[“一个最大见证”]
+\[
+\boxed{\;\text{对所有 }Q\text{ 的输送，}\quad
+\text{只需检查 }B_n;\quad
+\text{而这个检查归结为一个 }Q\text{ 无关的 }\mathcal G.\;}
+\]
+这不是说“所有 \(Q\) 都相同”，而是说：把 \(Q\) 当作比 \(B_n\) 弱的谓词时，条件证明可沿量词逐层输送给它。若只要求某个固定 \(Q\) 的输送，条件当然可以更弱。
+\end{keybox}
+
+\subsection{赋值空间中的几何读法}
+
+对赋值 \(s\)，第 \(i\) 步只允许改写 \(x_i\)，然后检验 \(m_i\)。令 \(W(s)\) 为按 \(1,\dots,n\) 步走完的所有终点。则 \(EQ\) 在 \(s\) 成立当且仅当 \(W(s)\) 与 \(Q\) 的真值集相交。若 \(V_i\) 是 \(C_i\wedge\neg R\) 的真值集，则
+\[
+s\models\mathcal G
+\iff
+\left(s\in V_0\ \Longrightarrow\ W(s)\subseteq V_n\right). \tag{6.7}
+\]
+这就是卷一“关系柱集”与“见证路径”的证明论版本：只需检查合法路径的起点与终点，不必追踪每一个中间测试之后是否仍然满足。注意：这是“逐点”的路径蕴含式，并不把量词次序抹平——每个测试必须在相应的扩展赋值发生时读取。
+
+\subsection{下界：为什么还至少要 n+1 步}
+
+在指定的有界量词演算中，证明从唯一的可变输入 \(J(Q)\) 到 \(Y(Q)\) 至少需要 \(n+1\) 层：\(n\) 次全称推广加一次分离规则。下界证明用有限布尔立方体：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 令所有 \(m_i\) 与 \(P\) 恒真，\(R\) 恒假，\(Q=\bigwedge H(x_i)\)（\(H\) 只在其变量为 1 时为真）。
+  \item 取 \(n\) 个坐标的 \(\{0,1\}^n\)；\(J(Q)\) 恰在 \(1^n\) 处为假，目标 \(Y(Q)\) 处处为假。
+  \item 从 \(0^n\) 反向追一个为假的结论：遇到分离规则至少有一个前提为假；遇到全称式假，可选一个假实例，至多改变一个坐标。
+  \item 有限路径要到达唯一为假的 \(J(Q)\)，必须至少把 \(n\) 个坐标各改一次，即 \(n\) 次全称规则；而 \(Y\) 的最外层蕴含还需要最后一步分离，合计 \(n+1\).
+\end{itemize}
+这个下界只针对所述形式演算和所述输入输出，不是对“所有可能证明”的下界，更不是对 flt3 全局证明的下界。
+
+\subsection{代价：为什么 \texorpdfstring{\(\mathcal G\)}{G} 比局部条件更适合准备}
+
+若对 \(n\) 个见证逐个用局部条件证明，每个分支都要反复写出 \(C_0,\dots,C_{n-1}\)；符号数随 \(n\) 二次增长。整体的 \(\mathcal G\) 只写一座量词塔和一份完整背景，符号数线性增长。札记 11 的实测是：在它们的编码下，\(n=128\) 时
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\toprule
+\(n=128\) & 局部条件版 N & 整体条件版 \(\mathcal G\)\\
+\midrule
+声明字节 & 196,400 & 19,078\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+差别主要来自前提的缩短；单看规范化压缩证明正文，N 的字节数反而从 7,922 增到 8,427。首次出现次序翻转在 \(n=5\)。所以“整体版更省”是一个复杂的、依赖编码的事实，不是“抽象更高就必然更短”。
+
+\begin{examplebox}[它怎样接到后面的 12]
+札记 11 的 \(\mathcal G=EB_n\to B_0\) 是此后札记 12 的核心。12 中 \(n=3\)、三种“直线—直线、直线—圆、两圆相交”的几何情形只改变见证谓词 \(Q\)，而 \(\mathcal G\) 不变；于是一份条件证明可以被全库 383 条定理共用。第 7 章会把这笔总账算完。
+\end{examplebox}
+
+\subsection{量词次序不可丢}
+
+若把嵌套的成员测试一律看作“同时求交”，就会漏掉障碍。札记 11 给出反例：取 \(P=\top\)，\(R=\bot\)，\(m_1(x,y)=(x=y)\)，\(m_2\) 恒真，令 \(Q=B_2=(x\ne y)\)。全称输入恒真，但
+\[
+\exists x\in\{y\}\,\exists y\in\{0,1\}\,(x\ne y)
+\]
+为真：第一个测试读的是原 \(y\)，内层约束再选相反值。此时 \(Y\) 与 \(\mathcal G\) 同时失败。量词次序不是书写习惯，它决定见证是在哪一层被选出的。
+
+\begin{keybox}[与卷一的连接]
+卷一的 §6 用“存在/全称是柱集投影的左右伴随”建立了量词的几何；这里的统一判据进一步说明：在\textbf{证明}中，“对所有见证谓词同时可用”可压缩为一个特殊的 \(B_n\) 和一个与 \(Q\) 无关的 \(\mathcal G\)。同一条轨道—稳定子思想，在这里变成了“一个统一见证谓词”的理论。
+\end{keybox}
+
+
+\section{一份输送证明，供 383 条定理使用}
+
+\subsection{三种几何情形只改变一个谓词}
+
+札记 12 的出发点是 Thierry Arnoux 的 \texttt{constrelextdg2}：给定新得到的可构造点 \(X\)，有“两直线相交、直线与圆相交、两圆相交”三种情形。三种情形的关联方程不同，但要推出的结论相同：
+\[
+R=(X\in F)\ \vee\ ([L:K]=2). \tag{7.1}
+\]
+固定共同前提 \(P\) 和已有可构造点集 \(A=C(N)\)。每个分支各有 6 个有界存在量词；前三个把 \(a,b,c\) 约束在 \(A\) 上，其余三个留在各分支的谓词 \(Q_i\) 中。写
+\[
+C=((P\wedge a\in A)\wedge b\in A)\wedge c\in A,\qquad
+EQ=\exists a\in A\,\exists b\in A\,\exists c\in A\ Q, \tag{7.2}
+\]
+以及
+\[
+\mathcal G=E(C\to R)\to(P\to R). \tag{7.3}
+\]
+这正是第 6 章的统一判据 \(\,\mathcal G=EB_n\to B_0\,\) 在 \(n=3\)、\(B_n=C\to R\) 时的形式。关键点是：\textbf{\(\mathcal G\) 完全不依赖于见证谓词 \(Q\)}。不同的几何情形只换 \(Q\)，而共同的条件证明 \(\mathcal G\) 可以一直复用。
+
+从 \(Q\) 无关的条件证明如何得到有量词的具体结论？先由
+\[
+J=C\to(Q\to R)
+\]
+看到 \(J\to(Q\to B_n)\)；再对见证变量使用形如
+\[
+\frac{D\to(X\to Y)}
+{(\forall xD)\to\bigl((\exists x\in A X)\to(\exists x\in A Y)\bigr)} \tag{7.4}
+\]
+的规则，从内向外迭代。最终得到
+\[
+UJ\to(EQ\to EB_n).
+\]
+与 \(\mathcal G=EB_n\to B_0\) 复合、整理前提，便得到所需的 \(P\to(EQ\to R)\)。当实际的 \(J\) 证明到达时，只需按量词次序全称推广、再分离一次；在 \(n=3\) 时分别需要 2、3、4 步的入口后缀（见札记 12）。这就是“先准备条件证明，等到真正输入再接收”的统一模式。
+
+\begin{examplebox}[局部重用只有 17 字节]
+同一定理的三个分支确实重用了一份完全相同的公式证明——就是 \texttt{g12g3} 的结果保存一次，随后调用两次。单看这个局部重用，解码操作数从 2,881 降到 2,870，该证明对应文本从 8,027 降到 8,010 字节，只省 17 字节。\textbf{重用本身很小；把它参数化并交给整个库重用，才是大账。}
+\end{examplebox}
+
+\subsection{把同型证明片段都接上}
+
+札记 12 在固定版 set.mm 中扫描与 \texttt{rexlimdvvva} 相邻的两次推理，逐项核对背景、成员测试、顺序、谓词与结论的语法。结果发现四条规则（\texttt{syl5ibrcom}, \texttt{syl5ibcom}, \texttt{ex}, \texttt{expr}）的一层或两层情形共有：
+\[
+136+108+85+5+29+83+5+37=488
+\]
+处匹配；再加第 2 页单独选定的三处，总计 \textbf{491 处调用、分布在 383 条证明中}。8 条这样的参数化引理覆盖前 488 处，连同其他需要的引理共 15 条新引理。
+
+这说明“共享”不是把某个证明复制给同名定理：它需要
+\begin{enumerate}[leftmargin=1.6em]
+  \item 识别同一逻辑构型（相同的量词、成员测试、顺序和结论形状）；
+  \item 将见证谓词 \(Q\) 与背景 \(P,R,A\) 参数化；
+  \item 给出能接收任意合法 \(J\) 的通用规则；
+  \item 替换每个调用点，同时保持原命题、必需假设和 \texttt{\$d} 条件。
+\end{enumerate}
+
+\subsection{总账：什么时候才回本}
+
+设被改写证明集合为 \(S\)，\(b_i\) 是第 \(i\) 条证明区域的字节差（含空白），\(D(S)\) 是所需新增引理的并集，\(c_j\) 是第 \(j\) 条引理的完整声明长度。那么在这个排版下
+\[
+\Delta(S)=\sum_{i\in S}b_i-\sum_{j\in D(S)}c_j. \tag{7.5}
+\]
+注意 \(D(S)\) 取并集：共用同一条引理的多个证明只付一次建立成本。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+选取范围 & 正文节省 & 引理成本 & 净省字节\\
+\midrule
+一条定理内的三个分支 & 58 & 1,089 & \(-1,031\)\\
+决定终点的五条证明 & 96 & 2,163 & \(-2,067\)\\
+flt3 上游的 45 条证明 & 1,030 & 3,304 & \(-2,274\)\\
+全部 383 条证明 & 10,192 & 4,118 & \(+6,074\)\\
+\bottomrule
+\end{tabular}
+\caption{札记 12 的净成本。小范围复用可能先亏本；需要足够多的调用点才回本。}
+\end{table}
+
+在 383 个证明区域中，376 个缩短、7 个变长；全部实验净省 1,571 次解码操作。按原库顺序累计并一次性计入 15 条引理时，第 155 条调用证明才把余额从负转正。\textbf{“这条引理省不省”没有脱离复用范围的答案。}
+
+\subsection{深度：32 种高度与 40 维等高子立方体}
+
+深度不是字节的影子。札记 12 固定 383 条改写中的 45 条上游证明，每条都可以选旧版或新版；设 \(s_t=1\) 表示启用标签 \(t\) 的新证明。结果发现终点高度只依赖 5 个坐标：
+\[
+H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5. \tag{7.6}
+\]
+其余 40 个坐标的系数都是 0。五个标签是：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrl}
+\toprule
+标签 & 系数 & 作用\\
+\midrule
+\texttt{cnegex} & 45 & 复数加法逆元的存在\\
+\texttt{zaddcl} & 132 & 整数加法封闭性\\
+\texttt{imasdsf1olem} & 47 & 双射下的距离关系\\
+\texttt{prdsxmslem2} & 41 & 有限乘积度量的拓扑\\
+\texttt{lazssazeq} & 50 & 二次扩张中的整数线性组合\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+具体说：
+\begin{itemize}[leftmargin=1.6em]
+  \item 五个开关共有 \(2^5=32\) 种状态，对应 32 个互不相同的高度；
+  \item 每个高度恰有 \(2^{40}=1,099,511,627,776\) 种选择，给出同一高度；
+  \item 因此 45 维布尔立方体中，每个等高集恰好是一个 40 维坐标子立方体；
+  \item 这个结论只保持“flt3 的终点高度”，不保持证明文本、内部高度或证明本身.
+\end{itemize}
+
+这一点最适合作为教学案例：\textbf{一个测量指标在众多参数上可能完全不敏感；不要把“改了很多处”当作“深度会按处数相加地下降”。} 札记还用两种独立计算（约简决策图与上下界传播）对这个 45 变量有限族做了完整证书：约简后只剩 31 个内部节点，32 个高度值逐一与公式吻合。
+
+\begin{warning}[40 个“无关开关”在别的目标上未必无关]
+上述 40 个系数为 0 是\textbf{对 flt3 这个终点}、在这个快照上、对这 45 个上游开关成立。对其他目标或其他定理，同一坐标可能有非零影响。不要把“对 flt3 无关”误读成“证明质量无关”。
+\end{warning}
+
+\begin{examplebox}[名字分组也会骗人]
+保留所有以 \texttt{ez} 开头的相关引理的旧证明，仍能得到全部深度收益；只启用这 12 条时终点高度不变。因为真正决定高度的二次扩张引理标签是 \texttt{lazssazeq}，它不在 \texttt{ez} 组里。这是“按命名前缀分组”不可靠的简单反例。
+\end{examplebox}
+
+\begin{keybox}[与卷一的连接]
+这一章把卷一 §6.3 的“共享见证”与 §10 的“证明改写”第一次扩展到整个证明库：一条与 \(Q\) 无关的条件证明 \(\mathcal G\)，可以同时服务于 383 条定理。它并没有使用 Goldberg 网格的周期或 \(\Gamma_4\) 的几何；其核心是轨道/量词判据与固定编码下的总账。把两种成功分开表述，才是诚实的融合图景。
+\end{keybox}
+
+\begin{cautionbox}[“再多看几个指标就够”也不成立]
+本节的例子说明一个指标可能完全不敏感。卷三给出更强的警告：即使把“后缀识别宽度”“局部等变选择宽度”“指定策略重放宽度”三组各层最优 profile 全部给出，仍可能漏掉一棵证明总成本的无界倍数；而逐层最小 \(\sum_k E_k\) 与全局最优 \(C_\Gamma\) 也可能相差无界倍。因此“加入更多成本坐标”不是自动的补救。必须问清：这些宽度是同一棵树、同一台状态机达到的吗？\textbf{proof width 是状态类数，和本卷的 \(H,M,B\) 没有直接换算。}
+\end{cautionbox}
+
+
+\section{协同：各自无效，合起来有效}
+
+\subsection{两处改写，单用都无效}
+
+札记 12 的末尾提出一个问题：能否找到一对改写，各自单独启用时都不改变终点高度，合用时却使最长路径变短？札记 13 在 flt3 的真实证明中找到了这样一对。它从札记 11 的基线出发：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+启用的改写 & \(X\) & \(I\) & \(H(\mathrm{flt3})\) & 下降\\
+\midrule
+\(\varnothing\) & 44,666 & 44,666 & 44,675 & 0\\
+\(A\) & 44,656 & 44,666 & 44,675 & 0\\
+\(B\) & 44,666 & 44,616 & 44,675 & 0\\
+\(A,B\) & 44,656 & 44,616 & 44,665 & 10\\
+\bottomrule
+\end{tabular}
+\caption{严格协同：单用各无效，合用降 10 层。数值以札记 11 为基线。}
+\end{table}
+
+为什么单用无效？在 flt3sum 中，两条通向 flt3 的必要分支高度（同一调用点计）为
+\[
+D=44,616,\qquad U=44,659+7=44,666,\qquad X=44,662+4=44,666.
+\]
+汇合后到 flt3sum 再走 7 层，到 flt3z 与 flt3 各 1 层，所以
+\[
+H(\mathrm{flt3})=9+\max\{D,U,X\}.
+\tag{8.1}
+\]
+还有一路 \(44,662+3=X-1\)；其余外部输入不超过 3,242，不参与这里的最大值。改写 \(A\) 只把立方因子那一支 \(X\) 降了 10 层到 44,656；原来的最大值仍由并列的 \(U=44,666\) 托住。改写 \(B\) 只把 \(U\) 所在的一支 \(I=\max(D,U)\) 降到 44,616；原来的最大值仍由 \(X=44,666\) 托住。两处同时启用，两个并列的最大项才一起落到 44,656，于是
+\[
+H(\mathrm{flt3})=9+44,656=44,665.
+\]
+
+\begin{keybox}[这不是“两个小改进相加”]
+令收益 \(G(S)=H(\varnothing)-H(S)\)。这里有
+\[
+G(A)+G(B)=0<10=G(A,B)+G(\varnothing),
+\]
+已经违反次模不等式。若一个贪心算法只保留“立即降低高度”的改写，它会在第一步同时丢掉 \(A\) 与 \(B\)，从而永远看不到真正的 10 层收益。\textbf{在取最大值的系统里，两个并列的关键分支必须同时下降。}
+\end{keybox}
+
+\subsection{\texorpdfstring{\(A\) 与 \(B\)}{A 与 B} 各改了什么}
+
+\paragraph{\(A\)：立方因子见证的引入。}
+在 \texttt{ezcubefactornz} 中，最迟到来的前提是 \(P\to R\)；它要把迟到前提接入一个见证引入规则。原来用 \texttt{rspcedvdw}，迟到前提还要走 11 层；用 \texttt{adantl} 把 \(P\) 移到代入前提的左侧后，可以改用 \texttt{rspcedvd}，这一步的距离降到 1。条件是 \(x\) 与 \(P\) 的变量相异，现场代入满足。因此 \(X\) 下降 10 层。
+
+\paragraph{\(B\)：消去两个整数见证。}
+原路径依次用 \texttt{ex}、\texttt{rexlimdvva}、\texttt{mpd}，第二输入到出口要 \(8+135+2=145\) 层。已有规则 \texttt{g10p} 只需 4 层；也可以沿用札记 12 的 \texttt{g12be} 加 \texttt{mpd}，需 13 层。把这一段已经证明的规则原样移到本次调用之前，就使 \(I=\max(D,U)\) 从 44,666 降到 44,616。两种实现都得到同一协同终点 44,665（见札记 13 §03）。
+
+\begin{cautionbox}[代价照旧要记]
+合计解码操作从 994 次降到 991 次；统一编码与换行后，两段文件从 2,563 字节降到 2,556 字节。但札记 11 原文件这两段本来只有 2,549 字节，所以按实际文件比较反而增加 7 字节。协同是在 \textbf{高度} 这个指标上；它不是文件字节的免费午餐。
+\end{cautionbox}
+
+这里 \(A,B\) 只是这篇札记给两处具体局部改写的代号，不是对所有证明普遍适用的两个算子。
+
+\subsection{一行 \texorpdfstring{\texttt{sylc}}{sylc} 改写：大幅降低高度，几乎不动字节}
+
+札记 13 还发现，一行定理改写能改变大量证明的高度比较结果。\texttt{sylc} 把三个蕴含接成结论：按必要假设的原次序写为
+\[
+P\to Q,\qquad P\to R,\qquad Q\to(R\to T).
+\]
+原来的证法用 \texttt{syl2im}, \texttt{pm2.43i}; 新证法用 \texttt{mpd}, \texttt{syl}（再以 \texttt{wi} 构造中间公式）。把引用展开到逻辑公理，三者输入高度为 \(x,y,z\) 时：
+\[
+\begin{aligned}
+H_{\mathrm{old}}&=\max\{14,\ x+3,\ y+11,\ z+13\},\\
+H_{\mathrm{new}}&=\max\{6,\ x+3,\ y+1,\ z+5\}.
+\end{aligned}
+\tag{8.2}
+\]
+\textbf{局部判据：}高度不变当且仅当 \(x+3\) 原本就是最大值（允许并列）；其余两项严格下降。沿加法和最大值组合，在任何外围证明上下文中高度都不会增加。这个“一行”的改写在全库造成：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+固定原库 & 改前 & 改后 & 差\\
+\midrule
+\(H(\mathrm{flt3})\) & 45,771 & 43,200 & \(-2,571\)\\
+\(H(\mathrm{flt4})\) & 16,473 & 15,648 & \(-825\)\\
+文件字节 & 52,306,702 & 52,306,699 & \(-3\)\\
+逻辑证明解码操作 & 11,019,602 & 11,019,603 & \(+1\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在原来 48,614 条逻辑定理中，42,557 条高度下降，6,057 条不变；逐条可达的逻辑公理和定义集合全部保持不变。可见\textbf{高度、字节、解码操作数三者可以几乎不相关}：高度降了 2,571 层，字节只少 3，操作数反而多 1。
+
+札记 13 还进一步计了完全展开后各深度的公理应用总数 \(W(T)\)。它得到
+\[
+W_{\mathrm{old}}(T)-W_{\mathrm{new}}(T)=36\,N(T), \tag{8.3}
+\]
+其中 \(N(T)\) 是 \(T\) 展开中 \texttt{sylc} 的出现次数；在 48,614 条逻辑定理上逐条成立，43,839 条的展开总量减少。对 flt3，展开总量只降约 \(4.20\cdot10^{-17}\)，而高度降 5.62%。这说明“最深路径更浅”不意味着“总工作量大幅减少”——两者是完全不同的测量。
+
+\subsection{首次下降的布尔微积分}
+
+为了在有限族中判断“哪些改写能让高度首次严格下降”，记
+\[
+d_f=[\,f(S)<f(\varnothing)\,].
+\]
+在 \(S\) 中各项都不超过基线值的假设下，对加和与取最大值的运算有
+\[
+d_{f+g}=d_f\vee d_g,\qquad
+d_{\max_{i\in J}f_i}=\bigwedge_{i\in J}d_{f_i}, \tag{8.4}
+\]
+其中 \(J\) 是基线上所有并列达到最大值的项。加和中一项下降就够；并列最大项则\textbf{必须全部下降}。这正解释了 \(A\) 与 \(B\) 的协同：基线最大值在 \(U\) 与 \(X\) 并列，\(A\) 只动一支、\(B\) 只动另一支，单独都留下至少一个并列最大项。
+
+用这个判据，札记 13 对“改写—是否首次下降”的有限族统计：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+改写数 & 从不下降 & 极小集均为单项 & 另有二元极小集\\
+\midrule
+383 & 27,366 & 21,255 & 0\\
+384（加入 \(A\)） & 27,366 & 21,252 & 3\\
+385（加入 \texttt{sylc}） & 6,054 & 42,564 & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+唯一的非单项极小集就是 \(\{A,B\}\)，出现在 flt3sum、flt3z 和 flt3。这里的“首次严格下降”相对于札记 11 的基线；不能据此说所有收益可以相加。
+
+\subsection{一个覆盖 385 个开关的精确公式}
+
+在札记 12 的 383 个旧证明替换之外再加上 \(A\) 和 \texttt{sylc} 一行，共 385 个二元开关。札记 13 用一个约简决策图和一个独立的上下界传播算法覆盖全部组合；约简后的决策图依赖九个变量：
+\[
+\begin{array}{lll}
+u=\texttt{cnegex},&v=\texttt{zaddcl},&w=\texttt{imasdsf1olem},\\
+r=\texttt{prdsxmslem2},&\ell=\texttt{lazssazeq},&n=\texttt{ezleastnorm},\\
+a=\texttt{ezcubefactornz},&b=\texttt{ezparamupunit},&c=\texttt{sylc}.
+\end{array}
+\]
+记 \(c=0\) 表示不用 \texttt{sylc} 的新证明，\(c=1\) 表示使用；则终点高度为
+\[
+\begin{aligned}
+H_0&=44,675-M_0-50\ell-10ab(1-\ell),\\
+H_1&=42,263-M_1-132\ell-b(11+17n),
+\end{aligned}
+\tag{8.5}
+\]
+其中
+\[
+M_0=45u+132v+47w+41r,\qquad
+M_1=27u+132v+47w+91r.
+\]
+最小值 41,806 恰在除 \(a\) 外的八个变量全取 1 时取得；\(a\) 与其余 376 个开关可任意，因此有 \(2^{377}\) 组取到最小值。这个公式同时解释了为什么较早的改写会让协同消失：\(c=1\) 时 \(a\) 从公式中消失——启用 \texttt{sylc} 之后，立方因子分支 \(X\) 不再决定最大高度，而 \(n\) 开始起作用。
+
+决策图方法把 385 个开关压缩到 260 个内部节点，依赖九个变量，产生 115 个不同高度；另一种上下界方法固定这九个变量的全部 \(2^9=512\) 种取值，逐处对自由选择取上下界。两个算法逐行吻合。结论限于这 385 项备选改写，不是所有可能证明的全局最优。
+
+\subsection{证明方向与新改写}
+
+\texttt{sylc} 的另一方向 \(M\) 先用 \texttt{syl5com}，再用 \texttt{mpd} 接第一项；其局部高度是
+\[
+H_M=\max\{7,\ x+1,\ y+4,\ z+6\}.
+\]
+与 \(H_C=\max\{6,x+3,y+1,z+5\}\) 比较：固定输入时 \(M\) 优于 \(C\) 当且仅当
+\(x+3>\max\{7,y+4,z+6\}\)；等号时持平，其余 \(C\) 胜出。全库范围内，原库改成 \(C\) 得 43,200，改成 \(M\) 只得 43,612，但在 256 条定理上 \(M\) 更短（最多优 14 层，出现在 9cn）。\textbf{没有一个方向处处最优。}
+
+札记 13 §09 还给出一个超出这 385 项的改写 \(E\)：在 \texttt{mpan} 中用 \texttt{ex} 把 \((P\wedge Q)\to R\) 变为 \(P\to(Q\to R)\)，再用 \(P\) 作最后一次分离。加在 \(C\) 之后，flt3 从 41,806 降到 41,686。原库上 \(C+E\) 的高度为 43,080，而在札记 12 的基础上为 41,686。仍有 157 条定理使 \(M\) 比 \(C+E\) 更短（最多差 5 层）。这些差异说明“局部选择方向”本身是一个尚未完全解决的问题。
+
+\begin{keybox}[与卷一的连接]
+卷一的 §4 说“同一个终点可以有两条构造路径”；本节的 8.1--8.4 则揭示了 max-plus 系统里另一种次序现象：两条路径的\textbf{最大值并列}，只有同时降低两者才能改变终点。它是由“最大值取并列”造成的严格协同，不是对卷一连续双曲面积的又一次证明；两者的数学对象仍然不同。若把“几何只给候选”记成一句教学格言，那么这里补上后半句：\textbf{候选之间还可能互补，不能用逐项筛选代替联合检查。}
+\end{keybox}
+
+\section{从想法到可核验改写：工作流与边界}
+
+\subsection{一条可重复的工作流}
+
+把五篇务实笔记压缩成一个流程，可以写成：
+
+\begin{keybox}[证明库改写七步]
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+  \item \textbf{固定基线}：set.mm 快照、原命题、必需假设、\texttt{\$d}、证明编码、排版方式.
+  \item \textbf{先确定是哪一种问题}：优化的是 \(H\)、\(M\)、\(B\)，还是 \(T,X,K\)？或者其实是卷三的 proof width（每层状态类数）？这些目标不共享一个坐标系，不要混写.
+  \item \textbf{找候选}：从循环、共轭、相似证明片段或重复子树找轨道；先问群如何作用在“开放推导/接口”上.
+  \item \textbf{检查可输送性}：接口的稳定子是否等于见证的稳定子？若不等，是保留更多标记、参数化谓词，还是只处理一个轨道？
+  \item \textbf{写成引理}：参数、必需前提、\texttt{\$d}、结论；按同一编码把新引理成本也算进去.
+  \item \textbf{改接所有调用点并重算临界路径}：用 \(H=\max(c,\max(h_i+d_i))\) 检查局部收益是否到达目标；对多开关用组合证书.
+  \item \textbf{核验}：原断言逐项不变；全部证明通过原生验证器和独立 mmverify；比较总账.
+\end{enumerate}
+\end{keybox}
+
+\subsection{七个容易造假的比较}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth}X}
+\toprule
+错觉 & 真实情况与例证\\
+\midrule
+局部变短 = 全局变浅 & flt3lemD 局部 20→12，flt3 全局只 45771→45756；别的最长路径接替.\\
+更浅 = 更省字节 & 卷一转角：深度 85→14 但字节 1979→4281；12 中只封装旧推理省得更多却不降深.\\
+单点省 = 全库省 & 12 的单定理重用仅省 17 字节；计入 15 条引理后前段为负账，到 383 条才净省 6074.\\
+引理名称同类 = 逻辑同类 & 12 中真正决定高度的 \texttt{lazssazeq} 不在 \texttt{ez} 开头的一组.\\
+几何轨迹相同 = 证明合法 & 卷一的 \(D/B\) 替换有相同展开颜色，却在 \texttt{bitri} 处无法统一；统一要逐符号.\\
+不同文章的“高度” = 同一量 & 09 的“局部深度”、10 的“逻辑展开高度”、卷一的 \(T\) 与 \(X\) 各有定义.\\
+多给几个最优宽度 = 确定单棵证明成本 & 卷三：\(R_k,B_k,U_k\) 三组 profile 也不能以常数因子控制 \(C_\Gamma\)；逐切最小和全局最小可差无界倍.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{哪些结论得到支持，哪些没有}
+
+五个务实案例实际支持的是：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 轨道–稳定子判据可以被用作“共享见证”的筛选器；有明确的存在性检验 \(H=K\)；
+  \item 在固定编码与快照下，真实证明库中可以找到可核验的改写；许多变换由原生验证器及独立重放确认；
+  \item 证明压缩是多目标、非单调的：局部/全局、字节/深度/操作数可以分离，且总账可能需要在足够多调用点后回本；
+  \item 一些“几何上看似同类型”的候选会因 \texttt{\$d}、公式匹配或临界路径而不产生预期收益——这恰好验证了卷一强调的“几何只给候选，合法性另判”.
+\end{itemize}
+
+它们\textbf{没有}支持：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item “双曲面积决定证明压缩率”或“Goldberg 同调类决定字节数”；
+  \item “\(\Gamma_4\)、Eisenstein 真值计数、Goldberg 三重覆盖被 flt3 的压缩实证验证”；
+  \item 所有证明的最优性、所有指数的一般结论或费马大定理的新证明；
+  \item 把不同快照、不同编码、不同前置补丁的数字串成一个“总进展”.
+\end{itemize}
+
+\begin{cautionbox}[如何引用这些数字]
+最安全的句式是：
+\begin{quote}
+“在快照 \(X\)、编码 \(Y\)、计入引理 \(Z\)、基线 \(W\) 下，指标 \(V\) 从 \(a\) 变为 \(b\)；该文报告它在这些条件下通过验证。”
+\end{quote}
+若省掉这些限定，“从 45,771 降到 44,360”就只是没有意义的合并叙事。
+\end{cautionbox}
+
+\subsection{下一批问题}
+
+务实笔记本身也给出了下一步的线索：
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item 11 末尾提到：让多个实际调用者共用一份统一 \(\mathcal G\) 的证明，并把建立它的成本计入总账——这在 12 得到了部分回答；一般情形仍未定.
+  \item 12 末尾问的问题在 13 中得到了肯定回答：两处各自无效的改写合用可降 10 层（第 8 章）。13 又留下新的问题：能否在调用处选择方向、复用相应证明，消去剩余 157 条定理中相差至多 5 层的差距，同时计入全部新声明成本？
+  \item 09 强调：轨道大小与稳定子阶数不能单独决定字节收益；能否在生成证明前用“哪些式子跨过切口”等宽度数据预报共享量？
+  \item 所有这些是否能在更强的几何结构（例如亏格 10 覆盖的周期）上获得统一的解释？目前只能说：几何提供了候选与结构，账本决定了取舍.
+\end{enumerate}
+
+\begin{keybox}[最后一句]
+卷一说“每一步保留了什么、丢掉了什么”。本卷再加一句：
+
+\begin{quote}
+\textbf{任何“省”都是相对于一个固定的核验语义、一个固定的编码和一个固定的基线说的；换一个坐标，答案可能变。}
+\end{quote}
+把几何的洞见接到可重复的账本上，才算真正完成了从“可以怎样想”到“已经验证了什么”的交接。
+\end{keybox}
+
+\appendix
+
+\section{符号与工程量速查}
+
+\begin{align*}
+M&=1+\sum_v a(v)+Z, &
+&\text{同一证明内有根子树合并后的解码操作数}\\
+\Delta M&=D-qm-A-1+Z-Z',&
+D&=b+\sum_O a(v_O)\Bigl(\frac{|G|}{|\Stab_G(v_O)|}-e_O\Bigr).\\
+H&=\max\{c,\max_i(h_i+d_i)\},&
+&\text{逻辑展开高度的 max-plus 递推}\\
+\mathcal G&=E(C\to R)\to(P\to R),&
+C&=C_n\to R\ \text{（统一量词判据中的 }B_n\text{）}.
+\end{align*}
+
+\noindent 其中 \(\mathcal G\) 即第 6、7 章中与前件无关的条件证明（札记原文记作 \(G\)）；\(H\) 不是树高 \(T\)。
+
+\section{自检练习}
+
+\begin{exercisebox}[先算一遍，再看对应章节]
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
+  \item 用真值表验证 \texttt{wnew} 的 RPN 证明 \texttt{wq wp wq w2 w2}：画出每一步的栈，说明最终为什么恰好是目标公式。
+  \item 解释 \texttt{\$d x ph \$.} 与“\(x\) 不等于 \texttt{ph}”的区别。为什么它常对应数学中的“\(x\) 不在公式 \(\phi\) 中”？
+  \item 一个规则有输入高度 \(h_1=5,h_2=8\)，相应后缀 \(d_1=10,d_2=6\)，固定内部高度 \(c=12\)。输出高度是多少？若把 \(h_1\) 降到 3，输出会变吗？
+  \item 设 \(\mathcal G\) 的证明高度为 10，\(J(Q)\) 的证明高度为 20，\(n=3\)。按第 6 章的“先预备 \(\mathcal G\)”方案，到 \(Y(Q)\) 的路径高度大致怎样构成？若不知道 \(Q\)，能否先给出某个确认？
+  \item 在 \(S_3\) 作用于 \(V\sqcup O\) 的五候选例子中，求出 \(K\) 与 \(H\) 对某个 \(w\) 的包含关系。它说明“每个群元素有不动点”漏掉了什么？
+  \item 在三次循环见证中，为什么只投影到最终结论会得到 \(H=C_3,K=1\)？恢复有序前提后为什么就变成 \(H=K=1\)？
+\end{enumerate}
+\end{exercisebox}
+
+\begin{exercisebox}[自检（续）]
+\begin{enumerate}[label=\arabic*.,start=7,leftmargin=1.6em]
+  \item 用式子 (4.8) 解释：为什么同一条引理“调用次数 \(q\)”越大，轨道提取越可能回本？为什么轨道大小与稳定子阶数不能单独决定字节收益？
+  \item 第 7 章的 \(H(s)=44675-45s_1-132s_2-47s_3-41s_4-50s_5\) 中，令全部 \(s_i=0\) 与 \(s_i=1\) 分别得什么？若只改一个不影响高度的 $s$ 坐标，证明文本和高度各会怎样？
+  \item 举出一个“局部深度大幅下降，但根高度不变”的情形，并说明它为什么符合 $H=\max$ 公式。
+  \item 用“同编码、同快照、同计入范围”三件事，说明为什么不能把札记 09 的 45,771、10 的 44,695、12 的 44,360 直接相加或相减。
+  \item 设 \(h(a,b)=\max(100-a,100-b)\)。证明 \(h(0,0)=h(1,0)=h(0,1)=100\)，但 \(h(1,1)=99\)。这个玩具例子对应 A/B 协同的哪一条结构？
+  \item 用公式 \(d_{\max_{i\in J}f_i}=\bigwedge_{i\in J}d_{f_i}\) 解释：为什么在 \(A,B\) 单独启用时高度不降，而同时启用会降 10 层？为什么“只看谁当前最长”的贪心算法会失手？
+\end{enumerate}
+\end{exercisebox}
+
+\section{材料来源与版本说明}
+
+本卷是对以下材料的学习性整理。所有原始证明变换、软件检验与具体数字均以原文为准。
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Metamath: A Computer Language for Mathematical Proofs}, Norman Megill with David A. Wheeler, 2019-06-02. 本卷主要依据 §1.4（Metamath 与逻辑/哲学）、§4.1--4.3（语言、核验、证明结构）、§4.4.5（压缩证明）、§4.5（公理与定义）.
+  \item 研究札记 09 \emph{证明轨道与共享见证：费马大定理三次情形中的循环对称性}、10 \emph{三次费马证明中的蕴含输送：爱森斯坦共轭因子与两条等长的推理路径}、11 \emph{多重见证的整体输送：一个统一检验与紧的依赖深度界}、12 \emph{共享一份输送证明：三个见证、383 份证明与五处决定性的改写}、13 \emph{两处证明改写何时协同：从三次费马定理的递降证明看最长路径}. 均为 2026-12-17 的内部研究稿 0.1.
+  \item 卷一的 \emph{真假、路径与曲面}（2026-12-17 教学整理稿）以及其引用的有限逻辑几何论文、札记 01--08、II 与 AEG 笔记 017--020.
+  \item 边界参考：Mingli Yuan, \href{https://hexagonmath.org/2612.04944v1}{\emph{Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies}}（Hexagon 2612.04944v1，R2，2026-12-20）；以及其前作 \href{https://hexagonmath.org/2612.04209v1}{\emph{A Geometry of Proof}} 与 \href{https://hexagonmath.org/2612.04202v1}{\emph{Moving Observers in Finite Logic}}。本卷只在范围说明与第 4、7、9 章中引用其“路径成本不等于状态宽度”的边界，不重述其证明。
+\end{itemize}
+
+主要使用的 set.mm 快照：札记 09--11 为 \texttt{4117c0ced28d}；札记 12--13 延续其札记 11 的数据库。不同快照的基数、字节数与深度不要混用。本卷不主张新定理、最优性结论或费马大定理的新证明。
+
+\noindent\small 苑明理已提交的论文以
+\href{https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb}{Hexagon 作者页}
+为主；研究札记、教学整理稿与工具书是补充条目。
+
+\begin{thebibliography}{99}
+\bibitem{MetamathBook}
+Norman Megill, with extensive revisions by David A. Wheeler.
+\emph{Metamath: A Computer Language for Mathematical Proofs}.
+Lulu Press, 2019-06-02.
+
+\bibitem{Vol1}
+\emph{真假、路径与曲面：有限逻辑几何与算术表达式几何的教学导引}. 2026-12-17 教学整理稿.
+
+\bibitem{N09}
+\emph{证明轨道与共享见证：费马大定理三次情形中的循环对称性}. AEG / 有限逻辑几何，研究札记 09.
+
+\bibitem{N10}
+\emph{三次费马证明中的蕴含输送：爱森斯坦共轭因子与两条等长的推理路径}. 研究札记 10.
+
+\bibitem{N11}
+\emph{多重见证的整体输送：一个统一检验与紧的依赖深度界}. 研究札记 11.
+
+\bibitem{N12}
+\emph{共享一份输送证明：三个见证、383 份证明与五处决定性的改写}. 研究札记 12.
+
+\bibitem{N13}
+\emph{两处证明改写何时协同：从三次费马定理的递降证明看最长路径}. 研究札记 13.
+
+\bibitem{FWT}
+Mingli Yuan. \emph{Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies}.
+\href{https://hexagonmath.org/2612.04944v1}{Hexagon 2612.04944v1}, R2, 20 December 2026.
+
+\bibitem{GProof}
+Mingli Yuan. \emph{A Geometry of Proof: implication, descent and dual observation}.
+\href{https://hexagonmath.org/2612.04209v1}{Hexagon 2612.04209v1}, 19 December 2026.
+
+\bibitem{MovingObs}
+Mingli Yuan. \emph{Moving Observers in Finite Logic: worlds, routes and the cost of a joint answer}.
+\href{https://hexagonmath.org/2612.04202v1}{Hexagon 2612.04202v1}, 19 December 2026.
+
+\bibitem{GF}
+Mingli Yuan. \emph{A Geometry of Finite Logic}.
+\href{https://hexagonmath.org/2612.01389v1}{Hexagon 2612.01389v1}, 12 December 2026.
+
+\bibitem{N08}
+\emph{多个往返，共用一份见证：整体对称性、证明深度与实际文件长度}. 研究札记 08.
+
+\bibitem{N09N10}
+\emph{逻辑的几何 v0.2（内部讨论稿）}. 见卷一参考文献.
+\end{thebibliography}
+
+\end{document}

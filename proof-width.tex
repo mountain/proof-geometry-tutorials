@@ -1,0 +1,906 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+
+\usepackage[top=2.35cm,bottom=2.4cm,left=2.35cm,right=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,
+  urlcolor=blue!50!black,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={证明宽度与等变记忆：有限见证塔},
+  pdfauthor={据苑明理的研究札记与论文整理},
+  pdfsubject={有限见证塔、证明宽度、等变状态、证明记忆、字符对偶}
+}
+
+\linespread{1.16}
+\setlength{\parskip}{0.28em}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{例}
+\newtheorem{exercise}[theorem]{练习}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem{warning}[theorem]{易混点}
+
+\definecolor{deepblue}{RGB}{28,74,115}
+\definecolor{deepteal}{RGB}{20,104,95}
+\definecolor{deepred}{RGB}{143,52,52}
+\definecolor{deepgold}{RGB}{132,96,25}
+
+\newtcolorbox{keybox}[1][要点]{enhanced,breakable,colback=blue!2!white,
+  colframe=deepblue,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{cautionbox}[1][易混点]{enhanced,breakable,colback=red!2!white,
+  colframe=deepred,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{examplebox}[1][例]{enhanced,breakable,colback=teal!2!white,
+  colframe=deepteal,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{quotebox}[1][摘要]{enhanced,breakable,colback=black!1!white,
+  colframe=black!35,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.5pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+\newtcolorbox{exercisebox}[1][自检]{enhanced,breakable,colback=orange!2!white,
+  colframe=deepgold,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
+
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\eps}{\varepsilon}
+
+\title{\bfseries 证明宽度与等变记忆\\[0.4em]
+  \Large 有限见证塔}
+\author{据苑明理的研究札记与论文整理\\[0.25em]
+  \small 教学整理稿（《真假、路径与曲面》配套卷三）}
+\date{2026 年 12 月}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{quotebox}[本卷与卷一、卷二的关系]
+\href{finite-logic-to-aeg.pdf}{卷一}讲真假、距离、区间、路径与曲面；\href{metamath-and-practice.pdf}{卷二}讲这些结构怎样在固定 set.mm 快照上换成可核验的改写与账本。本卷问一个不同的量：
+
+\begin{quote}
+\textbf{在证明的每一个切割处，最少要记住多少个状态，才能继续？}
+\end{quote}
+
+它主要依据 Mingli Yuan 的论文 \emph{Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies}（Hexagon 2612.04944v1，R2，2026-12-20），以及其直接前作 \emph{A Geometry of Proof} 与 \emph{Moving Observers in Finite Logic}。题目中的 “proof width” 计数分层证明图在切割处的\textbf{状态类数}；它不是卷二的栈峰值 \(X\)、逻辑展开高度 \(H\) 或文件字节数。
+\end{quotebox}
+
+\medskip
+\noindent\textbf{文献依据。}
+本卷所引苑明理已提交的论文，以
+\href{https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb}{Hexagon 作者页}
+所列题名、Hexagon 编号、版本与日期为准。卷一卷二的教学整理稿与内部研究札记，只作补充材料。
+
+\newpage
+\pagestyle{plain}
+\tableofcontents
+\newpage
+
+\section*{使用说明：为什么要有第三卷}
+\addcontentsline{toc}{section}{使用说明：为什么要有第三卷}
+
+卷一把”证明作为路径”的几何讲到了同调和曲面；卷二把路径改写推进到 set.mm 的工程账本。两者回答的核心问题是：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 路有多长，多深，多少字节？
+  \item 哪些中间结论可以共享，哪些顺序可以调换？
+\end{itemize}
+
+但还有另一个问题。给定一段前缀历史 \(h\)，以后可能怎样继续？如果一个状态想统一处理所有可能的继续，它要记住 \(h\) 的哪些信息？如果还要保持一个群 \(\Gamma\) 的对称性，它是不是还得记住 \(h\) 的\textbf{稳定子}？如果只要求执行某一棵既定证明树，和“能执行所有指定策略”又差多少？
+
+把这些问题组织起来的就是本卷的中心对象：\textbf{finite witness tower（有限见证塔）}。
+
+\subsection*{四个核心宽度}
+全卷把四种容易混为一谈的“小”分开：
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.13\textwidth}
+>{\raggedright\arraybackslash}p{0.31\textwidth}X}
+\toprule
+记号 & 问题 & 约束\\
+\midrule
+\(R_k\) & 后缀语言能识别吗？ & 对合法后缀的成员询问给出准确答案；这是最小语言残差.\\
+\(B_k\) & 所有等变局部问题都能答吗？ & 不但保留语言，还保留历史稳定子；是局部“等变记忆”的最优宽度.\\
+\(U_k\) & 所有指定策略都能执行吗？ & 同一个状态机要重放任意给定任务；分区必须是无冲突的不变独立集.\\
+\(E_k\) & 一棵最优证明需要多少状态？ & 只挑一棵等变获胜树，同一切割处共享相同子树.\\
+\bottomrule
+\end{tabularx}
+\caption{四种最小宽度。它们分别回答不同的问题，不能用一个代替其余。}
+\end{table}
+
+此外还有\textbf{总成本} \(C_\Gamma=\min_\tau\sum_k e_k(\tau)\)：先固定一棵证明再对各层求和，与“对每个 \(k\) 单独求最小再相加” \(\sum_k E_k\) 不一样。全卷最重要的警告正是：\textbf{逐切割最优不等于全局最优}；两者的比值甚至无界。
+
+\subsection*{记号约定与符号冲突}
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \(\Gamma\) 是有限群。\(\Gamma_h,\Gamma_L\) 分别表示稳定历史 \(h\) 与稳定语言类 \(L\) 的子群.
+  \item 本卷采用新论文的 \(R_k\) 为\textbf{后缀残差宽度}。卷一旧版中观察节的 \(R_k,D_k\) 已改记为 \(R_k^{\mathrm{obs}},D_k^{\mathrm{obs}}\).
+  \item 新论文对冲突图与反向字符宽度都用了 \(D_k\)。本卷把\textbf{重放冲突图}记为 \(\mathsf D_k\)，而把反向字符宽度仍记为 \(D_k\).
+  \item \(B_k\) 是局部等变宽度；不要和卷二用过的字节数 \(B\) 混淆.
+  \item \(E_k\) 是单棵证明的层成本；\(C_\Gamma\) 是其跨层总成本，不是群 \(\Gamma\) 的某个数.
+\end{itemize}
+
+\begin{cautionbox}[本卷不重复卷二]
+本卷的顶点计数没有给出 Metamath 原语步数或文件字节的界。卷二测的 \(M,B,H\) 是固定编码下的工程量；本卷测的是分层等变状态商的大小。两者可以互相启发，但现有材料没有把它们化成同一个量。
+\end{cautionbox}
+
+\part{有限见证塔与四种宽度}
+
+\section{历史、策略与见证塔}
+
+\subsection{一个分层的有限博弈}
+
+固定有限非空字母表
+\[
+A_1,A_2,\ldots,A_m.
+\]
+把步骤 \(\{1,\ldots,m\}\) 分成两类：
+\[
+S=\{\text{split 步}\},\qquad C=\{\text{choice 步}\}.
+\]
+给定终止关系 \(T\subseteq A_1\times\cdots\times A_m\)。一个（普通）策略在最坏情况下获胜，如果：
+\begin{itemize}[leftmargin=1.6em]
+  \item 遇到 split，策略必须处理来自 \(A_i\) 的\textbf{每一个}字母；
+  \item 遇到 choice，策略可以依据此前历史选择一个字母；
+  \item 所有由此产生的完整词都属于 \(T\).
+\end{itemize}
+这是最一般的“证明树”骨架：split 对应所有分支都要证，choice 对应选一个当前能用的规则。
+
+现在让有限群 \(\Gamma\) 逐坐标作用在每个 \(A_i\) 上，并要求它保持 \(T\)。若策略树的全部历史在 \(\Gamma\) 下封闭，称它为 \textbf{等变策略}。
+
+\subsection{反向剪枝：witness tower}
+
+从 \(T\) 中的叶开始，向上标记：
+\begin{itemize}[leftmargin=1.6em]
+  \item 一个 split 历史被标记，当且仅当它的所有子节点都被标记；
+  \item 一个 choice 历史被标记，当且仅当它至少有一个子节点被标记.
+\end{itemize}
+假设空历史（根）被标记。只保留能通过“被标记的前缀”到达的 marked histories，记第 \(k\) 层为 \(X_k\)（长度 \(k\) 的历史）。逐层遗忘最后一个字母得到
+\[
+X_m\longrightarrow X_{m-1}\longrightarrow\cdots\longrightarrow X_1\longrightarrow X_0 .
+\tag{1.1}
+\]
+这就是 \textbf{有限见证塔}。$X_0$ 只有一个空历史（若策略存在）。
+
+\begin{keybox}[剪枝的含义]
+\(X_k\) 的节点恰好是“会出现在某个普通获胜策略中”的历史。反向剪枝不假定等变策略存在——它只保留普通意义下还有希望成功的历史。
+\end{keybox}
+
+\subsection{证明状态与宽度}
+
+一个等变表示由满射 \(q_k:X_k\twoheadrightarrow Q_k\) 组成，满足：对每个合法的历史 \(h\in X_k\) 和字母 \(a\)，若 \(ha\in X_{k+1}\)，则有一个确定更新
+\[
+q_{k+1}(ha)=\delta_k(q_k(h),a), \tag{1.2}
+\]
+其中 \(\delta_k\) 在所需的有序对上有定义，并与 \(\Gamma\) 的作用交换。层 \(k\) 的\textbf{宽度}是 \(|Q_k|\)。我们也可以不说 \(q_k\)，只说“每个状态对应一个历史等价类”。两种说法等价。
+
+\begin{definition}[精确、局部保真、重放]
+分别要求：
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{后缀精确}：状态能判定从 \(h\) 出发的所有合法后缀是否成立；
+  \item \textbf{局部保真}：状态保留所有等变局部问题的一切可能答案；
+  \item \textbf{重放}：状态机能执行给定的全部等变获胜策略（每个策略可带自己的输出表）.
+\end{enumerate}
+各类的最优宽度分别记 \(R_k,B_k,U_k\)。只取一棵等变获胜树、在同一层共享相同子树时，最小层成本记 \(E_k\).
+\end{definition}
+
+\begin{keybox}[记忆不是证明长度]
+一次真实运行只关心实际走过的历史；一个 state 设计却往往要考虑它所在的所有可能历史、甚至不一致的读数组合。\textbf{“存在证明”与“在所有形式分支上都有证明”会不同}。这一点在第 \ref{sec:formal-branches} 节会成为一个真障碍。
+\end{keybox}
+
+\section{后缀残差：最小的语言商}
+
+\begin{definition}
+对 \(h\in X_k\)，令
+\[
+L(h)=\{w:hw\in X_m\},\qquad
+R_k=\{L(h):h\in X_k\}.
+\]
+\(L(h)\) 是从 \(h\) 出发的所有合法后缀语言；$R_k$ 的不同元素就是不同的后缀残差。
+\end{definition}
+
+\begin{theorem}[残差，命题 1]\label{thm:residual}
+若每个合法后缀的成员问题都必须能由状态回答，则第 \(k\) 层同时最小的宽度是
+\[
+R_k=|R_k|.
+\]
+并且在合法对上，最小表示在状态重命名意义下唯一。
+\end{theorem}
+
+\begin{proof}
+若两个历史 \(h,t\) 有 \(L(h)\ne L(t)\)，取 \(w\in L(h)\triangle L(t)\)。任何正确状态都必须对 \(w\) 是否合法给出不同答案，故 $q(h)\ne q(t)$；所以至少 \(R_k\) 个状态。反过来，以 \(L(h)\) 本身为状态，定义
+\[
+\delta_k(L(h),a)=L(ha).
+\]
+这个更新是确定的：若 \(L(h)=L(t)\)，则对任何合法 \(a\) 都有 \(L(ha)=L(ta)\)（右剩余的定义）。群作用给出 \(L(gh)=gL(h)\)，所以商是等变的。最后，任意精确表示都要把具有相同语言的历史合并，因而映到以语言为状态的最小表示上；唯一性随之而来。
+\end{proof}
+
+这就是有限层的 Myhill--Nerode 构造：语言本身是最细的、同时最小且唯一的精确状态。它不记录稳定子，也不记录“如果多加一个等变问题，什么答案可能”；这引出下一节的 \(B_k\)。
+
+\section{局部等变选择：稳定子必须保留}
+
+\subsection{局部提出的任意问题}
+
+设 \(q:X_k\twoheadrightarrow Q_k\) 是一个后缀精确的表示。现在在历史 \(h\) 上允许再问任意一个有限 \(\Gamma\)-等变问题；答案在一个有限 \(\Gamma\)-集合 \(Y\) 中，且答案函数是 \(\Gamma_h\)-等变的 \(f:\Gamma_h\to Y\)。之所以可以问，是因为同一个历史的稳定子必须固定它的答案。
+
+称 \(q\) 为\textbf{局部保真}：对每个 \(h\)、每个有限 \(\Gamma\)-集 \(Y\) 和每个 \(\Gamma_h\)-等变 \(f:\Gamma_h\to Y\)，都存在 \(\Gamma_{q(h)}\)-等变的
+\[
+\bar f:\Gamma_{q(h)}\longrightarrow Y
+\]
+使得 \(f=\bar f\circ q\) 在 \(h\) 上成立。直观上，状态 \(q(h)\) 不能把原来可区分的等变回答合并掉。
+
+\begin{theorem}[局部选择，定理 2]\label{thm:local-choices}
+局部保真的精确表示恰好满足
+\[
+\Gamma_{q_k(h)}=\Gamma_h\qquad\text{对所有 }h\in X_k. \tag{3.1}
+\]
+其同时最小宽度为
+\[
+\boxed{\displaystyle
+B_k=\sum_{[r]\in R_k/\Gamma}\ \sum_{[H]\in \mathcal H_r/\Gamma_r}[\Gamma:H],}
+\tag{3.2}
+\]
+其中
+\[
+\mathcal H_r=\{\Gamma_h:h\in X_k,\ L(h)=r\},
+\]
+\(\Gamma_r\) 是保持语言 \(r\) 的集合稳定子，它用共轭作用在 \(\mathcal H_r\) 上。于是
+\[
+B_k=R_k
+\iff
+\Gamma_h=\Gamma_{L(h)}\quad\text{对所有 }h\in X_k. \tag{3.3}
+\]
+\end{theorem}
+
+\begin{proof}[证明梗概]
+设 \(Y\) 是任一有限 \(\Gamma\)-集。历史 \(h\) 的稳定子 \(\Gamma_h\) 必须固定所有可选答案。若 \(\Gamma_h\le\Gamma_{q(h)}\)，传递性给出的 \(\Gamma_h\)-等变映射未必能通过 \(q\) 延拓成 \(\Gamma_{q(h)}\)-等变映射；取 \(Y=\Gamma/\Gamma_h\) 即可看出身份陪集这个答案会丢失。于是必须有 \(\Gamma_h=\Gamma_{q(h)}\)。
+
+计数状态时，一个状态不能只记语言 \(r\)：它还要区分历史的稳定子 \(H\)。在 \(\Gamma\) 下，类型 \((r,H)\) 的轨道大小为 \([\Gamma:N_\Gamma(H)]\)，而每种类型为了容纳所有共轭代表至少需要 \([\Gamma:H]\) 个状态。对类型 \((r,H)\) 取一份 \(\Gamma/H\)，并让 \(gH\) 读取 \(gr\)，即可达到这个下界；合法字母上的更新由
+\[
+\Gamma_{ha}=\Gamma_h\cap\Gamma_a,\qquad L(ha)=a^{-1}L(h)
+\]
+保持稳定，故可逐轨道定义。最后，\(H\le\Gamma_r\)，所以每种语言下的总状态数至少为 \([\Gamma:\Gamma_r]\)，取等当且仅当所有 \(H=\Gamma_r\)，这正是 (3.3)。
+\end{proof}
+
+\begin{keybox}[一句话记住]
+\[
+\text{后缀精确：状态记得“哪些后缀合法”；}
+\qquad
+\text{局部保真：状态还须记得“哪些答案可能”。}
+\]
+后者要求的是\textbf{精确稳定子}，而不只是语言或轨道大小。这就是“等变记忆”的意思。
+\end{keybox}
+
+\subsection{为什么 \texorpdfstring{\(R_k\)}{Rk} 不够}
+
+论文开头的自由轨道例子很能说明问题：读一个 \(\mathbb Z/3\) 中的字母 \(a\)，然后允许所有普通回答。三个历史的后缀语言相同，所以后缀残差只有一个状态，\(R_1=1\)；但三个历史在一个自由三轨道上，被旋转固定不了任何回答。要保留它们的局部等变选择，需要 \(B_1=3\)。
+
+另一个更强的反例说明 \emph{没有最粗的局部保真商}：让一个对合同时交换 \(a_0,a_1\) 和 \(b_0,b_1\)，然后读第二个固定符号，所有词都接受。中间层三个语言相同、历史稳定子都平凡，最小宽度是 2。两种编码
+\[
+q(a_i)=i,\quad q(b_i)=i+\epsilon\pmod2,\qquad \epsilon\in\{0,1\}
+\]
+一个合并 \(a_0,b_0\)，另一个不合并；它们没有能同时细化的最小公共商。等价地，两个“最优状态集”可能不能互相重命名，也未必有唯一的最粗公共状态集。\textbf{“最小宽度”不等于“有唯一的最细商”。}
+
+\paragraph{计数最优表示。}
+论文的定理 2 还有一个推论：同时最小且局部保真的表示（在状态重命名意义下、历史与字母保持不动）的个数可写成乘积
+\[
+\prod_{k=1}^m\prod_{t\text{ at }k} c_t^{\,d_{k,t}-1},
+\qquad
+c_t=[N_{\Gamma_r}(H):H],
+\tag{3.4}
+\]
+其中 \(d_{k,t}\) 是进入类型 \(t\) 的合法状态-字母轨道的数目。它说明“最小宽度”并不保证“最小表示唯一”；单位“共轭”必须用真正作用在语言上的稳定子群来定义。
+
+\section{重放指定策略：冲突图}
+
+\subsection{任务与冲突}
+
+现在不只固定语言，而是给定一族\textbf{等变任务}。一个任务在一个历史的轨道上规定一棵等变获胜继续树；若任务到达同一状态的两个历史，它必须对 choice 给出相同的回答。我们希望有一个共同的状态机和转移系统，能执行全部任务；每个任务可以使用自己的输出表，但不能在运行中访问原始历史、也不能临时买内存。
+
+在层 \(X_k\) 上定义无向冲突图 \(\mathsf D_k\)。从最后一层向前构造：不同历史 \(h,t\) 之间连边，若下列之一成立：
+\begin{enumerate}[label=(\roman*)]
+  \item \(L(h)\ne L(t)\)，即合法后缀语言不同；
+  \item 下一步是 choice，且某个任务访问到 \(h,t\) 并给出不同回答；
+  \item 存在共同的合法字母 \(a\)，使 \(ha,ta\) 在 \(\mathsf D_{k+1}\) 中相邻.
+\end{enumerate}
+最后一层只有条件 (i) 适用。称 \(X_k\) 的一个划分是 \textbf{\(\Gamma\)-不变}的，如果群作用置换它的块（块本身可以在轨道上移动，不要求逐个固定）。一个划分是合法的，如果每个块在 \(\mathsf D_k\) 中是独立集。
+
+\begin{theorem}[重放，定理 3]\label{thm:replay}
+第 \(k\) 层的单独最小重放宽度 \(U_k\) 等于：把 \(X_k\) 分成独立于 \(\mathsf D_k\) 的块的 \(\Gamma\)-不变划分的最少块数。同时执行全部任务的最小总成本为
+\[
+C_{\mathrm{all}}
+=\min_{\pi_0,\ldots,\pi_m}\sum_{k=0}^m|\pi_k|, \tag{4.1}
+\]
+其中每个 \(\pi_k\) 是上述不变独立划分，并满足相邻相容性
+\[
+h\sim_{\pi_k}t
+\ \Longrightarrow\
+ha\sim_{\pi_{k+1}}ta
+\quad\text{对所有共同合法字母 }a. \tag{4.2}
+\]
+\end{theorem}
+
+\begin{proof}[证明梗概]
+前两条冲突分别来自：不同语言必须可区分；同一任务对 choice 的不同回答不可能由同一状态给出。第三条是把下一层的冲突沿共同合法字母 \(a\) 拉回当前层，这是确定转移的必然结果。反过来，以块为状态，条件 (4.2) 使更新良定义；每个任务的输出按块填入，条件 (ii) 保证不会在同一块中要求两个不同回答；\((\Gamma)\)-不变性保证等变。沿剩余长度归纳即可重放。若只固定某一层的划分 \(S\)，保留它之前的所有历史、之后记录“所选块 + 中间字母”，便得到单独的 \(U_k\)。
+\end{proof}
+
+\begin{examplebox}[相邻切割不能各自最小]
+论文的“重放前沿”例：第一 choice 选一个无序对 \(\{i,j\}\)（\(n\) 个名字），随后 split 指出较小/较大者，第二个 choice 回答 \(\star\) 或所指名字；最后一个 choice 输出任意位。单独最优的 profile 是 \((1,n^2,n,1,1)\)。若要求重放全部任务，设第二个 choice 后的宽度预算为 \(v\)（\(2\le v\le n\)），则前一个 choice 后至少要有
+\[
+u=2n-v
+\]
+个状态。特别地 \(U_2=n\) 与 \(U_3=2\) 不能同时达到；总最小成本是 \(2+n^2+2n\) 而不是 \(\sum U_k\)。这说明相邻两层的最小值相互制约。
+\end{examplebox}
+
+
+\section{一棵证明的成本与“逐切割最小”的落空}
+
+\subsection{单棵树的成本}
+
+设 \(P_\Gamma\) 是从根出发的等变获胜树集合。对一棵树 \(\tau\) 和切割 \(k\)，把同一层中具有完全相同标号余子树的节点合并；合并后的不同子树数记
+\[
+e_k(\tau)=\bigl|\{\tau|_h:h\in \tau_k\}\bigr|,
+\qquad
+E_k=\min_{\tau\in P_\Gamma}e_k(\tau),
+\tag{5.1}
+\]
+并定义
+\[
+C_\Gamma=\min_{\tau\in P_\Gamma}\sum_{k=0}^m e_k(\tau).
+\tag{5.2}
+\]
+空集的最小值约定为 \(+\infty\)。
+
+\begin{theorem}[一棵树的成本，命题 5]\label{thm:one-tree}
+若等变证明存在，且重放任务包括全部根任务，则
+\[
+\sum_{k=0}^m E_k
+\ \le\ C_\Gamma\ \le\
+\min\!\left\{\sum_{k=0}^m B_k,\ C_{\mathrm{all}}\right\},
+\qquad
+\sum_{k=0}^m E_k\le\displaystyle\sum_{k=0}^m U_k.
+\tag{5.3}
+\]
+\end{theorem}
+
+\begin{proof}[证明梗概]
+在固定树里合并相同标号余子树正好得到 (5.1)；重放所有树的表示当然可以执行其中任一棵，给出左边的下界。对右边的 \(B_k\)，在 \(\Gamma\)-等变局部保真状态上反向标记：是一个状态能支持某个被其稳定子固定的获胜树。在 choice 选固定回答，稳定子沿子节点保持；在 split 取稳定子交，正好是子节点的稳定子。这样每个 \(B_k\) 状态可用，得到一棵全局树。\(C_{\mathrm{all}}\) 的上界更直接。
+\end{proof}
+
+\subsection{一个无界差距}
+
+为了看清 \(\sum E_k\) 与 \(C_\Gamma\) 能差多少，取平凡群，固定 \(n,m\ge2\)。四步任务是：
+\begin{enumerate}[label=(\arabic*)]
+  \item 读 \(a\in\{1,\ldots,n\}\)；
+  \item choice：选择 \(y\in\{a,\star\}\)；
+  \item 读 \(b\in\{1,\ldots,m\}\)；
+  \item choice：答
+  \[
+  z=\begin{cases}
+  0,&y=a,\\
+  b,&y=\star.
+  \end{cases}
+  \]
+\end{enumerate}
+
+有两种简单策略：
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{立即报告 \(a\)}（取 \(y=a\)）：后面 \(b\) 可以忘记，最后一答是常数 0；
+  \item \textbf{延迟}（取 \(y=\star\)）：忘了 \(a\)，但必须记住 \(b\) 才能最后答出 \(b\)。
+\end{itemize}
+
+论文证明
+\[
+\sum_{k=0}^{4}E_k=5,
+\qquad
+C_\Gamma=4+\min(n,m). \tag{5.4}
+\]
+因此当 \(n,m\to\infty\)，逐切最小与全局最小的比值 \(\frac{4+\min(n,m)}5\) 无界。即使只有四步，也会发生。直观上：任何策略一旦选择 \(\star\)，随后的 \(m\) 种 \(b\) 都必须区分；如果永不选择 \(\star\)，则它必须在第一个切割区分 \(n\) 种 \(a\)。混合策略同样逃不掉这个下界。
+
+\begin{cautionbox}[“每个切割都最优”不是一件可同时要求的事]
+\[
+\sum_k E_k
+\ \text{是“各层的独立最优值之和”，}
+\qquad
+C_\Gamma
+\ \text{是“一笔总预算，一棵树统一使用”。}
+\]
+前者可以远低于后者；不能把二者混写，也不能用一次 \texttt{min} 把层序抹掉。卷二的逐条改写协同也提醒了同类的极值现象，但那里的对象是高度函数，这里是状态数。
+\end{cautionbox}
+
+\section{有秩序列：所有后续的总成本}
+
+前几节是一般有限树。对一类有群乘法的例子，所有层的同时最优宽度有精确闭式。设 \(A\) 是有限群；第 \(i\) 步的字母表是子群 \(H_i\le A\)。split 接收任意 \(a_i\in H_i\)，choice 也可以从 \(H_i\) 中选一个。最终要求是
+\[
+a_1a_2\cdots a_m=1
+\]
+（按此顺序相乘）。假定\textbf{每个连续区段乘积都是子群}：
+\[
+M_{i,k}=H_{i+1}\cdots H_k,\quad M_{k,k}=\{1\},\qquad
+P_k=M_{0,k},\quad F_k=M_{k,m}.
+\tag{6.1}
+\]
+例如两两可交换 \(H_iH_j=H_jH_i\) 就足以保证；但元素本身不必交换。记 \(S\) 为 split 步集合、\(C\) 为 choice 步集合。
+
+\begin{theorem}[保留全部后续，定理 6]\label{thm:product}
+普通获胜策略存在，当且仅当每个 split 步 \(i\) 都有 \(H_i\le F_i\)。此时有一份普通策略在\textbf{每个切割同时}达到最小：
+\[
+w_k=\prod_{\substack{i\le k\\ i\in S}}[H_i:H_i\cap M_{i,k}],
+\qquad
+C_{\mathrm{ord}}=\sum_{k=0}^{m}w_k. \tag{6.2}
+\]
+精确的后缀残差宽度为
+\[
+\boxed{\displaystyle
+R_k=|P_k\cap F_k|
+=w_k\prod_{\substack{j\le k\\ j\in C}}
+[H_j\cap F_j:H_j\cap M_{j,k}].} \tag{6.3}
+\]
+因此 \(R_k=w_k\) 对所有 \(k\) 成立，当且仅当每个 choice \(j\) 都有
+\[
+H_j\cap F_j=\{1\}. \tag{6.4}
+\]
+\end{theorem}
+
+\begin{proof}[证明梗概]
+在到达 split \(i\) 前乘积为 \(r\)。要获胜，必须对每个 \(x\in H_i\) 都有 \(rx\in F_i\)；取 \(x=1\) 得 \(r\in F_i\)，故必须有 \(H_i\le F_i\)。在这个条件下反向归纳：\(F_i\) 恰是第 \(i\) 步后能赢的乘积集合；在 split 前驱仍是 \(F_i\)，在 choice 前驱是 \(F_iH_i=F_{i-1}\)，根 \(1\) 获胜。
+
+下界用独立选取的陪集代表：在 cut \(k\)，对每个 split \(i\le k\) 从每个 \(xM_{i,k}\) 陪集中取一个代表；只要两个 split 的首个不同选择落在不同的 \(M_{i,k}\) 类，后面任何共同输入都无法把两者同时消掉。对所有这样的代表做计数，得到 \(w_k\) 个“必须区分”的乘积；非线性状态也不能更小。上界由第 9 节给出：存当前乘积，并在 choice 处按嵌套陪集逐级选代表；交替使用乘法表与换代表，可同时保持所有未来 cut 的计数。最后把 \(|P_k|=w_k\prod_{j\le k,j\in C}[H_j:H_j\cap M_{j,k}]\) 与 \(|F_k|=\prod_{j\le k,j\in C}[H_j\cap F_j:H_j\cap M_{j,k}]\) 相除，即得 (6.3)。
+\end{proof}
+
+\begin{example}
+在 \(S_3\) 中取
+\[
+S(\langle(12)\rangle),\quad C(A_3),\quad
+S(\langle(23)\rangle),\quad C(S_3).
+\]
+两个二阶子群不交换，但每个区间乘积仍是子群。最优真实宽度是
+\[
+(1,2,2,2,1),
+\]
+而保留全部合法后缀需要
+\[
+(1,2,6,6,1).
+\]
+前者由 \(w_k\) 给出，后者显示 choice 处额外的交 \(H_j\cap F_j\) 是不可省的。
+\end{example}
+
+\begin{warning}[区间假设不能随便丢]
+在同一 \(S_3\) 取 \(A=\langle(12)\rangle,B=\langle(23)\rangle\)，安排
+\[
+S(S_3),\quad C(A),\quad C(B),\quad C(A).
+\]
+有 \(ABA=S_3\)，但 \(BA\) 不是子群；cut 2 可完成的乘积集合是 \(AB\)，有四个元素。照抄 (6.3) 会得到 6 的假值。该公式以“区间乘积是子群”为实质假设，不能只保留最后一层的直觉。
+\end{warning}
+
+\section{群作用下的代表：集截面何时足够}
+
+现在让 \(\Gamma\le\Aut(A)\) 保持每个菜单子群 \(H_i\)。它按自同构作用在字母与乘积上。对任意子群 \(N\)（不必正规）记 \(A/N\) 为左陪集集；\(\Gamma\) 的等变策略要在这些陪集上定义。
+
+\begin{theorem}[集合截面，定理 7]\label{thm:set-section}
+对全部不变子群组成的菜单，每个可行序列都有等变策略达到全部 \(w_k\)，当且仅当每个 \(\Gamma\)-不变子群 \(N\) 都有 \(\Gamma\)-等变的\textbf{集合截面}
+\[
+A\longrightarrow A/N.
+\]
+等价地，对每个 \(T\le\Gamma\)，固定点上的映射
+\[
+A^T\longrightarrow(A/N)^T \tag{7.1}
+\]
+都是满射（每个 \(T\)-不变陪集都有一个 \(T\)-固定代表）。
+\end{theorem}
+
+\begin{proof}[证明梗概]
+必要性只用三步 \(S(A),C(N),C(A)\)：第二步后乘积必须落在第一个输入 \(x\) 的决定陪集 \(xN\)，最后答案只能是其逆；宽度 \([A:N]\) 只容得下每个陪集恰好一个乘积。等变性使这些代表成为截面。充分性：从代表 \(1\) 开始，沿第 9 节的嵌套下降；若父块有等变代表 \(b\)，子块 \(buM'L\) 由 \(M\cap M'L\) 的左陪集索引（\(M\) 为前一步区间乘积），把 \(A\to A/(M\cap M'L)\) 的截面限制到这些陪集再左乘 \(b\)，得到子代表且保持等变。
+\end{proof}
+
+\begin{examplebox}[线性子空间不够；三状态最优]
+取 \(A=\mathbb F_2^2\)，\(N=\langle(1,0)\rangle\)，\(\Gamma=\langle\sigma\rangle\) 其中
+\[
+\sigma(a,b)=(a+b,b).
+\]
+按必要性证明的三步读取，普通最小是 2，等变最小是 3，而保留所有合法后缀需 4。状态图上的四点是 \(00,01,10,11\)；\(\sigma\) 交换 \(01,11\) 而固定 \(00,10\)。等变策略必须保留上方的两个点，可把下方两个点压成一个，所以为 3。若只搜索线性子空间，会错掉这个三状态解。
+\end{examplebox}
+
+这几节说明一个重要区分：\textbf{普通最优}是“每层有多少不同乘积”问题；\textbf{等变最优}是“每个乘积代表能否被稳定子固定”问题。二者不是简单地把每条轨道大小乘上；要看截面是否存在，以及代表选在不同层是否相容。
+
+\section{一个世界读取多次：观察、证明与字符对偶}
+
+\subsection{三个模型}
+
+现在把世界放在一个有限 Abelian 群 \(V\) 中（加法记法）。帧变化构成 \(\Gamma\le\Aut(V)\)。第 \(i\) 步有一个 \(\Gamma\)-不变子群 \(K_i\le V\) 和一个标签 \(v+K_i\)。仿射群
+\[
+G=V\rtimes\Gamma,\qquad (t,\gamma)v=t+\gamma v
+\tag{8.1}
+\]
+作用在世界上。我们比较三种确定性机器，均从同一初始状态出发；第 \(k\) 个切割把步骤 \(1,\dots,k\) 与 \(k+1,\dots,m\) 分开。
+
+\begin{description}[leftmargin=1.5em]
+  \item[\textbf{正向观察}] 在 split 读取 \(v+K_i\)，在 choice 立即报告 \(v+K_i\)。只数\textbf{真实世界}走过的状态，状态可以任意编码，不要求对称性。单独最优宽度记 \(O_k\)。
+  \item[\textbf{等变证明}] 每一层是一个 \(G\)-集；split 的每条边都要有前提分支，choice 的每个状态选一个后继。分支包括所有\textbf{形式 split 历史}，包括不一致的读数组合。每层计数所有到达的顶点（共享之后）。单独最优记 \(E_k\)。
+  \item[\textbf{反向字符检验}] 在反序中，在每个 choice 接收一个任意的 \(u_j\in L_j:=K_j^\perp\le\widehat V\)，在每个 split 立即发出 \(z_i\in L_i\)，并要求
+  \[
+  \sum_{j\in C}u_j+\sum_{i\in S}z_i=0. \tag{8.2}
+  \]
+  设 \(D_k\) 为处理 cut \(k\) 之后的后缀所需的最少状态数。字符空间上帧作用为
+  \((\gamma u)(v)=u(\gamma^{-1}v)\)。
+\end{description}
+
+其中 \(\widehat V=\Hom(V,\mathbb Q/\mathbb Z)\) 是有限 Abelian 群的特征群，\(K^\perp=\{u:u(K)=0\}\)。在字符层，乘法和最大值对应“读入—发出”的加法关系；它与正向观察的对偶是有限 Fourier/group-code 对偶的有限版本。
+
+\subsection{两个子群族}
+
+对 \(0\le k\le m\)，定义（空交集约定为 \(V\)）
+\[
+P_k=\bigcap_{\substack{i\le k\\i\in S}}K_i,\qquad
+F_{k,j}=\bigcap_{k<i\le j}K_i,
+\qquad
+W_k=\prod_{\substack{j>k\\j\in C}}[F_{k,j-1}:F_{k,j}].
+\tag{8.3}
+\]
+称序列可行，如果每个 choice \(j\) 都有
+\[
+P_{j-1}\le K_j. \tag{8.4}
+\]
+它说的正是：在回答 \(j\) 之前，先前 splits 已足以确定 \(v+K_j\)。可行时，也可以把更早的 choice kernel 并入 \(P_k\)，而不改变该交集。
+
+\begin{theorem}[转录里多出的信息，定理 8]\label{thm:world-residual}
+在真实转录树（既有读数也有正确答案）上，精确正向后缀残差宽度等于反向字符问题的残差宽度，且
+\[
+\boxed{\displaystyle
+R_k^{\mathrm{world}}
+=[V:P_k+F_{k,m}]
+=W_k\Delta_k,}
+\qquad
+\Delta_k=\prod_{\substack{j>k\\j\in S}}
+[P_k+F_{k,j-1}:P_k+F_{k,j}].
+\tag{8.5}
+\]
+若此外还要求支持所有任意局部等变问题，则真实前缀上的宽度为
+\[
+[V:P_k]. \tag{8.6}
+\]
+\end{theorem}
+
+\begin{proof}[证明梗概]
+过去读数确定 \(v+P_k\)，未来所有标签的共同核是 \(F_{k,m}\)。两个过去陪集有相同的可能后缀，当且仅当它们在模 \(F_{k,m}\) 下相等，故第一项是 \([V:P_k+F_{k,m}]\)。沿 \(P_k+F_{k,j}\) 做指数望远镜分解，并把 choice 处的可行性 \(P_k\cap F_{k,j-1}\le K_j\) 代入，就得到 $W_k$ 与 $\Delta_k$ 的乘积。反向字符侧用有限 Abelian 群的标准字符扩张/分离：未来 choice 的字符空间的商大小为 \(W_k\)，前向与反向的最小残差相同。任意额外局部等变问题则要保留过去前缀的完整等变类型，宽度为 \([V:P_k]\)。
+\end{proof}
+
+\subsection{标量情形：一个漂亮的 p 次幂分解}
+
+取 \(\mathbb F_p\) 上的标量线性读数 \(a_i\)（\(i=1,\dots,m\)）。令
+\[
+r_k=\dim\bigl(\Span_{i\le k}a_i\cap \Span_{j>k}a_j\bigr),
+\]
+并令 \(d_k\) 为从第 \(k\) 步以后扫描所有读数时，choice 处的秩增量（从零空间开始计）。则
+\[
+R_k^{\mathrm{world}}=p^{r_k},\qquad
+W_k=p^{d_k},\qquad
+\Delta_k=p^{r_k-d_k}.
+\tag{8.7}
+\]
+直观解释：
+\begin{itemize}[leftmargin=1.6em]
+  \item \(p^{r_k}\) 是“所有合法 transcript 的检查”所需：过去和未来在 \(r_k\) 个方向上重叠，那些方向必须同时留在 transcript 状态中；
+  \item \(p^{d_k}\) 是“一个最优证明只记答案义务”所需：只需记录未来答案真正新增的自由度；
+  \item \(p^{r_k-d_k}\) 是额外的\textbf{一致性检查}：若一个未来读数被要求立即报告，但过去已经知道它的某个分量，就必须把“过去将会一致”的条件也记住。
+\end{itemize}
+
+\begin{examplebox}[读两次再报告一次]
+读 \(x\)，读 \(y\)，再读 \(x\)，最后报告 \(y\)。在第二次读之后（cut 2），
+\[
+r_2=2,\qquad d_2=1,
+\]
+因为 \(x,y\) 独立，未来还有 \(x\) 的检查；而最终要答的只有 \(y\)。所以
+\[
+R_2^{\mathrm{world}}=p^2,\qquad
+W_2=p,\qquad
+\Delta_2=p.
+\]
+检查全部 transcript 要记住 \(x,y\)；只需给答案的机器可忘记 \(x\)。若把独立坐标按这种模式反复交错，比值可以指数增长。\textbf{“一个正确答案能忘记的东西”比“验证整段转录所需的信息”少得多。}
+\end{examplebox}
+
+\begin{keybox}[观察—证明—对偶]
+\[
+\underbrace{R_k^{\mathrm{world}}}_{\text{全部合法转录}}
+=
+\underbrace{W_k}_{\text{最优证明/答案界}}
+\cdot
+\underbrace{\Delta_k}_{\text{额外一致性}}.
+\]
+逆向字符检验在一整类有限 Abelian 情形下给出同一个数；这是“对偶观察”的代数版本。正向观察只需要与真实世界一致；等变证明却要处理全部形式分支，包括不一致的输入组合——这是下面两节的分岔。
+\end{keybox}
+
+
+\section{三种宽度何时同时相等：不变补}
+
+现在固定有限 Abelian \(V\) 和 \(\Gamma\le\Aut(V)\)，使用全部 \(\Gamma\)-不变核 \(K_i\)（允许重复）、全部特征群和仿射作用 \(V\rtimes\Gamma\)。
+
+\begin{theorem}[不变补，定理 9]\label{thm:invariant-complement}
+以下条件等价：
+\begin{enumerate}[label=(\roman*)]
+  \item 每个 \(\Gamma\)-不变子群 \(N\le V\) 都有一个 \(\Gamma\)-不变的加法补 \(H\)：
+  \[
+  V=N\oplus H. \tag{9.1}
+  \]
+  等价地，\(V\) 作为 \(\mathbb Z[\Gamma]\)-模是半单的；
+  \item 对每个可行的不变商读取序列，正向观察、反向字符检验、等变仿射证明三种模型都各自存在一个实现，同时达到
+  \[
+  O_k=D_k=E_k=W_k\qquad(0\le k\le m); \tag{9.2}
+  \]
+  \item 对每个不变 \(N\)，执行三步测试“读 \(v\)，读 \(v+N\)，报告 \(v\)”：第一步的等变证明宽度满足
+  \[
+  E_1=|N|. \tag{9.3}
+  \]
+\end{enumerate}
+条件成立时，反向最优也可选成 \(\Gamma\)-等变的。
+\end{theorem}
+
+\begin{proof}[证明梗概]
+\((ii)\Rightarrow(iii)\) 由三步测试的 \(W_1=|N|\) 直接得到。\((iii)\Rightarrow(i)\) 是核心：设 \(q\) 是读 \(v=0\) 后的证明顶点，\(\Gamma\) 固定它。它的 translation stabilizer \(H\) 是 \(\Gamma\)-不变的。若 \(t\in H\cap N\)，则 \(t\) 固定下一个读取的零陪集；但随后必须报告完整的 \(v\)，而 translation 在 \(V\) 上自由，所以 \(t=0\)。因此 \(H\cap N=0\)。\(q\) 的 translation 轨道已有 \([V:H]\ge |N|\) 个点；要等于 \(|N|\)，只能有 \(V=N\oplus H\)。
+
+反过来，由不变补可以把整个输入空间分解，逐步构造反向字符的代表系统；字符取对偶后得到 \(Z_k^\perp\) 的链，满足仿射证明链条件，给出每个切割同时达到 \(W_k\) 的证明和观察。这里不需要任何互素假设。
+\end{proof}
+
+\begin{cautionbox}[三种例子，三种不同的“补”]
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{集合截面不够：}定理 7 的 \(\Gamma\)-等变集合截面 \(A\to A/N\) 只保证“选一个代表”；它不要求这个代表是加法子群，也不保证等变。定理 9 要的是线性直和补 \(N\oplus H\)，强得多。
+  \item \textbf{没有帧作用时：}\(V=\mathbb Z/4\)，\(N=\{0,2\}\)，无加法补；取三步读 \(v\)、读奇偶 \(v\bmod2\)、报告 \(v\)。有 \(O_1=D_1=2\)，但 \(E_1=4\)。证明的要记住整个 \(v\)，而不只是两位商。
+  \item \textbf{去掉 translation：}仍用 \(\mathbb Z/4\) 的三步测试，若证明状态不要求对平移等变，则只记高位 \(a=\lfloor v/2\rfloor\)、最后以 \(2a+b\) 报告 \(v\) 就可以；第一步只用两个状态。可见\textbf{定理 9 的必要性依赖于证明作用确实包含平移}，不是说集合截面不可能。
+\end{itemize}
+\end{cautionbox}
+
+\paragraph{平方自由特例。}
+对平凡 \(\Gamma\)，条件 (i) 就是 \(V\) 的每个子群都有补子群，等价于 \(V\) 的每个准素分量是初等 Abelian 群，即 \(V\) 的指数平方自由。用 \(\mathbb Z/p^2\) 的例子可以看到失败：任何投影到 \(\langle p x\rangle\) 的补都不可能固定 \(p x\)。有帧作用时，判据变成 \(\mathbb Z[\Gamma]\)-模的半单性，而不再是简单的“指数平方自由”。
+
+\section{形式分支：为什么“真实读数一致”仍可能没有证明}
+\label{sec:formal-branches}
+
+前面的模型有一个微妙但关键的区别：正向观察只需在\textbf{真实世界}上正确；仿射证明却必须为 split 的\textbf{每个形式字母}（包括不一致的读数组合）提供后继。后者可能无解，甚至与实数值都相容无关。
+
+设 \(G=V\rtimes\Gamma\)。在一个 choice \(j\)，令 \(s\) 为所有之前 split 标签的任意元组——它可以是\textbf{不一致的}。记 \(G_s\le G\) 为固定 \(s\) 每一个分量的子群。 
+\begin{theorem}[所有形式分支上的存在性，定理 10]\label{thm:formal-existence}
+一个可行序列有等变证明，当且仅当对每个 choice \(j\) 和每个形式 split 元组 \(s\)，都有
+\[
+(V/K_j)^{G_s}\neq\varnothing. \tag{10.1}
+\]
+所有可行不变商序列都有这样的证明，当且仅当对每个 \(T\le G\)，子群族
+\[
+\mathcal K_T=\{K\le V:K\text{ 为 }\Gamma\text{-不变且 }(V/K)^T\neq\varnothing\}
+\tag{10.2}
+\]
+对二元交封闭。
+\end{theorem}
+
+\begin{proof}[证明梗概]
+若一个元素 \(g\) 固定全部已读的 split 输入，确定性使整个运行都被固定，于是答案必须固定；这给 (10.1)。反过来，可以把所有 split 输入序列原样存下来，对真实元组使用已强制的答案；在其余轨道上选轨道代表并平移，即可构造定义在所有形式分支上的证明。对任意 \(T\) 的二元交封闭，来自把两个 \(T\)-固定输入 \(v+H,v+K\) 同时读取并要输出 \(v+(H\cap K)\) 的可行三步测试；反过来取 \(T=G_s\)，所有前置 split 核都属于 \(\mathcal K_T\)，其交也属于，于是由可行性落入答案核，投影后给出 (10.1)。
+\end{proof}
+
+\begin{examplebox}[八个世界里的十六个形式对]
+取 \(V=\mathbb F_2^3\)，\(\Gamma=\langle\sigma\rangle\)，\(\sigma(a,b,c)=(a+b,b,c)\)。令
+\[
+H=\langle e_3\rangle,\qquad K=\langle e_1+e_3\rangle.
+\]
+\(H\cap K=0\)，所以读这两个商在真实输入上确定了世界。但形式对
+\[
+(H,\ e_2+K)
+\]
+被仿射变换
+\[
+g(a,b,c)=(a+b,b,c+1)
+\]
+固定；它固定这两个读数，却不能固定任何一个完整答案。于是这个三步序列要求“最后报告世界”时，等变证明的代价是无穷大。
+\end{examplebox}
+
+\subsection{在可达界上：链条件}
+
+\begin{proposition}[定理 11 的实用版本]\label{prop:attainment}
+对固定的可行序列，以下等价：
+\begin{enumerate}[label=(\roman*)]
+  \item 存在仿射证明在每个 cut 都达到 \(W_i\)；
+  \item 存在仅对真实运行要求的 \(G\)-等变确定性机器，在每个 cut 达到 \(W_i\)；
+  \item 存在 \(\Gamma\)-不变子群 \(J_0,\dots,J_m\)，使
+  \[
+  J_0=J_m=V,\qquad [V:J_i]=W_i,
+  \tag{10.3}
+  \]
+  且
+  \[
+  \begin{cases}
+  J_{i-1}\le K_i\cap J_i, & i\in C,\\
+  J_{i-1}\cap K_i\le J_i, & i\in S.
+  \end{cases}
+  \tag{10.4}
+  \]
+  并且对每条这样的链，在 split 处都有 \(J_{i-1}+K_i=V\)。
+\end{enumerate}
+\end{proposition}
+
+“在界上时每个状态与每个下一输入一起在真实运行上出现”：若某真实运行的旧状态只由一部分输入到达，拆分后的状态会有额外重复，无法达到下界；论文中的式 (11) 把这个直觉变成
+\[
+\bigl|\{q_k(v):v+K_i=b\}\bigr|\ge W_k
+\]
+的精确陈述。于是当整层恰有 \(W_k\) 个状态时，每个状态都与每个下一读数一起出现；这正是命题 11 能把真实机器推广到全部形式分支的原因。
+
+\section{有限检查与理论边界}
+
+\subsection{论文中的有限核验}
+
+新论文在一般证明之外还报告了许多有限族枚举，作为独立检查；它们不是定理的替代。几个代表性数字：
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 三层二叉树的全部 split/choice 模式与对合作用掩码中，1,472 个实例有获胜根；枚举得到 153,232 条不变后缀相容划分链；其中 448 个实例出现某个 \(B_k>R_k\)，224 个没有等变根策略.
+  \item 七个有限群的非恒等子群、长度最多四（或三）的群乘积中，满足区间假设的 15,752 个序列有 4,860 个可行；3,907 个在某 cut 有严格宽度差距，520 个包含不对易的子群对.
+  \item 有限 Abelian 世界的若干帧作用家族共 13,638 个可行序列、66,794 个 cut；其中 11,992 个在某处 \(\Delta_k>1\)，即“合法转录检查宽度”严格大于“答案界”.
+  \item 正反两种最优划分的独立枚举、若干 512 状态上下界证书，都与定理公式一致.
+\end{itemize}
+
+论文也明确说明：这些是对指定有限族的穷举检查；没有机器形式化，也没有外部评审的声明。正文的证明是数学论证，程序检查只是附加证据。
+
+\subsection{与已有理论的接口}
+
+\begin{itemize}[leftmargin=1.6em]
+  \item 残差 \(R_k\) 是有限层 Myhill--Nerode 构造在 \(\Gamma\)-集合字母表上的版本；
+  \item 冲突图重放判据把零错误编码的侧信息着色与不完全指定状态机的最小化放在同一个分层图里；
+  \item 反向字符检验与有限 Abelian 群码的状态空间/对偶状态空间定理相连；特征 \(K^\perp\)、和为零的字符检验是它们的有限情形；
+  \item 这里的“证明宽度”是分层证明图每层的顶点数，共享只在同一 cut 内进行；它\textbf{不直接}控制 Metamath 原语的步数或证明文件字节数.
+\end{itemize}
+
+\subsection{不要把本卷误读成}
+
+\begin{cautionbox}[四个边界]
+\begin{enumerate}[leftmargin=1.4em]
+  \item 本卷不证明卷二测得的 \(M,B,H\) 下界，也不把 proof width 变成文件字节。
+  \item 本卷不使用 \(\Gamma_4\)、Cayley 模型、双曲面积或 Goldberg 三方向覆盖；它属于有限逻辑的“观察／策略／等变状态”分支。
+  \item 本卷的“状态”是证明图中的状态类；卷一的“证明值栈”只是深度优先验证的一种执行栈，不是这里的层状态。
+  \item 本卷不假设所有“多给几个指标”都能解决问题：\(R,B,U\) 三个 profile 合起来也不能常数因子控制单棵证明的 \(C_\Gamma\)。
+\end{enumerate}
+\end{cautionbox}
+
+\section{全景：路径、账本与宽度}
+
+把三卷放在同一张图里：
+\begin{center}
+\small
+\begin{tabularx}{0.94\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth}
+>{\raggedright\arraybackslash}p{0.29\textwidth}X}
+\toprule
+卷 & 主问题 & 核心对象\\
+\midrule
+卷一 & 命题为何有几何？证明路径怎样产生？ & 加权 Hamming 距离、区间、双曲面积、表达式历史、\(\Gamma_4\)、Eisenstein 商、Goldberg 方向覆盖\\
+卷二 & 在固定 set.mm 上到底省了多少？ & 改写前后字节、操作数 \(M\)、逻辑高度 \(H\)、\(T,X,K\)、固定编码与验证器\\
+卷三 & 证明状态在每层最少要记多少？ & witness tower、残差 \(R_k\)、局部等变 \(B_k\)、重放 \(U_k\)、单树 \(E_k,C_\Gamma\)、不变补\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+两条轴并非没有交集：
+
+- 卷一 §6.3 的轨道–稳定子公式，是卷三 \(B_k\) 公式的“局部见证”前身；
+- 卷一 §7 的观察问题，是“正向观测/策略选择”的状态宽度入口；
+- 卷二“一个指标不够”的教训，在卷三被加强为“三组最小 profile 也可能不够”，而且“逐切最小 \(\ne\) 全局最小”；
+- 卷二的 \(X\) 与卷三的宽度都带“记忆”味道，但 \(X\) 是执行栈，\(\sum|Q_k|\) 是分层等变状态数，不能互算。
+
+尚待回答的问题：
+
+\begin{enumerate}[label=\textbf{(Q\arabic*)},leftmargin=2.8em]
+  \item 卷三的 \(E_k\)、\(B_k\) 或 \(C_\Gamma\) 能否对某一类真实证明给出非平凡的 Metamath 解码操作下界？
+  \item 按 Goldberg 路径同调得到的“必须记住的环路信息”，与这里按切割的等变状态宽度是否是同一类信息？
+  \item 对带变量、量词、绑定结构的证明，稳定子、残差和字符对偶如何与 \(\Gamma_4\) 的群作用或 Cayley 树的整数轨道相容？
+  \item 是否存在一个跨三卷的统一“记忆”定义，使面积、同调、宽度、字节成为它的不同投影？目前这只是一个问题，不是定理.
+\end{enumerate}
+
+\begin{keybox}[本卷最后一句话]
+\[
+\boxed{\ \text{证明深度问“有多长”，证明宽度问“每层最少记多少”。}\ }
+\]
+一个正确的答案可以忘记很多；一段必须检查的 transcript 不能忘。等变记忆的全部微妙都在这个差别里：语言残差只记得“哪些后缀合法”，还要再记得历史在群作用下的稳定子；必须重放全部策略时，冲突会决定新的最小宽度；而即使把各层的最优值都给全，也未必存在一棵树同时达到它们。把“路径几何”与“宽度几何”并列，才能诚实地描述当前进展。
+\end{keybox}
+
+\appendix
+
+\section{核心符号速查}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.16\textwidth}p{0.77\textwidth}}
+\toprule
+符号 & 含义\\
+\midrule
+\endhead
+\(\Gamma\), \(\Gamma_h\) & 有限对称群，历史 \(h\) 的稳定子.\\
+\(L(h)\) & 从历史 \(h\) 出发的合法后缀语言.\\
+\(R_k\) & 后缀残差宽度；\(R_k=|\{L(h):h\in X_k\}|\).\\
+\(B_k\) & 保留所有等变局部问答的最小宽度；公式 (3.2).\\
+\(U_k\) & 重放所有指定等变策略在第 \(k\) 层的最小宽度.\\
+\(\mathsf D_k\) & 重放冲突图；边上连接不能共状态的同层历史.\\
+\(E_k\), \(C_\Gamma\) & 一棵最优等变证明的层成本；\(C_\Gamma=\min_\tau\sum_k e_k(\tau)\).\\
+\(w_k\) & 群乘积、区间乘积为子群时的普通最优宽度.\\
+\(P_k,F_{k,j},W_k\) & 有限 Abelian 观察的过去交、未来交、答案义务乘积.\\
+\(\Delta_k\) & 转录检查宽度相对答案界的额外一致性因子.\\
+\(K^\perp\), \(\widehat V\) & 子群的正交补与有限 Abelian 群的特征群.\\
+\(O_k,D_k,E_k^{\mathrm{world}}\) & 正向观察、反向字符、等变证明的宽度.\\
+\(J_i\) & 在每一个切割达到 \(W_i\) 的不变子群链.\\
+\bottomrule
+\end{longtable}
+
+\section{自检练习}
+
+\begin{exercisebox}[先自己想，再看对应章节]
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
+  \item 为什么在读取 \(x,y,x\) 后只回答 \(y\) 的机器可以忘掉 \(x\)，但检查完整 transcript 的机器不能？把它与 \(p^{r_k}=p^{d_k}p^{r_k-d_k}\) 中的三个量对应.
+  \item 给定 \(h,t\)，如果 \(L(h)\ne L(t)\)，为什么任何精确状态都必须区分它们？如果 \(L(h)=L(t)\) 但 \(\Gamma_h\ne\Gamma_t\)，为什么局部保真状态仍需区分？
+  \item 自己算一算：在自由 \(\mathbb Z/3\) 轨道上，“读一个字母，任意普通回答”为什么 \(R_1=1\) 而 \(B_1=3\)？
+  \item 在冲突图 \(\mathsf D_k\) 的三条连边条件中，为什么第三条要对所有共同合法字母 \(a\) 拉回下一层的冲突？
+  \item 设一条等变策略在第一切割有 \(n\) 种输入，对每个输入其稳定子为阶 3 的子群，而所有原历史稳定子都是全群。用 (3.2) 解释 \(B_k\) 为什么会大于 \(R_k\).
+  \item 解释为什么 \(\sum_k E_k\le C_\Gamma\le\min(\sum B_k,C_{\mathrm{all}})\) 的两边都是“下界/上界”，并说明每一项代表什么.
+  \item 证明四步“报告还是延迟”例子中 \(C_\Gamma=4+\min(n,m)\) 与 \(\sum E_k=5\) 并不矛盾.
+  \item 对子群乘积例子，若每个 choice 都有 \(H_j\cap F_j=\{1\}\)，说明 \(R_k=w_k\) 对每个 cut 成立；若某个交非平凡，额外状态从何而来？
+  \item 在 \(V=\mathbb Z/4\)、\(N=\{0,2\}\) 的三步测试里，为什么 \(O_1=D_1=2\) 而 \(E_1=4\)？如果去掉证明的 translation 作用，为什么两个状态就足够？
+  \item 形式分支条件 (10.1) 为什么比“真实读数一致”强？在八世界例子中，哪一个仿射变换固定了形式输入却没有固定完整答案？
+  \item 举一个“所有真实运行都能正确，但所有形式分支上无等变证明”的例子（可直接引八世界例子），说明为什么题目不把存在性和宽度混为一谈.
+\end{enumerate}
+\end{exercisebox}
+
+\section{来源、版本与边界}
+
+本卷是对下列材料的教学性整理：
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Mingli Yuan, \href{https://hexagonmath.org/2612.04944v1}{\emph{Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies}}, Hexagon 2612.04944v1, R2, 2026-12-20, 23 pp. 本卷绝大多数定义、公式与例子来自此文；页面与式号不逐条对应.
+  \item Mingli Yuan, \href{https://hexagonmath.org/2612.04209v1}{\emph{A Geometry of Proof: implication, descent and dual observation}}, Hexagon 2612.04209v1. 本文是 proof width 的直接前作，给出证明图的递归下降、正向观察与对偶观察的宽度匹配；本卷不重述其证明.
+  \item Mingli Yuan, \href{https://hexagonmath.org/2612.04202v1}{\emph{Moving Observers in Finite Logic: worlds, routes and the cost of a joint answer}}, Hexagon 2612.04202v1. 研究有限世界上的观察者移动与共同回答的成本，是“观察”一侧的另一条前史.
+  \item 卷一《真假、路径与曲面》的第 6--7、10 节，以及卷二《从证明路径到证明库》的范围边界说明.
+\end{itemize}
+
+本卷中的数学结论以论文为准。论文声明：主要文本由 AI 生成；没有机器形式化的完整证明，也没有外部评审；有限枚举只是指定有限族的检查。本卷属于教学性重构，不主张独立新结果。论文的结语也强调：这些顶点计数不直接给出 Metamath 文件原语步数的界；改变规则、计费方式或允许提前闭合，都会改变优化问题。
+
+\begin{thebibliography}{99}
+\bibitem{FWT}
+Mingli Yuan. \emph{Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies}.
+\href{https://hexagonmath.org/2612.04944v1}{Hexagon 2612.04944v1}, R2, 20 December 2026.
+
+\bibitem{GProof}
+Mingli Yuan. \emph{A Geometry of Proof: implication, descent and dual observation}.
+\href{https://hexagonmath.org/2612.04209v1}{Hexagon 2612.04209v1}, 19 December 2026.
+
+\bibitem{MovingObservers}
+Mingli Yuan. \emph{Moving Observers in Finite Logic: worlds, routes and the cost of a joint answer}.
+\href{https://hexagonmath.org/2612.04202v1}{Hexagon 2612.04202v1}, 19 December 2026.
+
+\bibitem{Vol1}
+\emph{真假、路径与曲面：有限逻辑几何与算术表达式几何的教学导引}. 2026-12-17 教学整理稿.
+
+\bibitem{Vol2}
+\emph{从证明路径到证明库：Metamath 导引与算术表达式几何的五个务实案例}. 2026-12-17 教学整理稿.
+
+\bibitem{GF}
+Mingli Yuan. \emph{A Geometry of Finite Logic}.
+\href{https://hexagonmath.org/2612.01389v1}{Hexagon 2612.01389v1}, 12 December 2026.
+\end{thebibliography}
+
+\end{document}
