@@ -2,52 +2,61 @@
 
 **The Geometry of Proof: Truth, Paths, and Width**
 
-本仓库包含三卷配套 LaTeX 教学文档及其编译产物（XeLaTeX，ctexart，Fandol 中文字体）：
+两个命题概率相同，能否从一个推出另一个？两份证明给出的公式有相同的真值表，核验器都会接受吗？两段历史允许相同的后续，机器就可以把它们合并吗？
 
-1. 卷一《真假、路径与曲面》；
-2. 卷二《从证明路径到证明库：Metamath 导引与算术表达式几何的五个务实案例》；
-3. 卷三《证明宽度与等变记忆：有限见证塔》。
+三卷各用一个可以手算的例子开始。第一次读，建议先试扉页的问题，再点页内链接。每卷末尾有自检题和参考解答。
 
-**文献依据。** 苑明理已提交的论文，以 [Hexagon 作者页](https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb) 所列题名、Hexagon 编号、版本和日期为准。内部研究札记、讨论稿、教学整理稿与 Metamath 原书只作补充；不作为 Hexagon 提交物。
+| 教材 | 从这里开始 | 文件 |
+| --- | --- | --- |
+| 卷一《真假、路径与曲面》 | 在五个世界里找出 $P\to Q$ 的反例，再到两张格图里认出它 | [PDF · 36 页](finite-logic-to-aeg.pdf) · [LaTeX](finite-logic-to-aeg.tex) |
+| 卷二《从证明路径到证明库》 | 给同一个目标两串指令，找出核验失败的那一步 | [PDF · 28 页](metamath-and-practice.pdf) · [LaTeX](metamath-and-practice.tex) |
+| 卷三《证明宽度与等变记忆》 | 依次读 $x,y,x$，最后报告 $y$。重读 $x$ 前能否忘掉它？ | [PDF · 21 页](proof-width.pdf) · [LaTeX](proof-width.tex) |
 
-## 卷一：《真假、路径与曲面》
+下载后把三个 PDF 放在同一目录，支持本地文件链接的阅读器可以直接跨卷跳转。也可以在 GitHub 分别打开上表中的 PDF。
 
-- `finite-logic-to-aeg.tex` — 源文件
-- `finite-logic-to-aeg.pdf` — 36 页（第二版视角修订）
+## 第一次读
 
-内容：加权真值世界的距离 → 蕴含的度量介于解释 → 由距离恢复连接词 → 插值区间与双曲面积 → 连接词作为输送算子 → 柱集、伴随与见证的等变选择 → 决策树与可观察复形 → Cayley 模型与 Γ₄ → Eisenstein 整数、L 形最短距离图与 Goldberg 细分 → 三方向、三重覆盖和证明输送 → Γ₄ 与 Eisenstein 乘法在有限域边界上的会合 → 融合图景与开放问题。
+| 顺序 | 阅读 | 合上讲义后试一试 |
+| --- | --- | --- |
+| 1 | 卷一 §§1–4、§7 | 找出唯一反例，列出八个插值答案，说明为什么三条边围成的环能被第四个答案填满 |
+| 2 | 卷二 §§2–3、§8.1 | 手算 [wnew 的五步栈](checks/cases/wnew.mm)，再解释两处改写为何单用都不降高度，合用却降了 10 层 |
+| 3 | 卷一 §6.3 和卷三 §§1–5 | 在三个名字的例子中分别算出 10 和 11，指出哪两个最小值不能同时取得 |
 
-第二版修订将“路径轴”和“宽度轴”并列：§6 增加等变记忆的前瞻，§7 提升为通向 proof width 的主线，§10.4 明确 \(T,X,K\)、栈峰 \(X\)、逻辑高度 \(H\) 与 proof width 的区别，§12 加入通向卷三的宽度连接与两条并行轴的补记。
+学过集合、命题逻辑和初等概率就可以开始。面积公式用到二重积分。第一次遇到群作用，可以先把群取为平凡群，再回到卷一 §6.3 看稳定子为什么决定见证能否一致选取。
 
-## 卷二：《从证明路径到证明库》
+## 按问题选读
 
-- `metamath-and-practice.tex` — 源文件
-- `metamath-and-practice.pdf` — 27 页
+- **几何怎样保留推理的信息？** 卷一 §§5–7 讲输送、量词和共同观察。§§8–11 由上半平面和 $\Gamma_4$ 走向 Eisenstein 格、Goldberg 细分、方向覆盖和证明路径。§12 区分已证联系和开放问题。
+- **缩短一份证明，能省下多少？** 卷二 §§4–8 依次讨论共享见证、临界路径、统一量词输送、383 条证明中的参数化引理和两处改写的协同。§9 说明怎样固定目标、编码、基线与计量范围。
+- **最少要记多少状态？** 卷三 §§1–5 对比后缀识别、局部等变选择、重放任务及只执行一棵树。§§6–10 研究区间子群乘积、等变集合截面、正反向观察、不变补和形式分支。
 
-内容：Metamath 的最小学法（关键字、frame、`$d`、RPN 栈、统一、压缩证明）→ 证明高度与六种读数 → 札记 09–13 的五个务实案例：轨道与共享见证、顺序与临界路径、统一量词输送、参数化引理在 383 条证明中的复用、两处改写“单用无效、合用生效”的严格协同 → 可重复的核验工作流、成本与边界。
+## 在本地核验例题
 
-观点修订：开篇增加“本卷没有测量 proof width”的范围框；第 4 章补入稳定子宽度；第 7 章补入“三组最优 profile 也不能常数因子控制单棵证明成本”的警示；第 9 章工作流与“七个容易造假的比较”增补状态宽度与多指标不可加性的条目。
-
-## 卷三：《证明宽度与等变记忆：有限见证塔》
-
-- `proof-width.tex` — 源文件
-- `proof-width.pdf` — 21 页
-
-内容：split/choice 策略与 witness tower；后缀残差 \(R_k\) 与最小语言商；局部等变选择 \(B_k\) 与稳定子必须保留；重放策略的冲突图 \(U_k\)；单棵证明 \(E_k,C_\Gamma\) 及逐切最小与全局最小的无界差距；区间子群乘积的精确宽度；群作用的集合截面；有限 Abelian 世界中的正向观察、反向字符检验与仿射证明；\(p^{r_k}=p^{d_k}p^{r_k-d_k}\)；不变补与三个宽度同时可达；形式分支的存在性；有限检查与边界。
-
-主要依据：Mingli Yuan, *Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies*, Hexagon 2612.04944v1 (R2, 2026-12-20)，以及其前作 *A Geometry of Proof* (2612.04209v1)、*Moving Observers in Finite Logic* (2612.04202v1)。
-
-## 核验例题
-
-用 Python 3.10 或更新版本在仓库根目录执行 `python3 -I checks/check.py`。程序不访问网络。覆盖范围和验证器版本见[复算说明](checks/README.md)。卷二的全库计量引自研究札记，程序只检查所列小型数据库和印出的高度函数。
-
-## 编译
+使用 Python 3.10 或更新版本，在仓库根目录运行。核验过程不访问网络。
 
 ```bash
-cd proof-geometry-tutorials
+python3 -I checks/check.py
+```
+
+[复算说明](checks/README.md) 列出了有限枚举范围、Metamath 正反例与核验器版本。想先读一个完整的小数据库，可以从 [wnew](checks/cases/wnew.mm)、[mp](checks/cases/mp.mm) 和 [互异条件](checks/cases/dv.mm) 开始。
+
+卷二的全库实验数字来自研究札记 09–13。脚本能重算印出的高度函数，未从完整 `set.mm` 重建历史改写和最优性证书。有限例题的通过范围也不涵盖一般定理的证明。
+
+## 从源码编译
+
+使用含 XeLaTeX、latexmk、ctexart、Fandol 中文字体、TikZ 和 tcolorbox 的 TeX Live。在仓库根目录执行以下命令，由 latexmk 重编至目录与交叉引用稳定。
+
+```bash
 for f in finite-logic-to-aeg metamath-and-practice proof-width; do
-  latexmk -xelatex -interaction=nonstopmode -halt-on-error "$f.tex"
+  latexmk -xelatex -interaction=nonstopmode -halt-on-error "$f.tex" || exit 1
 done
 ```
 
-三卷互相链接；卷一是路径与曲面，卷二是 Metamath 账本，卷三是 proof width 与等变记忆。三卷均以教学性整理为主，不是原文的替代品；证明细节、数值与验证范围以原文为准。
+## 文献与版本
+
+- [A Geometry of Finite Logic](https://hexagonmath.org/2612.01389v1) 是五世界、插值与周期格例子的主要依据。
+- [Moving Observers in Finite Logic](https://hexagonmath.org/2612.04202v1) 和 [A Geometry of Proof](https://hexagonmath.org/2612.04209v1) 讨论观察与证明的几何。
+- [Finite Witness Towers and Proof Width](https://hexagonmath.org/2612.04944v1)（R2，2026-12-20）是卷三的主要依据。
+- [Metamath: A Computer Language for Mathematical Proofs](https://us.metamath.org/downloads/metamath.pdf) 是卷二核验规则的参考书。
+
+苑明理已提交的论文以 [Hexagon 作者页](https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb) 所列题名、编号、版本和日期为准。各卷末尾列有其他依据。内部札记、讨论稿、教学整理稿和 Metamath 原书作为补充材料，均不列作 Hexagon 提交物。

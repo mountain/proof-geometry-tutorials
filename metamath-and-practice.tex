@@ -25,7 +25,7 @@
 \setcounter{secnumdepth}{3}
 
 % ===== 定理环境 =====
-\theoremstyle{plain}
+\theoremstyle{definition}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命题}
 \newtheorem{lemma}[theorem]{引理}
@@ -45,19 +45,19 @@
 \definecolor{deepgold}{RGB}{132,96,25}
 
 \newtcolorbox{keybox}[1][要点]{enhanced,breakable,colback=blue!2!white,
-  colframe=deepblue,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepblue,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 \newtcolorbox{cautionbox}[1][易混点]{enhanced,breakable,colback=red!2!white,
-  colframe=deepred,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepred,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 \newtcolorbox{examplebox}[1][例]{enhanced,breakable,colback=teal!2!white,
-  colframe=deepteal,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepteal,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 \newtcolorbox{quotebox}[1][摘要]{enhanced,breakable,colback=black!1!white,
-  colframe=black!35,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepblue,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.5pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 \newtcolorbox{exercisebox}[1][自检]{enhanced,breakable,colback=orange!2!white,
-  colframe=deepgold,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepgold,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 
 % ===== 记号 =====
@@ -69,29 +69,38 @@
 \newcommand{\ii}{\mathrm{i}}
 \newcommand{\eps}{\varepsilon}
 
-\title{\bfseries 从证明路径到证明库\\[0.4em]
+\title{{\small\color{deepblue}\bfseries 证明的几何\enspace\textperiodcentered\enspace 真假、路径与宽度\qquad 卷二}\\[0.9em]
+  \bfseries 从证明路径到证明库\\[0.4em]
   \Large Metamath 导引与算术表达式几何的五个务实案例}
 \author{据苑明理的论文、研究札记与 Metamath 文献整理\\[0.25em]
   \small 教学整理稿（《真假、路径与曲面》配套卷二）}
 \date{2026 年 12 月}
 
+\hypersetup{filecolor=deepteal}
 \begin{document}
-
 \maketitle
 \thispagestyle{empty}
 
-\begin{quotebox}[本卷与卷一的关系]
-\href{finite-logic-to-aeg.pdf}{卷一《真假、路径与曲面》}回答的是：命题怎样成为几何对象，证明怎样成为路径，算术与三个方向怎样相遇。本卷回答下一步的问题：\textbf{这些几何语言怎样落到一个真正可核验的证明库上？}
-
-本卷前半是一个精简的 \textbf{Metamath 导引}：只讲读这些务实案例所必需的语法、逻辑验证语义和计量口径；后半是札记 09--13 的五个案例，以及把它们组织起来的工作流程。它们共同构成从“几何上可以怎样改”到“固定编码下究竟省多少、哪里省、怎样验证”的桥。
+\begin{quotebox}[五个标签，哪一行能通过？]
+目标是证明 \(q\to(p\to q)\) 是一个合式公式。读到 \texttt{wp} 就把 \(p\) 放上栈，读到 \texttt{wq} 就放上 \(q\)。读到 \texttt{w2} 时，取出栈顶两项，把较早的一项放在箭头左边，较晚的一项放在右边，再把新公式压回去。
+\begin{center}
+\begin{tabular}{cl}
+甲 & \texttt{wq wp wq w2 w2}\\
+乙 & \texttt{wp wq wp w2 w2}
+\end{tabular}
+\end{center}
+两行最后都只剩一个公式。先写出这两个公式，再试着回答，若两者的真值表完全相同，核验器会让两行都通过吗？
 \end{quotebox}
 
 \medskip
-\noindent\textbf{配套卷三。}
-本卷的六种读数（\(T,X,K,M,B,H\)）都不是 \emph{proof width}。后者是证明的每个切割处按等变确定更新压缩历史后所需的状态类数，最早系统化于
-\href{proof-width.pdf}{\emph{证明宽度与等变记忆：有限见证塔}}。
-本卷只把该理论当作边界与视角：\\
-\emph{它解释“最少要记多少”，本卷测量“固定编码下实际花了多少”。}
+\noindent\textbf{第一次读}\quad
+\hyperref[sec:mini]{§2 看小数据库}\enspace
+\(\longrightarrow\)\enspace\hyperref[sec:stack]{§3 算五步栈}\enspace
+\(\longrightarrow\)\enspace\hyperref[sec:joint]{§8.1 找出并列最长的两支}。
+
+\medskip
+\noindent\textbf{继续读}\quad
+\href{finite-logic-to-aeg.pdf}{卷一}的等变见证在\hyperref[sec:orbit]{§4} 变成可共享的推理。§§5--7 继续核算依赖深度与全库字节。想知道一层最少要记几个状态，可接着读\href{proof-width.pdf}{卷三}。本卷的六个计量指标另有定义，见使用说明。
 
 \medskip
 \noindent\textbf{文献依据。}
@@ -107,27 +116,19 @@
 \section*{使用说明：为什么还要读这一卷}
 \addcontentsline{toc}{section}{使用说明：为什么还要读这一卷}
 
-课堂上看完卷一的“双曲面积”“Goldberg 三重覆盖”与“证明输送”之后，最自然的两个问题是：
+假定一份实验记录说，改写后某定理的逻辑高度从 45,771 降到 45,756，改动区域少了 1,066 字节。怎样核对这句话？
 
-\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.8em,itemsep=0.2em]
-  \item 这些抽象路径，怎样变成一份计算机能逐步核验的证明文本？
-  \item 一份改写究竟省了多少？省的是操作数、字节、依赖深度，还是只是把代价挪到了别处？
+\begin{enumerate}[leftmargin=1.6em]
+  \item 先核验。用同一数据库和同一目标，检查新证明能否通过，是否改变了假设或互异条件。
+  \item 再计量。先确定基线、编码和计入范围。若改写额外引入两条引理，建立它们的代价也要计入。
 \end{enumerate}
-
-本卷不重复卷一的证明，也不把务实案例说成新版几何理论。它的目标是让读者能够独立读懂这类叙述：
-
-\begin{quote}
-“在固定的 set.mm 快照上，用同一编码重排证明；计入两条新引理后，某定理的逻辑深度从 45,771 降到 45,756，改动区域省 1,066 字节。”
-\end{quote}
-
-读出这句话背后的每一个词，就需要知道：\texttt{\$a} 和 \texttt{\$p} 是什么、RPN 核验栈怎样工作、逻辑深度和证明树高为什么不是一个量、编码后的字节怎样统计、以及验证器究竟核对了什么。
 
 \subsection*{阅读路线}
 
 \begin{itemize}[leftmargin=1.6em,itemsep=0.15em]
   \item 第一次接触 Metamath：读第 1--3 章，并在纸上手算第 3 章的 \texttt{wnew} 证明。
-  \item 已了解卷一与 Metamath：直接从第 4 章的轨道公式读起；需要时回查第 3 章的计量表。
-  \item 只关心“怎样省”：第 4--8 章每章末尾都有一个“与卷一的连接”框；第 9 章给出完整工作流。
+  \item 熟悉语法的读者可从第 4 章的轨道公式读起。符号 \(T,X,K,M,B,H\) 可随时回查下方的表。
+  \item 想核算改写收益，可先看第 8 章的两条并列最长路径，再读第 7 章的引理成本和第 9 章的工作流。
 \end{itemize}
 
 \subsection*{本卷反复使用的读数}
@@ -153,14 +154,8 @@
 \caption{本卷的六种读数。没有单一数能代替其余所有数；它们也都不是卷三的 proof width。}
 \end{table}
 
-前三种 \(T,X,K\) 是卷一的资源向量；\(M,B\) 是工程账本；\(H\) 是“展开到底之后”的依赖高度。后续表格会明确标出每一列是哪一种。
-
-\begin{cautionbox}[本卷没有测量 proof width]
-卷三把“证明状态在每一层最少需要多少个”定义为该层的 proof width。它数的是等变状态商 \(Q_k\) 的顶点数；本卷的 \(X\) 是求值栈峰值，\(H\) 是最长逻辑展开，\(M,B\) 是解码操作与字节。它们之间没有已证的普遍不等式。新论文还明确说明：这些顶点数不直接给出 Metamath 原语步数的界。卷三的结论可以改变我们对“记忆”与“压缩”的看法，但不能直接套到下面的 set.mm 数字上。
-\end{cautionbox}
-
-\begin{cautionbox}[最短的提醒]
-“更短”“更浅”“更省字节”在这里都不是同义词。把它们写进一句话之前，先说清是哪一个量、相对哪一条基线。
+\begin{cautionbox}[读表时先看单位]
+\(X\) 数栈上同时活跃的证明值，\(H\) 数最长依赖路径的层数。卷三的 proof width 数某一层可能出现的状态。本卷不测这个宽度。比较两次实验前，请先写下各自的单位和基线。
 \end{cautionbox}
 
 \newpage
@@ -214,7 +209,7 @@ Metamath 是一部证明语言和一个相应的程序。它把数学陈述看�
 \end{enumerate}
 \end{keybox}
 
-\section{数据库的最小语法}
+\section{数据库的最小语法}\label{sec:mini}
 
 \subsection{关键字与声明}
 
@@ -305,7 +300,7 @@ demo $p |- P $= wq wp maj2 min2 mp $.
 
 \texttt{\$\{ ... \$\}} 中新引入的变量、假设和互异条件只在块内活跃。断言的必需假设包括全部活跃的 \texttt{\$e}，以及断言或这些 \texttt{\$e} 中出现的变量所对应的 \texttt{\$f}。按原声明次序排列它们。其余活跃的 \texttt{\$f} 可供本次证明内部使用，调用已证断言时无须为它们提供栈项。
 
-\section{证明是栈上的计算}
+\section{证明是栈上的计算}\label{sec:stack}
 
 \subsection{一行证明的逐步运行}
 
@@ -332,6 +327,29 @@ demo $p |- P $= wq wp maj2 min2 mp $.
 
 第 4 步读到一个\textbf{断言}时，核验器做四件事：把 \texttt{w2} 的必需假设与栈顶两张公式匹配；求出一个替换（这里是 \(p\mapsto p,\ q\mapsto q\)）；弹出被用掉的两项，再压入代换后的结论。第 5 步同理，取 \(p\mapsto q,\ q\mapsto(p\to q)\)。结束时栈恰好只有一个公式，并且和 \texttt{\$p} 后声明的公式逐符号相同，才算通过。
 
+\begin{examplebox}[回到扉页，比较甲和乙]
+\begin{center}
+\small
+\begin{tabular}{cll}
+\toprule
+读完 & 甲的栈 & 乙的栈\\
+\midrule
+前三项 & \(q,\ p,\ q\) & \(p,\ q,\ p\)\\
+第一个 \texttt{w2} & \(q,\ (p\to q)\) & \(p,\ (q\to p)\)\\
+第二个 \texttt{w2} & \(q\to(p\to q)\) & \(p\to(q\to p)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+两行中的 \texttt{w2} 都能合法应用。乙直到最后比较目标才失败。它的最外层前件是 \(p\)，目标要求 \(q\)。即使两个公式都恒真，\texttt{wff} 要求构造的仍是给定的符号串。
+
+\textbf{亲自运行。}在仓库根目录用 Python 3.10 或更新版本执行
+\begin{verbatim}
+python3 -I checks/vendor/mmverify.py checks/cases/wnew.mm -v 4
+python3 -I checks/check.py
+\end{verbatim}
+第一条单独核验甲。第二条还会在临时目录生成乙，检查它是否因目标不匹配而被拒绝。脚本里的 \texttt{wrong.mm} 就是乙。
+\end{examplebox}
+
 \begin{keybox}[RPN 核验的实质]
 \[
 \text{假设：压栈；断言：匹配必需假设、统一、弹出并压入结论}.
@@ -353,6 +371,12 @@ demo $p |- P $= wq wp maj2 min2 mp $.
   \item 对代换后两边各取一个变量，每一对都必须由当前 \texttt{\$p} 证明中活跃的 \texttt{\$d} 声明覆盖。
 \end{itemize}
 这解释了为什么改变变量名或移动前提看似不影响“逻辑真值”，实际上会使证明在具体步骤失败。
+
+\begin{examplebox}[两个不同的失败理由]
+在 \texttt{checks/cases/dv.mm} 中，规则 \texttt{disj} 要求 \texttt{\$d p q \$.}。代入 \(p\mapsto x,\ q\mapsto y\)，变量集 \(\{x\},\{y\}\) 不交。调用处又有 \texttt{\$d x y \$.}，故两项检查都通过。
+
+只删去调用处的声明，第二项就失败。保留声明但把两边都换成 \(x\)，则第一项失败。运行 \texttt{checks/check.py} 时，这两次拒绝分别记为 \texttt{nodv.mm} 和 \texttt{overlap.mm}。
+\end{examplebox}
 
 \subsection{Normal proof 与 compressed proof}
 
@@ -397,7 +421,7 @@ H=\max\Bigl\{c,\ \max_i(h_i+d_i)\Bigr\}, \tag{3.1}
 
 \part{五个务实案例}
 
-\section{轨道、稳定子与可共享的见证}
+\section{轨道、稳定子与可共享的见证}\label{sec:orbit}
 
 \subsection{从点上的轨道公式到证明接口}
 
@@ -597,7 +621,7 @@ flt3 展开后的逻辑深度 & 45756 & 44734 & 44695\\
 \[
  H=\max\{12,\ h_1+3,\ h_2+2\}.
 \]
-若 \(h_1=9,h_2=10\)，三项同为 12。即使同时缩短两个输入，绕行路径仍需 12 层。这组数只用来说明 (5.1)，表中的实测值另计。
+若 \(h_1=9,h_2=10\)，三项同为 12。即使同时缩短两个输入，绕行路径仍需 12 层。这组数只用来说明 (5.1)，表中引自札记的实测值另计。
 
 \begin{keybox}[三条教训]
 \begin{enumerate}[leftmargin=1.4em]
@@ -863,11 +887,26 @@ H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5. \tag{7.6}
 \end{cautionbox}
 
 
-\section{协同：各自无效，合起来有效}
+\clearpage
+\section{协同：各自无效，合起来有效}\label{sec:joint}
 
 \subsection{两处改写，单用都无效}
 
-札记 12 的末尾提出一个问题：能否找到一对改写，各自单独启用时都不改变终点高度，合用时却使最长路径变短？札记 13 在 flt3 的真实证明中找到了这样一对。它从札记 11 的基线出发：
+两条路同样长时，只缩短一条，另一条仍决定终点高度。把札记 13 中通向 \texttt{flt3} 的两支抽出来。\(X\) 和 \(I\) 是到汇合处的高度，后面两支共走九层。本节的 \(X\) 是分支名。
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={rounded corners=3pt,draw,thick,align=center,fill=white,minimum height=9mm},arr/.style={thick,-{Stealth[length=2mm]}}]
+\node[box,draw=deepteal,fill=deepteal!6,minimum width=4.6cm] (x) at (0,1) {\(X\)\quad \(44\,666\ \longrightarrow\ 44\,656\)};
+\node[box,draw=deepblue,fill=deepblue!5,minimum width=4.6cm] (i) at (0,-1) {\(I\)\quad \(44\,666\ \longrightarrow\ 44\,616\)};
+\node[above=1pt of x,text=deepteal]{改写 \(A\) 使这一支降 10 层};
+\node[below=1pt of i,text=deepblue]{改写 \(B\) 使这一支降 50 层};
+\node[box,draw=black!60] (m) at (4.9,0) {\(\max(X,I)\)};
+\node[box,draw=deepgold,fill=deepgold!6] (h) at (9,0) {\(H(\mathrm{flt3})\)};
+\draw[arr,deepteal] (x.east) -- (m.north west);
+\draw[arr,deepblue] (i.east) -- (m.south west);
+\draw[arr,deepgold] (m.east) -- node[above]{\( +9 \)} (h.west);
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{先算再查。}只用 \(B\) 时，哪一支决定高度？两处都改时，为什么总降幅恰好是较小的 10 层？下表以札记 11 为基线。
 
 \begin{table}[htbp]
 \centering
@@ -1136,7 +1175,9 @@ B_n&=C_n\to R,\qquad B_0=P\to R.
 
 \noindent 其中 \(\mathcal G\) 即第 6、7 章中与见证谓词 \(Q\) 无关的判据（札记原文记作 \(G\)）；\(H\) 不是树高 \(T\)。
 
-\section{自检练习}
+\clearpage
+\section{自检练习}\label{sec:practice}
+\noindent 做完一组后，可到第 \pageref{sec:answers} 页的\hyperref[sec:answers]{参考解答}核对。
 
 \begin{exercisebox}[先算一遍，再看对应章节]
 \begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
@@ -1144,7 +1185,7 @@ B_n&=C_n\to R,\qquad B_0=P\to R.
   \item 解释 \texttt{\$d x ph \$.} 与“\(x\) 不等于 \texttt{ph}”的区别。为什么它常对应数学中的“\(x\) 不在公式 \(\phi\) 中”？
   \item 一个规则有输入高度 \(h_1=5,h_2=8\)，相应后缀 \(d_1=10,d_2=6\)，固定内部高度 \(c=12\)。输出高度是多少？若把 \(h_1\) 降到 3，输出会变吗？
   \item 设已构造的 \(T(Q)\) 高度为 10，\(J(Q)\) 高度为 20，\(n=3\)。每次推广与分离各计一层，求 \(Y(Q)\) 的高度。若只知 \(\mathcal G\) 高度为 10，还缺什么信息？
-  \item 在 \(S_3\) 作用于 \(V\sqcup O\) 的五候选例子中，求出 \(K\) 与 \(H\) 对某个 \(w\) 的包含关系。它说明“每个群元素有不动点”漏掉了什么？
+  \item 令 \(S_3\) 作用在三角形的三个顶点和两种循环定向上，底空间为单点。分别取一个顶点和一种定向作 \(w\)，求 \(K\) 与 \(H\)。为什么单个群元各有不动点还不够？
   \item 在三次循环见证中，为什么只投影到最终结论会得到 \(H=C_3,K=1\)？恢复有序前提后为什么就变成 \(H=K=1\)？
 \end{enumerate}
 \end{exercisebox}
@@ -1156,9 +1197,31 @@ B_n&=C_n\to R,\qquad B_0=P\to R.
   \item 举出一个“局部深度大幅下降，但根高度不变”的情形，并说明它为什么符合 $H=\max$ 公式。
   \item 用“同编码、同快照、同计入范围”三件事，说明为什么不能把札记 09 的 45,771、10 的 44,695、12 的 44,360 直接相加或相减。
   \item 设 \(h(a,b)=\max(100-a,100-b)\)。证明 \(h(0,0)=h(1,0)=h(0,1)=100\)，但 \(h(1,1)=99\)。这个玩具例子对应 A/B 协同的哪一条结构？
-  \item 用 (8.4) 判断 \(A,B\) 合用是否严格降低高度，再用 (8.1) 算出降幅。只用布尔判据能确定降幅吗？为什么“只看谁当前最长”的贪心算法会失手？
+  \item 用 (8.4) 判断 \(A,B\) 合用是否严格降低高度，再用 (8.1) 算出降幅。只用布尔判据能确定降幅吗？为什么只保留单独有效的改写会失手？
 \end{enumerate}
 \end{exercisebox}
+
+\clearpage
+\subsection*{自检参考解答}
+\phantomsection\label{sec:answers}
+\addcontentsline{toc}{subsection}{自检参考解答}
+\noindent\hyperref[sec:practice]{返回题目}\quad
+下面按题号列出关键推理。先核对结论，再检查自己在哪一步用到了假设。
+\begin{enumerate}[label=\textcolor{deepblue}{\bfseries\arabic*.},leftmargin=2em,itemsep=0.35em]
+  \item 略去类型码，甲的栈依次为 \([q]\)、\([q,p]\)、\([q,p,q]\)、\([q,p\to q]\)、\([q\to(p\to q)]\)。乙得到 \(p\to(q\to p)\)。四行真值都相同，但最后一步目标检查只接受甲。
+  \item 两代换式不得共享变量，且每个跨集变量对都须有活跃的互异声明。若左边只含变量 \(x\)，右边的公式连受约束的 \(x\) 也不得出现。
+  \item 原高度 \(\max(12,15,14)=15\)。改后为 \(\max(12,13,14)=14\)，第二支接替第一支。
+  \item 三次推广后高度为 23，再分离得到 \(\max(10,23)+1=24\)。只给 \(\mathcal G\) 的高度，还须知道从它构造 \(T(Q)\) 的依赖高度。
+  \item \(H=S_3\)。选顶点，\(K\) 为固定该点的二阶子群。选定向，\(K=A_3\)。两者都严格小于 \(H\)，没有一个候选被整个稳定子固定。
+  \item 忘掉顺序后，三次轮换不改变接口，却移动有序见证。保留有序的不同参数后，两个稳定子都只剩恒等元。
+  \item 每次净收益的增量为 \(d-m\)，依次为 \(-1,0,1\)。即使轨道大小相同，留下的共享结点、调用参数、引理声明和编码也会改变最终字节数。
+  \item 全关时为 \(44\,675\)，全开时为 \(44\,360\)。零系数开关不改变这个高度，证明文本仍可能改变。仅从该式无法推断字节增减。
+  \item 两支高度取 90 和 100，公共后缀为 3。把 90 降为 10，根高度仍为 103。
+  \item 三个数是相应阶段测得的高度，不能把高度相加当收益。相减需先核对同一目标、起始快照及改动范围。比较字节时还要统一编码和引理成本。只有同一变更链上相邻的差才可逐段相加。
+  \item 有一个开关为 0 时，至少一支为 100。两者都为 1 时，两支才都为 99。这里模拟两支并列决定最大值。
+  \item (8.4) 要求两支同时下降，只给真假。(8.1) 则给 \(9+\max(44\,656,44\,616)=44\,665\)，比基线少 10。若单独测试就淘汰两处改写，将漏掉这一组合。
+\end{enumerate}
+
 
 \section{材料来源与版本说明}
 
