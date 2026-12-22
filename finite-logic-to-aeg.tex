@@ -25,7 +25,7 @@
 \setcounter{secnumdepth}{3}
 
 % ===== 定理环境 =====
-\theoremstyle{plain}
+\theoremstyle{definition}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命题}
 \newtheorem{lemma}[theorem]{引理}
@@ -45,19 +45,19 @@
 \definecolor{deepgold}{RGB}{132,96,25}
 
 \newtcolorbox{keybox}[1][要点]{enhanced,breakable,colback=blue!2!white,
-  colframe=deepblue,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepblue,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 \newtcolorbox{cautionbox}[1][易混点]{enhanced,breakable,colback=red!2!white,
-  colframe=deepred,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepred,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 \newtcolorbox{examplebox}[1][例]{enhanced,breakable,colback=teal!2!white,
-  colframe=deepteal,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepteal,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 \newtcolorbox{quotebox}[1][摘要]{enhanced,breakable,colback=black!1!white,
-  colframe=black!35,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepblue,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.5pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 \newtcolorbox{exercisebox}[1][自检]{enhanced,breakable,colback=orange!2!white,
-  colframe=deepgold,title={<#1>},fonttitle=\bfseries,arc=1.5mm,
+  colframe=deepgold,title={#1},fonttitle=\bfseries,arc=1.5mm,
   boxrule=0.6pt,left=1.2mm,right=1.2mm,top=0.6mm,bottom=0.6mm}
 
 % ===== 记号 =====
@@ -79,26 +79,38 @@
 \newcommand{\toapprox}{\rightsquigarrow}
 \newcommand{\ind}{\mathbf 1}
 
-\title{\bfseries 真假、路径与曲面\\[0.4em]
+\title{{\small\color{deepblue}\bfseries 证明的几何\enspace\textperiodcentered\enspace 真假、路径与宽度\qquad 卷一}\\[0.9em]
+  \bfseries 真假、路径与曲面\\[0.4em]
   \Large 有限逻辑几何与算术表达式几何的教学导引}
 \author{据苑明理的论文与研究札记整理\\[0.25em]
   \small 教学整理稿}
 \date{2026 年 12 月}
 
+\hypersetup{filecolor=deepteal}
 \begin{document}
-
 \maketitle
 \thispagestyle{empty}
 
-\begin{quotebox}[阅读前先看]
-本稿是一份\textbf{教学性综合}，不是任何一篇原文的替代品。它把两条此前的线索放到同一张地图上：一条从有限真值表出发，问距离与区间能恢复多少逻辑；另一条从算术表达式几何（AEG）出发，把表达式、证明和曲面路径放在一起。中间的两座桥是上半平面上的赋值
-\[
-a(\tau)=-\frac{\Re\tau}{\Im\tau}
-\]
-和由真值计数得到的 Eisenstein 整数 \(h+k\eta\)。
+\begin{quotebox}[从五个世界开始]
+设有五个等可能的世界 \(a,b,c,d,e\)。命题 \(P\) 在 \(c,e\) 为真，\(Q\) 在 \(b,e\) 为真。试着回答两个问题。
 
-本稿尽量区分\textbf{已证明的结论}、\textbf{有限验证的例}与\textbf{尚属结构性提议或开放问题的图景}。初次阅读可走“基础路线”：第 1--4 节、第 8--9 节、第 12 节；第二遍再补第 5--7 节与第 10--11 节。
+\begin{enumerate}[leftmargin=1.6em]
+  \item 如果有人断言“只要 \(P\) 成立，\(Q\) 就成立”，你会请他看哪一个世界？
+  \item 如果擦掉世界的名字，只留下 \(P,Q\) 各自为真的概率和两者不同的概率，还能知道他的断言错了多少吗？
+\end{enumerate}
+到\hyperref[sec:truth]{第 1 节}把五行表写下来。以后遇到距离、插值、决策树与周期格，先看它们各自还认不认得刚才那个世界。
 \end{quotebox}
+
+\medskip
+\noindent\textbf{第一次读}\quad
+\hyperref[sec:truth]{§§1--4 距离与两条路}\enspace
+\(\longrightarrow\)\enspace\hyperref[sec:obs]{§7 两问能读出什么}\enspace
+\(\longrightarrow\)\enspace\hyperref[sec:practice]{练习 1--4}。
+
+\medskip
+\noindent\textbf{继续读}\quad
+想看反例如何少走五步，转到\hyperref[sec:grid]{§9}。
+想研究如何一致地选见证，从\hyperref[sec:quant]{§6}接到\href{proof-width.pdf}{卷三}。
 
 \newpage
 \pagestyle{plain}
@@ -120,32 +132,24 @@ a(\tau)=-\frac{\Re\tau}{\Im\tau}
   \item 同一个历史在证明的各个切割处，最少要记住多少状态，才能保留选答、重放策略或执行一棵证明树？
 \end{enumerate}
 
-前两个问题给出有限逻辑几何的主干：距离、介于、中位数、插值区间和双曲面积。第三个问题引出对称群、轨道判据与见证的等变选择。第四个问题则把上半平面上的 AEG 赋值、Hecke 群 \(\Gamma_4\)、Eisenstein 格与 Goldberg 网格接在一起。第五个问题来自更新的一层：把证明看成带 split/choice 的分层策略树，研究每个切割处的状态宽度、局部等变选择与策略重放；这是配套卷三的主题，也是本卷 §6--7 的自然延伸。
+\subsection*{怎样核对结论}
 
-\subsection*{阅读约定}
+距离、插值与观察只需集合运算和初等概率。面积推导用到二重积分。轨道与截面需要群作用的基本概念。读到曲面覆盖时，可以先把“绕一圈以后，三个方向的名字怎样变换”算清楚，再读亏格计算。
 
-\begin{itemize}[leftmargin=1.6em,itemsep=0.15em]
-  \item 标为\textbf{定理、命题、引理、推论}的内容，来自所引论文或札记，并在此给出足够理解的证明或证明梗概；个别地方只陈述结论并注明出处。
-  \item 标为\textbf{例}的内容是具体的有限演算或一个已实现的小实验，不用来冒充一般定理。
-  \item \textbf{要点}框是同一段话的压缩版本；\textbf{易混点}框专门标出初学者最容易合并且实际不同的两件事。
-  \item 第 \ref{sec:bigpicture} 节的“大图景”是\textbf{当前材料能够支撑的结构性提议}：它由已证局部定理和多个有限实验驱动，不等同于一个已经证明的范畴等价或万有理论。
+\begin{itemize}[leftmargin=1.6em]
+  \item 定理、命题与引理给出条件。若只写证明梗概，可按材料来源回查原文。
+  \item 有限例子可用来试验猜想。把五行表换成六行时，先指出哪一步用到了具体数字。
+  \item 第 \ref{sec:bigpicture} 节列出已证联系及开放问题。两个模型使用相同的记号，仍需另证它们之间的映射保持哪些结构。
 \end{itemize}
 
-\noindent
-材料上，第一篇有限逻辑的论文偏向\textbf{真值语义与模型论}，第二篇把大量计算推进到 Eisenstein 商与 Goldberg 球面；“札记 01--08、II”继续走向局部检验、见证输送、证明周期、合法提升与文件代价；Cayley 论文与笔记 017--020 则给出 AEG 侧的双曲模型、\(\Gamma_4\)、赋值和整数 Lorentz 格。本稿只采用能与这条主线相互校准的部分，并显式保留范围声明。
-
-\bigskip
-
-\noindent\textbf{一条最短路线。}
-如果只想先抓住“几何化”的直觉，可依次读：
-第 1 节（距离）\(\to\) 第 2 节（介于）\(\to\) 第 4 节（同一答案的两条路）\(\to\) 第 8--9 节（Cayley 与 Eisenstein）\(\to\) 第 12 节（融合图景）。
-若你是逻辑或模型论背景，第 5--7 节会告诉你“输送”和“量词”的精确版本；若你是几何或拓扑背景，第 10--11 节给出 Goldberg 三重覆盖和边界群作用。
+\noindent\textbf{选读路线。}
+\hyperref[sec:area]{§4} 中的真值比例在 §8 变成上半平面上的读数。沿这条线读到\hyperref[sec:grid]{§9}，可以把真值计数和 Eisenstein 格接起来。沿\hyperref[sec:lift]{§§10--11} 继续，可看标架怎样沿路径移动，哪里仍需逐式核验。
 
 \medskip
 \noindent\textbf{配套卷二。}
 上述理论怎样落到真实的证明库、怎样按 Metamath 的规则核验、以及每一步到底省了多少，见配套卷二
 \href{metamath-and-practice.pdf}{\emph{从证明路径到证明库：Metamath 导引与算术表达式几何的五个务实案例}}。
-它包含一个精简的 Metamath 导引，以及札记 09--13 的五个案例：轨道与共享见证、顺序与临界路径、统一量词输送、供 383 条定理共用的一份条件证明，以及两处改写“单用无效、合用生效”的严格协同。
+它包含一个精简的 Metamath 导引，以及札记 09--13 的五个案例：轨道与共享见证、顺序与临界路径、统一量词输送、在 383 条证明中复用的参数化引理，以及两处改写“单用无效、合用生效”的严格协同。
 
 \medskip
 \noindent\textbf{配套卷三。}
@@ -163,7 +167,7 @@ a(\tau)=-\frac{\Re\tau}{\Im\tau}
 
 \part{有限逻辑的几何}
 
-\section{世界、命题与距离}
+\section{世界、命题与距离}\label{sec:truth}
 
 \subsection{加权真值立方体}
 
@@ -214,7 +218,7 @@ d(A,B)=\mu(A\mathbin{\triangle} B),\qquad h(A)=\mu(A)=d(\varnothing,A),
 
 \subsection{一个贯穿全稿的五世界例子}
 
-后面反复用一个最小而信息丰富的例子：五个等权世界，三列真值 \(P,Q,R\) 如下。每列恰有两个真值。
+后面反复使用表 \ref{tab:fiveworlds}。三列真值 \(P,Q,R\) 各有两个 1。先找 \(P,Q\) 不同的两行，再圈出 \(P=1,Q=0\) 的那一行。
 
 \begin{table}[htbp]
 \centering
@@ -400,7 +404,7 @@ P\to Q=\neg P\vee Q=\{a,b,d,e\}=\Omega\setminus\{c\}.
 \end{itemize}
 要回答这些问题，必须从“命题点”进入“表达式/推导路径”。在进入之前，先看第一个把路径量化的例子：同一个插值答案的两种构造次序。
 
-\section{插值：同一个答案的两条构造路径}
+\section{插值：同一个答案的两条构造路径}\label{sec:area}
 
 \subsection{公共语言与插值区间}
 
@@ -451,7 +455,7 @@ I=[T,\neg F]=\{T\cup X:X\subseteq U\}. \tag{4.2}
 \[
 T=\{e\},\qquad F=\{a\},\qquad U=\{b,c,d\}.
 \]
-所有插值式恰有 \(2^{3}=8\) 个：\(T\cup X\)，\(X\subseteq U\)。其中 \(P=\{c,e\}\)、\(Q=\{b,e\}\)、\(R=\{d,e\}\) 都是插值式。它们对应 Table \ref{tab:fiveworlds} 中的三列；这也是“中间命题”不只一两个，而是整整一个区间的直接例子。
+所有插值式恰有 \(2^{3}=8\) 个：\(T\cup X\)，\(X\subseteq U\)。其中 \(P=\{c,e\}\)、\(Q=\{b,e\}\)、\(R=\{d,e\}\) 都是插值式。它们对应 表 \ref{tab:fiveworlds} 中的三列；这也是“中间命题”不只一两个，而是整整一个区间的直接例子。
 \end{examplebox}
 
 \subsection{同一个答案的两种表达式}
@@ -468,6 +472,27 @@ I_2=T\vee(\neg F\wedge X) \tag{4.4}
   \item 右边先暴露 \(\neg F\wedge X\)，然后才与 \(T\) 析取：先\textbf{添必假块}，再\textbf{添必真块}。
 \end{itemize}
 两条路都从自由块上的 \(X\) 出发，终点都取真于 \(T\cup X\)。中间的观察范围不同，分别是 \(U\cup T\) 和 \(U\cup F\)。即使在全空间中两个集合恰巧相等，计算中间比例时仍须指明分母。
+
+\begin{examplebox}[先画出两条路，再比较增长量]
+取 \(P=\{c,e\}\)。先只看 \(U=\{b,c,d\}\)，这时 \(P\) 只在 \(c\) 为真。每个分数的分子数真世界，分母数已看见的世界。
+\begin{center}
+\begin{tikzpicture}[font=\small,pt/.style={rounded corners=3pt,draw=deepblue,fill=white,minimum width=2.4cm,minimum height=8mm},go/.style={-{Stealth[length=2mm]},thick}]
+\node[pt] (s) at (0,0) {\(U\quad 1/3\)};
+\node[pt,draw=deepteal] (t) at (5,1.15) {\(U\cup T\quad 2/4\)};
+\node[pt,draw=deepgold] (f) at (5,-1.15) {\(U\cup F\quad 1/4\)};
+\node[pt] (e) at (10,0) {\(\Omega\quad 2/5\)};
+\draw[go,deepteal] (s) -- node[above,sloped]{添 \(e\)} (t);
+\draw[go,deepgold] (s) -- node[below,sloped]{添 \(a\)} (f);
+\draw[go,deepgold] (t) -- node[above,sloped]{添 \(a\)} (e);
+\draw[go,deepteal] (f) -- node[below,sloped]{添 \(e\)} (e);
+\end{tikzpicture}
+\end{center}
+只看添 \(e\) 的那一步。上路的世界总数从 3 变到 4，下路从 4 变到 5。两次增长倍率取对数，相差
+\[
+ \log(4/3)-\log(5/4)=\log(16/15).
+\]
+先记住这个数。下面把它从面积积分中再算一次。
+\end{examplebox}
 
 \subsection{条件真值比例与仿射变换}
 
@@ -569,7 +594,11 @@ g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
 \[
 \text{credit}=-\log q.
 \]
-沿一条路径把所有 credit 相加，得到 \(\log((u+t+f)/u)\)，只依赖端点；但“析取得到的那一份 credit”与“合取得到的那一份 credit”在交换次序时不同。它们之差正好是面积 \ref{thm:area}。这就是一篇论文中图 2--3 的核心读法：\textbf{面积不是普通的概率，不是熵，而是两种运算次序对“对数增长贡献”的差额。}
+沿整条路求和，各步的增长倍率相乘，得到 \(\log((u+t+f)/u)\)，与次序无关。若只看添必真块这一步，先添和后添的贡献之差为
+\[
+ \log\frac{u+t}{u}-\log\frac{u+t+f}{u+f}=\mathcal A .
+\]
+这就是定理 \ref{thm:area} 中的双曲面积。必假块的贡献恰好向反方向改变了同样多。
 
 \begin{keybox}[两条路，三个对象]
 \[
@@ -689,7 +718,7 @@ I=\Diamond_G A\ \cup\ \bigcup\mathcal O,
 \end{remark}
 
 
-\section{量词：柱集、伴随与见证的一致性}
+\section{量词：柱集、伴随与见证的一致性}\label{sec:quant}
 
 有限集合上的 \(\exists,\forall\) 本来只是有限析取和合取，似乎没有新东西。但有两点使它成为几何化的关键：
 
@@ -835,7 +864,7 @@ B_k=\sum_{[r]}\sum_{[H]}[\Gamma:H].
 \end{keybox}
 
 
-\section{观察：决策树、共同可观察性与一个环}
+\section{观察：决策树、共同可观察性与一个环}\label{sec:obs}
 
 \label{sec:observation}
 前几节把命题当作真值函数，把插值当作中间命题。现在问一个更接近“认识过程”的问题：一个观察者实际能\textbf{共同得到}哪些答案？这会把“区间”变成“单形”。这一节不只是趣味的收尾：与卷三的 witness tower 和 proof width 相连，它是“观察／策略／状态宽度”这一条主线的入口。
@@ -871,7 +900,25 @@ T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
 是第四个插值答案：只要读出 \(P,Q\) 就能同时得到 \(T_0\)，另外两对也一样。于是 \(P,Q,T_0\) 三点可由同一棵两问树得到，\(Q,R,T_0\) 及 \(R,P,T_0\) 也是。三个小三角形填满了原来那个大环——尽管没有任何一棵两问树能同时给出 \(P,Q,R\) 三者。
 \end{examplebox}
 
-这说明“一个环在复形里是否被填掉”取决于我们是否把\textbf{其他可由同一观察得到的答案}也算进来。若只画三个人读到的三个答案，看不到这张面；补上第四列后，大环被三个小三角面填掉，虽然大三角面本身仍不属于 \(K_2\)。这一观察会把证明几何中的“环”与“填面”引入下一部分：在 Goldberg 网格上，闭路可以被额外的路径、额外的中间公式或额外的提问填掉。
+\begin{center}
+\begin{tikzpicture}[font=\small,dot/.style={circle,draw=deepblue,fill=white,minimum size=6.5mm,inner sep=1pt}]
+\foreach \d/\k in {0/1,6.9/2}{
+\begin{scope}[xshift=\d cm]
+\coordinate (p) at (0,0);\coordinate (q) at (3.8,0);\coordinate (r) at (1.9,2.35);
+\ifnum\k=2
+\fill[deepteal!11] (p)--(q)--(r)--cycle;
+\coordinate (t) at (1.9,.8);
+\draw[thick,deepteal] (p)--(t)--(q) (t)--(r);
+\node[dot,draw=deepteal] at (t) {\(T_0\)};
+\fi
+\draw[thick,deepblue] (p)--(q)--(r)--cycle;
+\node[dot] at (p) {\(P\)};\node[dot] at (q) {\(Q\)};\node[dot] at (r) {\(R\)};
+\end{scope}}
+\node at (1.9,-.8) {只保留三列，得到一个环};
+\node at (8.8,-.8) {加入 \(T_0\)，得到三个小面};
+\end{tikzpicture}
+\end{center}
+在右图中选一个小面，例如 \(P,Q,T_0\)。问 \(P,Q\) 两次即可把这三列同时写在叶上。右图把环填满了，外面的三个顶点仍然不能由同一棵两问树读出。这两句话可以同时为真。
 
 
 
@@ -982,7 +1029,7 @@ Cayley 论文还给了两个展示“局部数值不能决定历史”的定理�
 \end{remark}
 
 
-\section{Eisenstein 整数：真值计数的算术}
+\section{Eisenstein 整数：真值计数的算术}\label{sec:grid}
 
 \subsection{从两列真值到一个 Eisenstein 整数}
 
@@ -1106,7 +1153,41 @@ A\models B
 \[
 \frac{d(P,Q)}2=\frac5{25}=\frac15=e(P,Q).
 \]
-这就是“反例成为捷径”的精确读法：\textbf{一个世界反驳蕴含，等价于它的标记格在周期网格上可以少走几步。}
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\begin{tikzpicture}[x=.83cm,y=.83cm,font=\small,
+ worldmark/.style={circle,inner sep=1pt,minimum size=5.2mm,fill=deepblue,text=white}]
+\foreach \d/\k in {0/1,8.6/2}{
+\begin{scope}[shift={(\d,0)}]
+\fill[deepteal!10] (0,0) rectangle (5,5);
+\fill[deepred!14] (3,2) rectangle (5,5);
+\foreach \i in {0,...,5}{\draw[thin,black!35] (0,\i)--(5,\i) (\i,0)--(\i,5);}
+\draw[thick,deepred] (3,5)--(3,2)--(5,2);
+\foreach \i/\w in {0/a,1/b,2/d,3/c,4/e}{
+ \node at (\i+.5,-.38) {\(\w\)};
+ \node[font=\scriptsize,black!65] at (\i+.5,5.32) {\i};
+ \node[font=\scriptsize,black!65] at (5.32,\i+.5) {\i};}
+\ifnum\k=1
+\foreach \j/\w in {0/b,1/e,2/a,3/c,4/d}{\node at (-.4,\j+.5) {\(\w\)};}
+\foreach \i/\j/\w in {0/2/a,1/0/b,2/4/d,4/1/e}{\node[worldmark] at (\i+.5,\j+.5) {\(\w\)};}
+\node[worldmark,fill=deepred] (bad) at (3.5,3.5) {\(c\)};
+\draw[very thick,deepred,-{Stealth[length=2mm]}] (bad)--(.5,1.5);
+\draw[deepred,thick] (.5,1.5) circle[radius=2.1mm];
+\node at (2.5,-1.03) {\(P\to Q\)\quad 1 个反例};
+\else
+\foreach \j/\w in {0/c,1/e,2/a,3/b,4/d}{\node at (-.4,\j+.5) {\(\w\)};}
+\foreach \i/\j/\w in {0/2/a,1/3/b,2/4/d,3/0/c,4/1/e}{\node[worldmark] at (\i+.5,\j+.5) {\(\w\)};}
+\node at (2.5,-1.03) {\(P\to P\)\quad 0 个反例};
+\fi
+\end{scope}}
+\end{tikzpicture}
+
+\small\raggedright
+横轴按前件假在前排列，纵轴按后件真在下排列。每格检验一对世界，实心圆标出同一世界。两图各有 19 个成立格和右上角 6 个失败格。只有左图的 \(c\) 落入失败区。箭头表示换同余代表 \((3,3)-(3,2)=(0,1)\)。空圈不是新增的世界。
+\end{minipage}
+\end{center}
+\noindent\textbf{试遮住所有实心圆。}只看 L 形轮廓，还能判断哪一幅图有反例吗？两幅图的范数都是 19。要判断原来的蕴含，还需知道两轴上哪些位置属于同一世界。
 
 \subsection{Goldberg 细分}
 
@@ -1143,7 +1224,7 @@ Eisenstein 范数不是单射：例如 \((h,k)=(6,5)\) 与 \((9,1)\) 都给出 \
 \end{keybox}
 
 
-\section{三方向、三重覆盖与证明输送}
+\section{三方向、三重覆盖与证明输送}\label{sec:lift}
 
 \subsection{三个方向从哪里来}
 
@@ -1223,7 +1304,13 @@ K_t(x,y)\neq\varnothing
 \iff
 \text{颜色词 }t\text{ 能解析为 }W(x)\leftrightarrow W(y)\text{ 的合法标注证明}. \tag{10.4}
 \]
-系数还计数不同的合法标注，故可作精确的证明计数与反推。这里是“证明输送”的硬核：路径操作的对象是关系/见证，而不是第 5 节的真值函数。
+系数还计数不同的合法标注。第 5 节的算子输送真值，这里要追踪每一步的见证。
+
+\begin{examplebox}[把一次合并放在栈上看]
+只看 \(J\) 的传递分支。给两个叶子分别提供 \(A\leftrightarrow B\) 和 \(B\leftrightarrow C\) 的已证见证。依次压入两张表再合并，栈高为 \(1,2,1\)。合并时两表通过中项 \(B\) 相接，留下 \(A\leftrightarrow C\)。
+
+若第二张表只提供 \((B\wedge B)\leftrightarrow C\)，高度依然是 \(1,2,1\)，却少了一份把 \(B\) 接到 \(B\wedge B\) 的见证。到\href{metamath-and-practice.pdf}{卷二 §3.2}，可对照 \texttt{bitri} 的匹配条件。本例只演示关系复合，叶子的可用性由输入给定。
+\end{examplebox}
 
 \begin{cautionbox}[三条不能跳过的界线]
 \begin{enumerate}[leftmargin=1.4em]
@@ -1638,7 +1725,8 @@ Goldberg 细分 & 把正二十面体三角面经 \(\alpha^{-1}\Lambda_E\) 细分
 本稿未把下面这些项目列为已证定理：把所有有限公式都编码为证明路径；把 \(T,X,K\) 或字节数化简为某个几何不变量；把 Goldberg 的方向覆盖与 \(\Gamma_4\) 的实双曲平面视为同一空间；把零权极限删掉而不影响逻辑；把量词连续性的有限条件推广到任意无限理论。它们是需要单独论证的结构性提议或开放问题。
 \end{cautionbox}
 
-\section{自检练习}
+\section{自检练习}\label{sec:practice}
+\noindent 做完一组后，可到第 \pageref{sec:answers} 页的\hyperref[sec:answers]{参考解答}核对。
 
 \begin{exercisebox}[先自己想，再回看对应章节]
 \begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
@@ -1657,6 +1745,28 @@ Goldberg 细分 & 把正二十面体三角面经 \(\alpha^{-1}\Lambda_E\) 细分
   \item 第 10 节中，为什么同一组 \(T,X,K\) 不能确定一份给定证明的压缩字节数？两份证明的比较能否直接确定所有证明中的最小字节数？
 \end{enumerate}
 \end{exercisebox}
+
+\clearpage
+\subsection*{自检参考解答}
+\phantomsection\label{sec:answers}
+\addcontentsline{toc}{subsection}{自检参考解答}
+\noindent\hyperref[sec:practice]{返回题目}\quad
+下面按题号列出关键推理。先核对结论，再检查自己在哪一步用到了假设。
+\begin{enumerate}[label=\textcolor{deepblue}{\bfseries\arabic*.},leftmargin=2em,itemsep=0.35em]
+  \item \(h(A)=2/3,\ d(A,B)=2/3,\ e(A,B)=1/3\)。对称差里有 1 和 3，只有 1 属于 \(A\setminus B\)。
+  \item 同时翻转 \(D\) 中的位不改变两个点相异的坐标。原来 \(\varnothing\subseteq D\)，翻转后却成了 \(D\subseteq\varnothing\)。标出 \(\bot\) 即可用 \(A\in[\bot,B]\) 恢复蕴含。
+  \item 逐坐标选三者的多数值。任意两个相同的位强制区间中的点取该值，另两对若不同就不再加约束。故多数值逐位存在且唯一。
+  \item 分别把 \(\varnothing,\{b\},\{c\},\{d\},\{b,c\},\{b,d\},\{c,d\},\{b,c,d\}\) 与 \(\{e\}\) 取并。第二、三、四个答案依次是 \(Q,P,R\)。
+  \item \(U=\varnothing\) 时 \(X=\varnothing\)，两式结果同为 \(T\)。两步运算的次序仍有区别，起始比例却成了 \(0/0\)，所以不能用 (4.9)。若保持 \(t,f>0\) 固定而令 \(u\) 从正侧趋零，面积趋于无穷。
+  \item \(\exists_Y V\subseteq C\iff V\subseteq p^*C\)，\(C\subseteq\forall_Y V\iff p^*C\subseteq V\)。分别让 \(C\) 遍历所有满足条件的集合，便读出最小与最大柱集。
+  \item 三循环固定两种定向，反射各固定一个顶点，二者没有共同固定的候选。单点底空间的稳定子是全群，故纤维没有可用的不动点。
+  \item 失败对有 \((n-h)(n-k)\) 个。若 \(n=h+k\)，这个数等于 \(hk\)，故成功数是 \(n^2-hk=N\)。例如 \(n=4,h=k=1\) 时成功数为 7，范数为 3。
+  \item \(c\) 在两个轴上都排第 4，坐标从 0 算故为 \((3,3)\)。减去 \((3,2)\) 后只走一步，节省五步。一个反例占五个标记的 \(1/5\)，也等于 \(5/25\)。
+  \item 按一个绕行方向记为 \(E\mapsto L\mapsto J\mapsto E\)。方向置换的阶是 3。走两圈还没有复原，走三圈才复原。
+  \item 沿同一颜色折返，旗标回到起点。两个 \(E\) 却留下两个栈项。还须满足整棵后序树的栈条件，并给出逐式匹配的见证。
+  \item 第 10 节两份证明同为 \((7,4,7)\)，却分别占 180 与 205 字节。已知较短的那份只给出最小字节数的上界，仍需证明下界才能声称最优。
+\end{enumerate}
+
 
 \noindent\small 苑明理已提交的论文以
 \href{https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb}{Hexagon 作者页}
