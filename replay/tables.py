@@ -56,14 +56,25 @@ def tables(root, note):
             for i in sorted({c["n"] for c in cases.values()})))
     if note == 12:
         q, bill, bounds = data("counts"), data("charging"), data("bounds")
-        assert len(q["uses"]) == 383 and sum(sum(u.values()) for u in q["uses"].values()) == 491
-        assert len(q["cost"]["global"]["helper"]) == 15
-        emit("7-callers", "caller helper calls", (
-            [t, label, n] for t, uses in q["uses"].items() for label, n in uses.items()))
-        emit("7-cost", "scope number gross_bytes helper_bytes net_bytes", (
-            [k, v["number"], v["gross"]["physical"], v["fee"]["physical"],
-             v["net_saved"]["physical"]] for k in ("three_branches", "five", "ancestor", "all")
-            for v in [bill["panels"][k]]))
+        sites = [(t, label, n) for t, uses in q["uses"].items() for label, n in uses.items()]
+        assert len(q["uses"]) == 383 and len(sites) == 401 and sum(r[2] for r in sites) == 491
+        rules = {r[1] for r in sites}
+        assert len(rules) == 9 and q["uses"]["constrelextdg2"] == {"g12t3": 3}
+        emit("7-callers", "caller helper calls", sites)
+
+        # A replacement rule, its premises and its own dependencies have different roles.
+        fees = q["cost"]["global"]["helper"]
+        panels = bill["panels"]
+        assert rules < set(fees) == set(panels["all"]["needed"]) and len(fees) == 15
+        assert set(panels["three_branches"]["needed"]) == {"g12t3", "g12g3", "g12m"}
+        rows = []
+        for k in ("three_branches", "five", "ancestor", "all"):
+            v = panels[k]
+            gross = v["gross"]["physical"]
+            fee = sum(fees[t]["physical"] for t in set(v["needed"]))
+            assert fee == v["fee"]["physical"] and gross - fee == v["net_saved"]["physical"]
+            rows.append([k, v["number"], gross, fee, gross - fee, " ".join(v["needed"])])
+        emit("7-cost", "scope number gross_bytes helper_bytes net_bytes needed", rows)
         assert q["cost"]["base"]["file_bytes"] - q["cost"]["global"]["file_bytes"] == 6074
         assert bill["milestones"]["physical"]["first"] == 155
         emit("7-coefficients", "label drop", zip(bounds["variables"], bounds["gains"], strict=True))
