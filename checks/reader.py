@@ -34,16 +34,52 @@ def destinations(doc):
         yield links
 
 
+def chinese_text(book, pages, samples):
+    """Ensure the CJK text is searchable even without Poppler's fallback CMaps."""
+    fonts = set()
+    for page in book.pages:
+        for ref in page["/Resources"]["/Font"].values():
+            font = ref.get_object()
+            if "Fandol" in font["/BaseFont"]:
+                fonts.add(ref.idnum)
+                assert "/ToUnicode" in font, font["/BaseFont"]
+    assert fonts
+    for sample in samples:
+        i = next(i for i, t in enumerate(pages) if sample in t)
+        assert sample in re.sub(r"\s+", "", book.pages[i].extract_text()), (i + 1, sample)
+    return len(fonts)
+
+
 def check():
     path = ROOT / "proof-geometry.pdf"
     pages = text_pages(path)
-    links = list(destinations(PdfReader(path)))
+    book = PdfReader(path)
+    assert "/PageLabels" in book.root_object
+    assert book.page_labels == [str(i) for i in range(1, len(pages)+1)]
+    samples = {
+        "一": ["从参数矩形到上半平面", "同一组五个候选", "四层融合图。四层依次为", "四个邻点"],
+        "二": ["两行中的", "多出的七条从哪里来", "展开总量相对降幅"],
+        "三": ["同一座见证塔", "从乘积到交集", "三卷双轴地图", "决定能忘掉什么的"],
+    }
+    matched = chinese_text(book, pages, ["证明的几何", "四小时研讨班", *sum(samples.values(), [])])
+    print(f"Chinese extraction: {matched} bound Fandol subsets with ToUnicode")
+    links = list(destinations(book))
     assert len(pages) == len(links)
     printed = [int(x) for x in re.findall(r"〔(\d+)〕", pages[0])]
     assert printed and printed == links[0], (printed, links[0])
     offset = 1
     for volume, name in zip("一二三", VOLUMES, strict=True):
         single = text_pages(ROOT / (name + ".pdf"))
+        separate = PdfReader(ROOT / (name + ".pdf"))
+        chinese_text(separate, single, samples[volume])
+        for edition in (single, pages[offset:offset + len(single)]):
+            if volume == "一":
+                assert any("12.2四层融合图从上往下看" in t and "四层融合图。四层依次为" in t
+                           for t in edition)
+                assert any("资源非单调性" in t and "同统计量而不同周期" in t for t in edition)
+            if volume == "二":
+                assert any("首次下降所需的极小改写集" in t and t.count("48,621") >= 3
+                           for t in edition)
         exercises, = (i for i, t in enumerate(single, 1) if "做完一组后" in t)
         answers, = (i for i, t in enumerate(single, 1) if "自检参考解答返回题目" in t)
         question, solution = offset + exercises, offset + answers

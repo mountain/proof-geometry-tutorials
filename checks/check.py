@@ -25,6 +25,12 @@ def geometry():
         between = (a & c) & ~b == 0 and b & ~(a | c) == 0
         assert (dist(a,b)+dist(b,c) == dist(a,c)) == between
         assert (mass(a)+dist(a,b)-mass(b))/2 == mass(a & ~b)
+    # Two boundary paths in figure 1. The skewed coordinates are (xi, y).
+    def image(p, r):
+        y = 3 + p + r
+        return -1 - p + F(y, 2), y
+    assert [image(p, r) for p, r in [(0, 0), (1, 0), (1, 1), (0, 1)]] == [
+        (F(1, 2), 3), (0, 4), (F(1, 2), 5), (1, 4)]
     for u,t,f in [(1,1,1),(3,1,1),(F(3,5),F(1,5),F(1,5))]:
         u,t,f=map(F,(u,t,f))
         ratio=(u+t)*(u+f)/(u*(u+t+f))
@@ -53,6 +59,25 @@ def repeated_reading():
         readings.append(-x/y)
         x, y = j(x + 1, y)
     assert (x, y) == start and readings == [-1, 3, 7, 3]
+
+    # Move the centre to zero; rotate the first neighbour onto the positive axis.
+    center = complex(-0.5, 0.5)
+    def disk(w):
+        return (w-center)/(w-center.conjugate())
+    phase = disk(complex(*start)) / abs(disk(complex(*start)))
+    ring = set()
+    w = complex(*start)
+    for i in range(4):
+        z = disk(w) / phase
+        assert abs(z - (-1j)**i/2**0.5) < 1e-12
+        for unit in (1, 1j, -1j):
+            # Three further neighbours after translating this vertex to the origin.
+            local = unit * z
+            child = (z + local) / (1 + z.conjugate()*local)
+            assert abs(z) < abs(child) < 1
+            ring.add((round(child.real, 6), round(child.imag, 6)))
+        w = -1/(2*(w+1))
+    assert len(ring) == 12 and (0.848528, 0.282843) in ring
 
     def point(i):
         a, b, c = (readings[(i+t) % 4] for t in range(3))
@@ -116,7 +141,7 @@ def witnesses():
     Bn=imp(Cn,R)
     B0=imp(P,R)
     assert imp(Bn,B0) and not imp(imp(Bn,R),B0)
-    print('Quantifier appendix: G true, extra implication false')
+    print('Quantifier appendix: Phi_tr true, extra implication false')
     # involutions and rotations of a triangle act on vertices and orientations
     fixed=[]
     for perm in permutations(range(3)):
@@ -211,6 +236,7 @@ def lattice_and_directions():
             return p if x == p-1 else -pow(x+1, -1, p) % p
 
         if p == 5:
+            assert [r(x) for x in (p, 0, 4, 1, 2, 3)] == [0, 4, p, 2, 3, 1]
             assert r(3) == 1 and {shift(3, 1), shift(3, -1), j(3)} == {2, 4}
             assert shift(shift(3, -1), -1) == 1
         assert all(r(x) == shift(j(shift(j(x), (p-1)//2)), -1) for x in points)
@@ -252,6 +278,12 @@ def second_reading():
         directions.append((-k % 2, (h + k) % 2))
     assert directions == [(1, 0), (0, 1), (1, 1), (1, 0)]
 
+    word = "ELJ"
+    for count, expected in enumerate(["LJE", "JEL", "ELJ"], 1):
+        word = word.translate(str.maketrans("ELJ", "LJE"))
+        assert word == expected
+        assert ((360 - 5*60) * count % 180 == 0) == (word == "ELJ")
+
     # III §§6–7. Exhaust all 2^4 choices of the middle even addend.
     A = range(4)
     costs, symmetric = [], []
@@ -290,11 +322,11 @@ def formula_checks():
             r"\log\frac{(u+t)(u+f)}{u(u+t+f)}", r"\log(16/15)", r"\log(4/3)",
             r"(i,j)\in D \iff i<h\ \text{或}\ j<k",
             r"e(A,B)=\frac{\#\{w:\delta_w>0\}}{n}",
-            r"UJ\eps &(3,7,3)&(3,-2,-2)", r"U^3J\eps &(3,-1,3)&(3,2,2)",
+            r"UJ_{\rm hyp}\eps &(3,7,3)&(3,-2,-2)", r"U^3J_{\rm hyp}\eps &(3,-1,3)&(3,2,2)",
             r"(2,-1),(-1,2)", r"R_E(3)=-1/4=1",
-            r"R_E=T^{-1}JT^{(p-1)/2}J"]),
+            r"R_E=T^{-1}J_pT^{(p-1)/2}J_p"]),
         ("metamath-and-practice", [
-            r"\mathcal G&=EB_n\to B_0", r"B_n&=C_n\to R",
+            r"\Phi_{\rm tr}&=EB_n\to B_0", r"B_n&=C_n\to R",
             r"H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5",
             r"5.62\%。这说明", "总工作量大幅减少",
             r"H_0&=44,675-M_0-50\ell-10ab(1-\ell)",
@@ -305,10 +337,10 @@ def formula_checks():
         ("proof-width", [
             r"(R_k)=(1,b,n,1,1)", r"(U_k)=(1,b,n,2,1)",
             r"b=\binom n2", r"C_{\mathrm{all}}=2+b+2n",
-            r"[P_m:F_k]=\prod_{i\le k}[H_i:H_i\cap F_i]",
+            r"[P^{\times}_m:F^{\times}_k]=\prod_{i\le k}[H_i:H_i\cap F^{\times}_i]",
             r"R_2^{\mathrm{world}}=p^2", r"\Delta_2=p", r"D_2=p",
             r"G_k^{\mathrm{conf}}", r"G_{k+1}^{\mathrm{conf}}", r"w_2=2,\ R_2=4",
-            r"\pi\circ s=\mathrm{id}"])]:
+            r"\pi\circ s=\mathrm{id}", r"O_k=D_k=E^{\rm aff}_k=W_k"])]:
         source = (BASE.parent / (name + ".tex")).read_text(encoding="utf-8")
         # In TeX, a bare % silently removes everything to the end of the line.
         for n, line in enumerate(source.splitlines(), 1):
@@ -318,6 +350,16 @@ def formula_checks():
             assert r"\mathsf D_" not in source
         for fragment in snippets:
             assert fragment in source, (name, fragment)
+
+    # Check the printed ledger, not the historic set.mm rewrites.
+    src = (BASE.parent / "metamath-and-practice.tex").read_text(encoding="utf-8")
+    rows = [line.split("&") for line in src.splitlines() if re.match(r"38[345](?:（.*?）)? &", line)]
+    assert [line[0][:3] for line in rows] == ["383", "384", "385"]
+    for _, *columns in rows:
+        x, y, z, total = [int(v.rstrip("\\").replace(",", "")) for v in columns]
+        assert x + y + z == total == 48614 + 2 + 3 + 2
+    assert 42557 + 6057 == 48614
+    print("Baseline counts: 48,614 + 2 + 3 + 2 = 48,621 in each of the three printed rows")
 
     assert round(100*(45771-43200)/45771, 2) == 5.62
     for u, v in product(range(-3, 4), repeat=2):
@@ -436,8 +478,7 @@ def profile_pair():
         print(f'C3: fixed option={star}, middle (R,B,U,E)={(R,R,R,E)}, cost={E+2}')
 
 
-def report_or_defer():
-    n,m=5,3
+def report_or_defer(n, m):
     profiles=[]
     for choices in product([False,True],repeat=n):
         # a ranges from 1 to n. If deferred, the last answer is b, otherwise 0.
@@ -445,8 +486,10 @@ def report_or_defer():
                for b in range(1,m+1)]
         profiles.append(tuple(len({frozenset(v[k:] for v in words if v[:k]==w[:k])
                                    for w in words}) for k in range(5)))
-    assert tuple(map(min,zip(*profiles)))==(1,1,1,1,1) and min(map(sum,profiles))==7
-    print('Report or defer (5,3): 32 policies, sum of separate minima 5, joint minimum 7')
+    assert profiles[0] == (1, n, 1, 1, 1) and profiles[-1] == (1, 1, 1, m, 1)
+    assert tuple(map(min, zip(*profiles))) == (1, 1, 1, 1, 1)
+    assert min(map(sum, profiles)) == 4 + min(n, m)
+    print(f'Report or defer ({n},{m}): {len(profiles)} policies, separate sum 5, joint minimum {min(map(sum, profiles))}')
 
 
 def paper_slip():
@@ -504,6 +547,7 @@ if __name__=='__main__':
     second_reading()
     subgroup_example()
     profile_pair()
-    report_or_defer()
+    report_or_defer(2, 3)
+    report_or_defer(5, 3)
     paper_slip()
     print('All example checks passed.')

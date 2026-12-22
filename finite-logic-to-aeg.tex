@@ -5,6 +5,10 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,longtable,array,tabularx}
 \usepackage{enumitem}
+\usepackage{float}
+\newcommand{\hereproof}{\textnormal{\small\color{deepteal}【本讲义内可证】}}
+\newcommand{\sketchproof}{\textnormal{\small\color{deepgold}【只给思路】}}
+\newcommand{\quotedproof}{\textnormal{\small\color{deepblue}【引用结果】}}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
@@ -117,7 +121,7 @@
 
 \newpage
 \pagestyle{plain}
-\tableofcontents
+{\linespread{1.10}\selectfont\tableofcontents}
 \newpage
 
 \section*{使用说明：这本讲义在讲什么}
@@ -192,7 +196,7 @@ d(A,B)=\mu(A\mathbin{\triangle} B),\qquad h(A)=\mu(A)=d(\varnothing,A),
 
 这里没有把“真”先验地当成一个顶点才定义距离：距离只数两个命题回答不同的世界之权重。\(\bot\) 是之后指定的原点；为了读回“蕴含的方向”，这个原点是必要的。
 
-\begin{proposition}[距离即加权 Hamming 距离]\label{prop:metric}
+\begin{proposition}[距离即加权 Hamming 距离\,\hereproof]\label{prop:metric}
 对任意 \(A,B,C\subseteq\Omega\)：
 \begin{enumerate}[label=(\roman*)]
   \item \(d\) 是 \(\mathcal P(\Omega)\) 上的度量；当且仅当 \(A=B\) 时 \(d(A,B)=0\)。
@@ -265,7 +269,7 @@ h(P)=h(Q)=\frac25,\qquad d(P,Q)=\mu(\{b,c\})=\frac25.
 \]
 由上一节的等号条件，立刻有下面的集合描述。
 
-\begin{lemma}[\texorpdfstring{有限情形下的区间}{有限情形下的区间}]\label{lem:interval}
+\begin{lemma}[\texorpdfstring{有限情形下的区间}{有限情形下的区间}\,\hereproof]\label{lem:interval}
 对 \(P,Q\subseteq\Omega\)，
 \[
 [P,Q]=\{R:P\cap Q\subseteq R\subseteq P\cup Q\}. \tag{2.1}
@@ -285,7 +289,7 @@ h(P)=h(Q)=\frac25,\qquad d(P,Q)=\mu(\{b,c\})=\frac25.
 e(A,B)=\frac12\bigl(h(A)+d(A,B)-h(B)\bigr). \tag{2.2}
 \]
 
-\begin{theorem}[误差即反例的权；蕴含的介于判据]\label{thm:entailment}
+\begin{theorem}[误差即反例的权；蕴含的介于判据\,\hereproof]\label{thm:entailment}
 对任意 \(A,B\subseteq\Omega\)，
 \[
 \boxed{\ e(A,B)=\mu(A\setminus B)\ }
@@ -352,7 +356,7 @@ m(A,B,C)=\{w:\text{在 }w\text{ 上 }A,B,C\text{ 至少两个为真}\}. \tag{3.1
 \]
 在每个坐标上，这就是布尔多数函数：它等于 1 当且仅当三个比特中至少两个是 1。
 
-\begin{lemma}[三区间的交]\label{lem:median}
+\begin{lemma}[三区间的交\,\hereproof]\label{lem:median}
 对任意 \(A,B,C\subseteq\Omega\)，
 \[
 [A,B]\cap[A,C]\cap[B,C]=\{m(A,B,C)\}.
@@ -363,7 +367,7 @@ m(A,B,C)=\{w:\text{在 }w\text{ 上 }A,B,C\text{ 至少两个为真}\}. \tag{3.1
 逐坐标验证。三个比特的多数值是唯一一个在任意两点之间取“中间”的比特：若三者不全相同，多数值等于出现两次的那个值，且是使三条区间条件同时成立的那个值。由于区间条件也是逐世界成立的，把所有坐标拼起来即得结论。
 \end{proof}
 
-\begin{theorem}[距离、原点生成全部布尔连接词]\label{thm:connectives}
+\begin{theorem}[距离、原点生成全部布尔连接词\,\hereproof]\label{thm:connectives}
 在 \(\{0,1\}^{\Omega}\) 上，给定 \(d\) 和 \(\bot\)，以下运算都由距离与区间唯一确定：
 \[
 \top=\neg\bot,\qquad
@@ -423,7 +427,7 @@ U=S\setminus(T\cup F). \tag{4.1}
 \]
 直观上，\(T\) 是“无论如何必须答真”的公共区域，\(F\) 是“无论如何必须答假”的公共区域，\(U\) 是真假都能相容的自由区域。
 
-\begin{lemma}\label{lem:TFdisjoint}
+\begin{lemma}[必真、必假与插值的夹逼\,\hereproof]\label{lem:TFdisjoint}
 在 \(A\models B\) 的假设下 \(T\cap F=\varnothing\)。并且对任意只谈公共变量 \(s\) 的命题 \(I\)，
 \[
 A\models I\models B
@@ -438,7 +442,7 @@ T\subseteq I\subseteq S\setminus F.
 若 \(s\in T\cap F\)，取 \(l\) 使 \(A(l,s)\) 成立，取 \(r\) 使 \(\neg B(s,r)\) 成立；这与 \(A\models B\) 矛盾。于是 \(T\cap F=\varnothing\)。若 \(I\) 满足夹逼，设 \(A(l,s)\) 成立，则 \(s\in T\subseteq I\)，故 \(A\models I\)。若 \(I(s)\) 成立而 \(B(s,r)\) 不成立，则 \(s\in F\)，与 \(I\subseteq S\setminus F\) 矛盾，故 \(I\models B\)。反方向由 \(A\models I\models B\) 和 \(T,F\) 的定义立即得到。
 \end{proof}
 
-\begin{theorem}[有限插值区间]\label{thm:interpolation}
+\begin{theorem}[有限插值区间\,\hereproof]\label{thm:interpolation}
 在有限世界、每个公共子集都可被公式表达的情形，所有插值式按等价取商后恰好是
 \[
 I=[T,\neg F]=\{T\cup X:X\subseteq U\}. \tag{4.2}
@@ -567,7 +571,47 @@ g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
 \]
 两条路的起点和终点相同。直角只在参数平面中。像的边方向为 \((-1/2,1)\) 和 \((1/2,1)\)，在上述度量下内积为 \(3/(4y^2)\)。
 
-\begin{theorem}[次序差的双曲面积]\label{thm:area}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,first/.style={deepteal,very thick,->},last/.style={deepgold,very thick,dashed,->}]
+\begin{scope}[x=3.1cm,y=3.1cm]
+\fill[teal!6] (0,0) rectangle (1,1);
+\draw[->] (-.14,0)--(1.32,0) node[below] {$p$};
+\draw[->] (0,-.11)--(0,1.24) node[left] {$r$};
+\foreach \t in {.25,.5,.75}{\draw[black!13] (0,\t)--(1,\t) (\t,0)--(\t,1);}
+\draw[first] (0,0)--(1,0); \draw[first] (1,0)--(1,1);
+\draw[last] (0,0)--(0,1); \draw[last] (0,1)--(1,1);
+\node[below left] at (0,0) {$0$};
+\node[below,deepteal] at (1,0) {先添 \(T\)};
+\node[left,deepgold] at (0,1) {先添 \(F\)};
+\node[above right] at (1,1) {$(1,1)$};
+\end{scope}
+\draw[->,deepblue,thick] (4.55,1.55)--node[above]{(4.8)}(6.1,1.55);
+\begin{scope}[shift={(8.9cm,-.05cm)},x=1.6cm,y=1.6cm]
+\draw[->] (-.85,-.28)--(2.05,-.28) node[right] {$\xi$};
+\draw[->] (-.85,-.28)--(-.85,2.37) node[above] {$y$};
+\foreach \y/\t in {0/3,1/4,2/5}{
+ \draw[densely dotted,black!55] (-.85,\y) node[left,black]{\(\t\)} -- (1.45,\y);}
+\foreach \x/\t in {0/0,.5/{1/2},1/1}{\draw (\x,-.24)--(\x,-.32) node[below]{\(\t\)};}
+\begin{scope}
+\clip (.5,0)--(0,1)--(.5,2)--(1,1)--cycle;
+\foreach \i in {0,...,11}{\pgfmathtruncatemacro{\tone}{round(40*9/(3+\i/6)^2)}
+\fill[teal!\tone] (0,\i/6) rectangle (1,{(\i+1)/6});}
+\end{scope}
+\draw[first] (.5,0)--(0,1); \draw[first] (0,1)--(.5,2);
+\draw[last] (.5,0)--(1,1); \draw[last] (1,1)--(.5,2);
+\fill[deepblue] (.5,0) circle(1.6pt) (.5,2) circle(1.6pt);
+\node[left,deepteal] at (0,1) {\(T\)};
+\node[right,deepgold] at (1,1) {\(F\)};
+\node[right] at (.65,2.08) {终点};
+\node[right] at (.65,.02) {起点};
+\end{scope}
+\end{tikzpicture}
+\caption{从参数矩形到上半平面。实线先添真，虚线先添假。右图只画 \(y\) 在 3 至 5 附近的区域，颜色越深，单位平面面积的权重越大。}\label{fig:two-paths}
+\end{figure}
+\noindent\textbf{遮住右图。}取 \(u=3,\ v_0=1/3,\ t=f=1\)。先添真，中途经过 \((0,4)\)。改为先添假呢？把 \((p,r)=(0,1)\) 代入，得到 \((1,4)\)。两路都从 \((1/2,3)\) 到 \((1/2,5)\)。同样大的一小格，在 \(y=3\) 处的权重是在 \(y=5\) 处的 \(25/9\) 倍。
+
+\begin{theorem}[次序差的双曲面积\,\hereproof]\label{thm:area}
 令 \(u=\mu(U)>0\)，\(t=\mu(T)\)，\(f=\mu(F)\)。矩形
 \[
 0\le p\le t,\qquad 0\le r\le f
@@ -659,7 +703,7 @@ F_{S,g}(U)(w)=
 \]
 解释十分清楚：\(S\) 是“有效集”；在它外面算子恒答真，在它里面它在输出点 \(w\) 读取输入点 \(g^{-1}w\)。因此 \(F_{S,g}\) 只依赖于\textbf{有效集 \(S\) 与部分双射 \(g^{-1}|_S\)}。它也说明为什么它不是一个普通平移：它是“恒真默认值 + 若干坐标的置换”。
 
-\begin{proposition}[输送的复合与序]\label{prop:transport-comp}
+\begin{proposition}[输送的复合与序\,\hereproof]\label{prop:transport-comp}
 对置换 \(g,h\) 和集合 \(S,T\subseteq X\)，有
 \[
 F_{S,g}\circ F_{T,h}=F_{S\cap gT,\,gh}, \tag{5.5}
@@ -710,7 +754,7 @@ F_{S,g}\subseteq F_{T,h}
 \]
 \(\Diamond_G A\) 是包含 \(A\) 的最小不变集；\(\Box_G B\) 是含于 \(B\) 的最大不变集。
 
-\begin{proposition}[对称下的插值]\label{prop:invariant-interpolation}
+\begin{proposition}[对称下的插值\,\hereproof]\label{prop:invariant-interpolation}
 存在 \(G\)-不变的插值式 \(I\) 满足 \(A\subseteq I\subseteq B\)，当且仅当
 \[
 \Diamond_G A\subseteq \Box_G B. \tag{5.8}
@@ -800,7 +844,7 @@ s(x)\in W_x,\qquad s(hx)=h\,s(x)\quad(h\in H).
 \]
 记 \(H_x=\{h\in H:hx=x\}\) 为稳定子，\(W_x^{H_x}\) 为它在纤维上的共同不动点集。
 
-\begin{theorem}[轨道--稳定子截面公式]\label{thm:orbit-section}
+\begin{theorem}[轨道--稳定子截面公式\,\hereproof]\label{thm:orbit-section}
 有自然双射
 \[
 \boxed{\displaystyle
@@ -834,13 +878,38 @@ s(hx)=h w_x.
 \begin{example}[五个候选的 \(S_3\) 障碍]
 取底空间为单点，纤维 \(W=V\sqcup O\)。其中 \(V=\{b,c,d\}\) 是三角形的顶点集，\(O=\{+,-\}\) 是两种循环定向。\(S_3\) 自然置换顶点，并按置换的奇偶性作用在定向上。
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,pt/.style={circle,draw=deepblue,fill=white,inner sep=2pt,minimum size=6mm},keep/.style={pt,fill=teal!12,draw=deepteal,very thick}]
+\foreach \i/\title in {0/{旋转 \((b\,c\,d)\)},1/{反射 \((c\,d)\)}}{
+ \begin{scope}[xshift=\i*7cm]
+ \node[deepblue] at (1.6,1.68) {\title};
+ \coordinate (B) at (0,1); \coordinate (C) at (-.96,-.66); \coordinate (D) at (.96,-.66);
+ \draw[black!25] (B)--(C)--(D)--cycle;
+ \node[pt] (c) at (C) {$c$}; \node[pt] (d) at (D) {$d$};
+ \ifnum\i=0
+   \node[pt] (b) at (B) {$b$};
+   \draw[->,deepblue,thick] (b)--(c); \draw[->,deepblue,thick] (c)--(d); \draw[->,deepblue,thick] (d)--(b);
+   \node[keep] at (2.45,0) {$+$};\node[keep] at (3.9,0) {$-$};
+ \else
+   \draw[dashed,deepgold] (0,1.28)--(0,-1.04);
+   \node[keep] at (B) {$b$};
+   \node[pt] (plus) at (2.45,0) {$+$};\node[pt] (minus) at (3.9,0) {$-$};
+   \draw[<->,deepblue,thick] (plus)--(minus);
+   \draw[<->,deepblue,thick] (d)--(c);
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{同一组五个候选。粗圈标不动点。找一个在左右两幅图里都不动的候选，能找到吗？}\label{fig:five}
+\end{figure}
 \begin{itemize}[leftmargin=1.5em]
   \item 非恒等旋转固定 \(O\) 中两个方向，但不固定 \(V\) 中顶点；
   \item 反射固定 \(V\) 中一个顶点，但不固定 \(O\) 中方向；
   \item 于是“每个 \(h\in S_3\) 都有某个 \(w\in W\) 被 \(h\) 固定”为真；
   \item 但“存在一个 \(w\in W\) 被所有 \(h\) 固定”为假，等变截面也不存在。
 \end{itemize}
-上述计算给出六个元素的不动点数 \(1,1,1,2,2,5\)（按大小排列）。进一步的分类结论是，五个候选构成这类“每个群元素都有不动点、全群没有共同不动点”的最小有限例子；去掉不忠实的核并重命名后，唯一可能就是 \(S_3\) 在 \(V\sqcup O\) 上的作用。一个更细的计数事实是：\(2V\sqcup O\) 与 \(S_3\sqcup 2\cdot\mathbf 1\) 的元素个数同为 8，每个元素的不动点数也相同，但整个群的不动点数分别为 0 和 2；只知道逐元素计数也挡不住这种歧义。
+上述计算给出六个元素的不动点数 \(1,1,1,2,2,5\)（按大小排列）。\quotedproof\quad 分类定理还说明，五个候选构成这类“每个群元素都有不动点、全群没有共同不动点”的最小有限例子；去掉不忠实的核并重命名后，唯一可能就是 \(S_3\) 在 \(V\sqcup O\) 上的作用。一个更细的计数事实是：\(2V\sqcup O\) 与 \(S_3\sqcup 2\cdot\mathbf 1\) 的元素个数同为 8，每个元素的不动点数也相同，但整个群的不动点数分别为 0 和 2；只知道逐元素计数也挡不住这种歧义。
 \end{example}
 
 \noindent\textbf{初读路线}\quad 带着这五个候选接读\href{proof-width.pdf#section.1}{卷三 §1}，想一想记忆为什么要保留稳定子。
@@ -991,7 +1060,7 @@ T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
 
 \medskip
 \noindent\textbf{\color{deepteal}§11\quad 一步能走到哪里？}\quad
-在模 5 的算术中从 \(z=3\) 出发。因为 \(4\cdot4\equiv1\)，所以 \(R_E(3)=-1/4=1\)。若只准用 \(T(z)=z+1\)、\(T^{-1}\) 和 \(J(z)=-1/(2z)\)，一步分别到 \(4,2,4\)，都到不了 1。再走一步试试：\(3\xrightarrow{T^{-1}}2\xrightarrow{T^{-1}}1\)。到达同一点，所需的步数可以不同。
+在模 5 的算术中从 \(z=3\) 出发。因为 \(4\cdot4\equiv1\)，所以 \(R_E(3)=-1/4=1\)。若只准用 \(T(z)=z+1\)、\(T^{-1}\) 和 \(J_5(z)=-1/(2z)\)，一步分别到 \(4,2,4\)，都到不了 1。再走一步试试：\(3\xrightarrow{T^{-1}}2\xrightarrow{T^{-1}}1\)。到达同一点，所需的步数可以不同。
 
 \bigskip
 \noindent\hyperref[guide:local]{查本段符号}\qquad
@@ -1012,8 +1081,8 @@ T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
 \midrule
 \multicolumn{2}{@{}l}{\hyperref[sec:cayley]{\textbf{§8 \quad 读数相同，怎样分清两个点？}}}\\
 \(\tau=x+iy,\ a(\tau)=-x/y\) & §4 的比例公式仍能用，但在整个上半平面上，读数可以超出 \([0,1]\)。\\
-\(J,T,\ \Gamma_4=\langle J,T\rangle\) & 用 \(J\) 做负倒数，用 \(T\) 平移 \(\sqrt2\)。把它们和逆变换接起来，就能在轨道上走动。\\
-\(U=JT,\ \eps=(-1+i)/\sqrt2\) & \(U\) 固定 \(\eps\)。从邻点 \(J\eps\) 出发，反复用 \(U\)，依次读到 \(-1,3,7,3\)。\\
+\(J_{\rm hyp},T,\ \Gamma_4=\langle J_{\rm hyp},T\rangle\) & 用 \(J_{\rm hyp}\) 做负倒数，用 \(T\) 平移 \(\sqrt2\)。把它们和逆变换接起来，就能在轨道上走动。\\
+\(U=J_{\rm hyp}T,\ \eps=(-1+i)/\sqrt2\) & \(U\) 固定 \(\eps\)。从邻点 \(J_{\rm hyp}\eps\) 出发，反复用 \(U\)，依次读到 \(-1,3,7,3\)。\\
 \(P(\tau),\ \calL\) & 连读三次，算出坐标 \((H,X,Y)\)。轨道上的点恰好给出双曲面 \(H^2-X^2-Y^2=1,\ H>0\) 上的全部整数点。\\
 \midrule
 \multicolumn{2}{@{}l}{\hyperref[sec:grid]{\textbf{§9 \quad 同样多的成立格，能认出同一个反例吗？}}}\\
@@ -1023,7 +1092,7 @@ T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
 \midrule
 \multicolumn{2}{@{}l}{\hyperref[sec:lift]{\textbf{§10 \quad 方向绕一圈能否复原？}}\quad
 \hyperref[sec:boundary-group]{\textbf{§11 \quad 换一套步子能走到哪儿？}}}\\
-\(E,L,J\) & 给三个方向选的名字。此处 \(J\) 是路径字母，与 §8 的负倒数分开读。检验一条证明还要查栈高和公式匹配。\\
+\(E,L,J\) & 给三个方向选的名字。沿颜色词走完，再查栈高和中间公式能否匹配。\\
 \(R_E(z)=-1/(z+1)\) & 让格点乘 \(\eta\)，看斜率 \(z=h/k\) 怎样变。\\
 \(PSL_2,\ PGL_2\) & 在有限射影直线上比较可达变换。生成的群相同，走到目标的最少步数仍可能不同。\\
 \bottomrule
@@ -1077,25 +1146,25 @@ v=-\frac{x}{y}=a(\tau),\qquad |\nabla a|^2_{g}=1+a^2.
 
 在 \(\mathbb H\) 上取 Möbius 变换
 \[
-J\tau=-\frac1\tau,\qquad T\tau=\tau+\sqrt2,\qquad
-\Gamma_4=\langle J,T\rangle. \tag{8.3}
+J_{\rm hyp}\tau=-\frac1\tau,\qquad T\tau=\tau+\sqrt2,\qquad
+\Gamma_4=\langle J_{\rm hyp},T\rangle. \tag{8.3}
 \]
 这是参数为 \(2\cos(\pi/4)=\sqrt2\) 的 Hecke 三角群，也就是 \(q=4\) 的 Hecke 群，orbifold 类型为 \((2,4,\infty)\)。它来自 \(\{\infty,4\}\) 铺砌（1-骨架是四正则树，对偶是 \(\{4,\infty\}\) 的理想四边形铺砌）：一个四边形面的“中心”被四阶旋转固定，群的生成元由一个二阶椭圆元素和一个抛物平移组成。令
 \[
-U=JT.
+U=J_{\rm hyp}T.
 \]
 则 \(U\) 是四阶椭圆元素，固定点恰为
 \[
 \eps=\frac{-1+i}{\sqrt2}.
 \]
-确实 \(a(\eps)=1\)，而四个相邻点 \(U^jJ\eps\)（按循环次序）给出读数
+确实 \(a(\eps)=1\)，而四个相邻点 \(U^jJ_{\rm hyp}\eps\)（按循环次序）给出读数
 \[
 -1,\quad 3,\quad 7,\quad 3. \tag{8.4}
 \]
 “3 为什么出现两次”后来成为整篇 Cayley 论文的起点：数值 \(a\) 在轨道 \(V=\Gamma_4\eps\) 上不是单射。
 
 \noindent\textbf{试算第一步。}\quad
-\(J\eps=(1+i)/\sqrt2\)，先平移到 \((3+i)/\sqrt2\)，再取负倒数，得到 \(UJ\eps=(-3+i)/(5\sqrt2)\)。读数从 \(-1\) 变成了 \(3\)。想先试两个更简单的点，可回到\hyperref[guide:prep]{§8 手算题}。
+\(J_{\rm hyp}\eps=(1+i)/\sqrt2\)，先平移到 \((3+i)/\sqrt2\)，再取负倒数，得到 \(UJ_{\rm hyp}\eps=(-3+i)/(5\sqrt2)\)。读数从 \(-1\) 变成了 \(3\)。想先试两个更简单的点，可回到\hyperref[guide:prep]{§8 手算题}。
 
 用 \(a_j=a(U^j\tau)\)（下标模 4）可以重建一个三维向量
 \[
@@ -1109,13 +1178,13 @@ H^2-X^2-Y^2=1,\qquad H>0. \tag{8.6}
 \[
 \calL=\{(H,X,Y)\in\mathbb Z^3:H^2-X^2-Y^2=1,\ H>0\}.
 \]
-Cayley 论文的主要定理是：
+\quotedproof\quad Cayley 论文把整个轨道与格点集对应起来
 \[
 P(\Gamma_4\eps)=\calL. \tag{8.7}
 \]
 而且两个不同格点之间的距离达到可能的最小值，当且仅当其 Lorentz 配对为 3；这些最小边构成一棵四正则树。换句话说，\(\{\infty,4\}\) 的四叉树、Hecke 群的轨道和整数 Lorentz 格是同一个对象的三张脸。自由生成元可取
 \[
-A=JU^2,\qquad B=U^{-1}AU,
+A=J_{\rm hyp}U^2,\qquad B=U^{-1}AU,
 \]
 而 \(A,B\) 自由地、单传递地作用于 \(\calL\)；这棵树就是自由群 \(F_2\) 的 Cayley 图。
 
@@ -1127,9 +1196,42 @@ A=JU^2,\qquad B=U^{-1}AU,
 欧氏二进方框图只是早期用于记录字数顺序的对照图；它的 Manhattan 深度度量在分支脊上有分布曲率，不能直接当作全局光滑的双曲模型。019 的 Schwarz--Christoffel 方盘则是同一条 \(\{\infty,4\}\) 路径的另一个光滑实现。
 \end{keybox}
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[scale=2.45]
+\draw[deepblue!55,fill=blue!2] (0,0) circle (1);
+\foreach \i/\v in {0/-1,1/3,2/7,3/3}{
+  \begin{scope}[rotate=-90*\i]
+   \draw[deepblue,thick] (0,0)--(.707107,0);
+   \draw[deepblue!65] (.707107,0)--(.942809,0)
+   (.707107,0) arc[start angle=180,end angle=126.8699,radius=.353553]
+   (.707107,0) arc[start angle=180,end angle=233.1301,radius=.353553];
+   \foreach \pt in {(.942809,0),(.848528,.282843),(.848528,-.282843)}{\fill[deepblue] \pt circle(.85pt);}
+   \fill[deepblue] (.707107,0) circle(1.2pt);
+   \draw[->,deepgold,thick] (.48,0) arc[start angle=0,end angle=-87,radius=.48];
+   \node[inner sep=1pt,fill=white,text=deepteal] at (.66,.185) {\(\v\)};
+  \end{scope}
+}
+\node[circle,draw=deepblue,fill=white,inner sep=2pt] at (0,0) {\(\eps\)};
+\end{scope}
+\node[anchor=west,align=left] at (3.05,0) {
+  \textbf{从正右方顺时针读}\\[4pt]
+  \(\begin{array}{c|cccc}
+     j&0&1&2&3\\\hline
+     a(U^jJ_{\rm hyp}\eps)&-1&3&7&3
+   \end{array}\)\\[8pt]
+   \textcolor{deepgold}{弧箭头}\quad \(U\) 轮换四个邻点。\\
+   \textcolor{deepblue}{蓝色树边}\quad 连接最近邻。\\
+   \textcolor{deepteal}{数字}\quad 读数相同，位置可以不同。};
+\end{tikzpicture}
+\caption{以 \(\eps\) 为中心的圆盘模型，只画到第二层。圆盘坐标用 \((\tau-\eps)/(\tau-\bar\eps)\) 再旋转，使 \(J_{\rm hyp}\eps\) 位于正右方。}\label{fig:orbit}
+\end{figure}
+\noindent\textbf{沿树数一数。}从中心走两条边，禁止原路折回，有多少个终点？第一步四选一，第二步各有三条新边。树上没有环，故 \(4\cdot3=12\) 个终点互异。沿金色箭头再看，两个读数为 3 的点各自的下一次读数是什么？
+
 \subsection{两个小结果：读数与纤维}
 
-Cayley 论文还给了两个展示“局部数值不能决定历史”的定理。对任意奇数 \(m\)，令 \(N_m=(m^2+1)/2\)。在线性轨道上，
+\quotedproof\quad Cayley 论文还给了两个展示“局部数值不能决定历史”的定理。对任意奇数 \(m\)，令 \(N_m=(m^2+1)/2\)。在线性轨道上，
 \[
 \{\tau\in V:a(\tau)=m\}
 =
@@ -1143,8 +1245,8 @@ Cayley 论文还给了两个展示“局部数值不能决定历史”的定理�
 \[
 \begin{array}{c|c|c}
  \tau & (a_0,a_1,a_2)&P(\tau)=(H,X,Y)\\\hline
- UJ\eps &(3,7,3)&(3,-2,-2)\\
- U^3J\eps &(3,-1,3)&(3,2,2)
+ UJ_{\rm hyp}\eps &(3,7,3)&(3,-2,-2)\\
+ U^3J_{\rm hyp}\eps &(3,-1,3)&(3,2,2)
 \end{array}
 \]
 第二眼就能分清。两点的 Lorentz 配对为  \(HH'-XX'-YY'=9+4+4=17\)。
@@ -1153,7 +1255,7 @@ Cayley 论文还给了两个展示“局部数值不能决定历史”的定理�
 另一个结果是：若 \(\Gamma_4\eps\) 上两个不同点的读数相同，则它们的 Lorentz 配对至少为 17，并且这个下界可以达到（\(m=3,u=1,5\)）。这提示“重复读数是真实的几何现象，不是坐标选择造成的假象”。
 
 \begin{remark}[不要把 \(\Gamma_4\) 与 \(\Gamma(4)\) 混为一谈]
-\(\Gamma_4\) 是 q=4 Hecke 群 \(H(\sqrt2)\)，其一个模型由 \(J,T\) 生成，orbifold 是 \((2,4,\infty)\)。主同余子群 \(\Gamma(4)\) 是另一个对象。记号相同只是传统缩写相同。
+\(\Gamma_4\) 是 q=4 Hecke 群 \(H(\sqrt2)\)，其一个模型由 \(J_{\rm hyp},T\) 生成，orbifold 是 \((2,4,\infty)\)。主同余子群 \(\Gamma(4)\) 是另一个对象。记号相同只是传统缩写相同。
 \end{remark}
 
 
@@ -1368,7 +1470,34 @@ Eisenstein 环模 2 有四个元素：
   \item 六价顶点：平行移动后三个方向各自复原；
   \item 五价顶点：三个方向循环置换一次。
 \end{itemize}
-所以要把三个名字在整个球面上一致地带回来，必须取一个覆盖来消去这个三阶 holonomy。最小连通覆盖是三重覆盖；它只在十二个五价顶点处分歧。紧化后由 Riemann--Hurwitz
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[scale=1.05]
+\foreach \a in {30,90,150,210,270}{
+ \draw[draw=deepblue,fill=blue!6] (0,0)--(\a:1.85)--({\a+60}:1.85)--cycle;
+}
+\draw[very thick,deepgold] (30:1.85)--(0,0)--(-30:1.85);
+\draw[thick,deepteal,->] (30:.97) arc[start angle=30,end angle=330,radius=.97];
+\fill[deepblue] (0,0) circle(2pt);
+\node[deepgold] at (1.24,0) {$60^\circ$};
+\node[below] at (0,-1.95) {沿金色两边粘合};
+\end{scope}
+\draw[deepblue,->] (2.55,0)--(4.55,0) node[midway,above]{绕顶点一圈};
+\begin{scope}[xshift=7.25cm]
+\foreach \a/\i/\v in {90/0/E,-30/1/L,210/2/J}{
+ \node[circle,draw=deepteal,fill=teal!6,minimum size=9mm] (sheet\i) at (\a:1.32) {$\v$};
+ \node at (\a:2.47) {第 \i 层};
+}
+\foreach \i/\j in {0/1,1/2,2/0}{\draw[deepteal,thick,->] (sheet\i) to[bend left=23] (sheet\j);}
+\node[below] at (0,-2.05) {同一基点上方的三个标架};
+\end{scope}
+\end{tikzpicture}
+\caption{五价顶点与三重覆盖。左边切开五个等边三角形，右边用一个方向的名字标出三张叶。选定绕行方向后，每绕一圈换一张叶。}\label{fig:monodromy}
+\end{figure}
+\noindent\textbf{先算缺角。}\(360^\circ-5\cdot60^\circ=60^\circ\)。一条无向直线转 \(180^\circ\) 就复原。两圈积累 \(120^\circ\)，三圈才到 \(180^\circ\)。若改成六个三角形，第一圈后还要换叶吗？此时缺角为零，三个名字都不动。
+\quotedproof\quad 要把三个名字在整个球面上一致地带回来，必须取一个覆盖来消去这个三阶 holonomy。最小连通覆盖是三重覆盖；它只在十二个五价顶点处分歧。紧化后由 Riemann--Hurwitz
 \[
 2g-2=3(-2)+12(3-1)=18
 \]
@@ -1458,9 +1587,9 @@ X & =\text{先左后右求值时的证明值栈峰值（不算语法项）},\\
 K & =\text{一元提升/派生调用的次数}.
 \end{array}
 \]
-三者不是同一个次序的代理。以下都是札记中实际算出的有限例或形式化结果，用来说明“几何不能只靠一个数”：
+\quotedproof\quad 下表汇集札记中的几个有限例子。固定两项读数，第三项还会变吗？
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.29\textwidth}X}
@@ -1488,17 +1617,19 @@ CABCBA 的两棵括号树都给出 \((7,4,7)\)，压缩证明却分别占 180 �
 同一命题的最短路径、最小依赖深度、最少改写、最小文件字节可以是不同的对象。用任何一个单一指标替代其余指标，都会产生反例。
 \end{keybox}
 
-\medskip
-\noindent\textbf{延伸（配套卷二的计量层）。}
-本节的 \(T,X,K\) 是抽象改写树的资源读数。进入真实 \texttt{set.mm} 证明库还要加入：Metamath 的 RPN 验证栈、\texttt{\$d} 互异变量条件、固定编码下的解码操作数 \(M\) 与字节数，以及把全部定理引用递归展开后的逻辑高度 \(H\)。例如札记 09 的 flt3lemD 改写使局部深度 \(20\to12\)，但 flt3 的全展开高度只从 \(45{,}771\) 降到 \(45{,}756\)，因为它还要与其他最长路径竞争。详见卷二第 2--5、8 章。
 
-\medskip
-\noindent\textbf{另一条延伸（配套卷三的宽度层）。}
-不要把这里的 \(T,X,K\) 或卷二里的字节数，混同于卷三的 \textbf{proof width}。后者是在证明的每个切割处，按等变确定更新压缩历史后，每层最少的状态类数；它计数的是层上顶点，不计数栈深、展开高度或原语步数。卷三的中心发现是：即使分别给出最优的后缀识别宽度、局部等变宽度、策略重放宽度，也可能无法以常数因子控制一棵最优证明的总成本；逐切割的最小值 \(\sum E_k\) 与全局最优树成本 \(C_\Gamma\) 可以相差无界倍。\textbf{“我们目前测了哪些成本”与“最小状态记忆是多少”是两个不同的问题。}
 
 \subsection{一个小型“捷径”计数}
 
 笔记 06 的 \(A(u)\to B(w)\) 图也提醒：把证明写成路径后，“少一次调用”与“少一次原始改写”不是同一概念。由同调允许的 87 个入口从 14 步降到 13 步，但其中 68 个入口展开后的原始改写次数反而上升；有的入口通过多走几步（从六边改成九边）换来了更浅的树。这里“步数”应理解为所选派生规则的语言长度，不是曲面上的欧氏长度。
+
+\begin{keybox}[与其他卷的关系]
+\href{metamath-and-practice.pdf#section.5}{卷二 §5} 把路径放回证明库，沿依赖边追到终点。
+改写 \texttt{flt3lemD} 使局部深度由 20 降到 12，\texttt{flt3} 的展开高度却只从
+45,771 降到 45,756。试找出还在竞争的路径。
+
+\href{proof-width.pdf#section.5}{卷三 §5} 在一层上数可区分的状态。同样高的两棵树，每层要记的内容可以不同。只给 \(T,X,K\) 还答不了这个问题。
+\end{keybox}
 
 
 \section{边界上的会合：\texorpdfstring{\(\Gamma_4\)}{Gamma4}、Eisenstein 乘法与三次式检验}
@@ -1515,9 +1646,9 @@ z=\frac{\tau}{\sqrt2}.
 \]
 在 \(z\) 坐标下，\(\Gamma_4\) 的生成元变成
 \[
-T(z)=z+1,\qquad J(z)=-\frac{1}{2z}. \tag{11.1}
+T(z)=z+1,\qquad J_{\partial}(z)=-\frac{1}{2z}. \tag{11.1}
 \]
-注意这两个 Möbius 变换的系数现在落在 \(\mathbb Z[1/2]\) 中，因此可以对几乎每个素数 \(p\) 约化到射影直线 \(\mathbb P^1(\mathbb F_p)\)。这一步不是把上半平面“模掉”，而是把群的字作用看成边界上的射影变换；对有限域上的检验而言，\(z=h/k\) 直接是一个有限斜率。
+注意这两个 Möbius 变换的系数现在落在 \(\mathbb Z[1/2]\) 中，因此可以对几乎每个素数 \(p\) 约化到射影直线 \(\mathbb P^1(\mathbb F_p)\)。下文记 \(J_{\partial}\) 在模 \(p\) 的约化为 \(J_p\)。这一步不是把上半平面“模掉”，而是把群的字作用看成边界上的射影变换；对有限域上的检验而言，\(z=h/k\) 直接是一个有限斜率。
 
 \subsection{Eisenstein 乘法给出的三阶变换}
 
@@ -1543,15 +1674,31 @@ D=\{z:hk(h+k)=0\}=\{\infty,0,-1\}. \tag{11.3}
 \]
 这就是札记中所谓的\textbf{Goldberg 三次式}检验的三个根。模 2 时 \(-1\equiv1\)，所以 \(D\) 的约化恰好是 \(\Lambda_E/2\Lambda_E\) 中三个非零类在 \(\mathbb P^1(\mathbb F_2)\) 上的像；这就是前面“三个方向”的算术来源。
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\a/\b/\c/\col in {0/\infty/0/4/deepteal,7/1/2/3/deepblue}{
+ \begin{scope}[xshift=\x cm]
+ \foreach \i/\n in {0/\a,1/\b,2/\c}{
+   \node[circle,draw=\col,minimum size=7mm] (z\i) at (1.9*\i,0) {$\n$};}
+ \draw[->,\col,thick] (z0)--(z1);\draw[->,\col,thick] (z1)--(z2);
+ \draw[->,\col,thick] (z2) to[bend left=35] node[midway,below] {$R_E$} (z0);
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{模 5 的两个三循环。五个剩余类再添 \(\infty\)，射影直线共有六点。左边三个点正是检验集 \(D\)。}
+\end{figure}
+\noindent\textbf{核对过渡。}遮住箭头。\(R_E(4)\) 的分母为零，故要走到 \(\infty\)；\(R_E(1)=-1/2=2\)，因为 \(2\cdot2=-1\bmod 5\)。试从 \(2\) 出发，看看三步后能否回来。
+
 \subsection{在 \texorpdfstring{\(\mathbb P^1(\mathbb F_p)\)}{P1(Fp)} 上的群}
 
-设 \(p\ge5\) 为素数。把 (11.1)--(11.2) 约化到 \(\mathbb P^1(\mathbb F_p)\)，得到有限的 Möbius 变换。一个基本事实是
+设 \(p\ge5\) 为素数。把 (11.1)--(11.2) 约化到 \(\mathbb P^1(\mathbb F_p)\)，得到有限的 Möbius 变换。\quotedproof\quad 两组生成元给出
 \[
 \langle T,R_E\rangle=PSL_2(\mathbb F_p), \tag{11.4}
 \]
-而加入 \(J\) 后
+而加入 \(J_p\) 后
 \[
-\langle T,R_E,J\rangle=
+\langle T,R_E,J_p\rangle=
 \begin{cases}
 PSL_2(\mathbb F_p),&2\text{ 是平方}\pmod p,\\
 PGL_2(\mathbb F_p),&2\text{ 非平方}\pmod p.
@@ -1559,9 +1706,9 @@ PGL_2(\mathbb F_p),&2\text{ 非平方}\pmod p.
 \]
 等价地，\(p\equiv\pm1\pmod8\) 时留在 \(PSL_2\)，\(p\equiv\pm3\pmod8\) 时扩为 \(PGL_2\)。此外在 \(\mathbb P^1(\mathbb F_p)\) 上有
 \[
-R_E=T^{-1}JT^{(p-1)/2}J. \tag{11.6}
+R_E=T^{-1}J_pT^{(p-1)/2}J_p. \tag{11.6}
 \]
-所以两套字母表 \(\langle T^{\pm1},J\rangle\) 与 \(\langle T^{\pm1},J,R_E^{\pm1}\rangle\) 生成同一个有限群；在给定步数限制下，可实现的检验可能不同。试回想\hyperref[guide:prep]{模 5 时从 3 走到 1} 的例子。若任意长的词都算一次报告，两套字母表给出完全相同的可选检验。
+所以两套字母表 \(\langle T^{\pm1},J_p\rangle\) 与 \(\langle T^{\pm1},J_p,R_E^{\pm1}\rangle\) 生成同一个有限群；在给定步数限制下，可实现的检验可能不同。试回想\hyperref[guide:prep]{模 5 时从 3 走到 1} 的例子。若任意长的词都算一次报告，两套字母表给出完全相同的可选检验。
 
 \begin{keybox}[\(\Gamma_4\) 与 Eisenstein 的接口不是子群关系]
 \[
@@ -1570,7 +1717,7 @@ R_E\text{ 来自 }\mathbb Q(\sqrt{-3})\text{ 的单位。}
 \]
 两者不能互为子群，也没有同一个 Weyl 作用。它们真正相遇在
 \[
-\boxed{\ \mathbb P^1(\mathbb F_p),\quad T(z)=z+1,\quad J(z)=-\frac1{2z},\quad
+\boxed{\ \mathbb P^1(\mathbb F_p),\quad T(z)=z+1,\quad J_p(z)=-\frac1{2z},\quad
 R_E(z)=-\frac1{z+1},\quad D=\{\infty,0,-1\}.}
 \]
 \end{keybox}
@@ -1581,8 +1728,8 @@ R_E(z)=-\frac1{z+1},\quad D=\{\infty,0,-1\}.}
 
 \begin{itemize}[leftmargin=1.6em]
   \item 在 \(PGL_2\) 中，三点集的稳定子是 \(S_3\)，由 \(R_E\) 与反射 \(z\mapsto-1-z\) 生成。反射矩阵的行列式为 \(-1\)，故在 \(PSL_2\) 中，\(p\equiv1\pmod4\) 时保留整个 \(S_3\)，\(p\equiv3\pmod4\) 时只保留 \(A_3\)。
-  \item 若 \(R_E\in\langle T,J\rangle\)，加入 \(R_E\) 作为一步指令不改变任意长词可达的检验集合。但在固定步数内，可达的检验集合可能增多。
-  \item 当 \(p=11\) 时，\(D\) 的轨道在 \(PSL_2\) 与 \(PGL_2\) 下都覆盖全部 \(\binom{12}{3}=220\) 个三点集。前者的集合稳定子只含偶置换，任选一种定向都可一致输送。后者还含反射，因而不能一致选择定向。两个具体闭路分别是 \(R_E\) 与 \(L=P^{-1}JP\)（其中 \(P=T^{-1}JTJ\)）：\(R_E\) 保持 \(D\) 上两个循环方向，\(L\) 固定顶点 \(\infty\)，并交换 \(0,-1\)。在三个顶点与两种定向组成的五元集上，二者没有共同不动点。这又是“每个变换有不动点不等于全群有共同不动点”的例子。
+  \item 若 \(R_E\in\langle T,J_p\rangle\)，加入 \(R_E\) 作为一步指令不改变任意长词可达的检验集合。但在固定步数内，可达的检验集合可能增多。
+  \item 当 \(p=11\) 时，\(D\) 的轨道在 \(PSL_2\) 与 \(PGL_2\) 下都覆盖全部 \(\binom{12}{3}=220\) 个三点集。前者的集合稳定子只含偶置换，任选一种定向都可一致输送。后者还含反射，因而不能一致选择定向。两个具体闭路分别是 \(R_E\) 与 \(L=P^{-1}J_pP\)（其中 \(P=T^{-1}J_pTJ_p\)）：\(R_E\) 保持 \(D\) 上两个循环方向，\(L\) 固定顶点 \(\infty\)，并交换 \(0,-1\)。在三个顶点与两种定向组成的五元集上，二者没有共同不动点。这又是“每个变换有不动点不等于全群有共同不动点”的例子。
 \end{itemize}
 
 \begin{remark}[看得到多远]
@@ -1596,7 +1743,7 @@ R_E(z)=-\frac1{z+1},\quad D=\{\infty,0,-1\}.}
 
 \subsection{三张几何，而不是一个群}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth}
@@ -1609,7 +1756,7 @@ R_E(z)=-\frac1{z+1},\quad D=\{\infty,0,-1\}.}
 Cayley &
 上半平面 \(\mathbb H\)、\(\Gamma_4\)（Hecke \((2,4,\infty)\)）、四叉树 &
 \(\mathbb Q(\sqrt2)\)、\(\mathbb Z[\sqrt2]\)；Lorentz 格 \(\calL\)；Pell 方程 &
-历史/表达式树；\(a=-x/y\) 的真值比例是同一函数；边界约化给出 \(T,J\).\\
+历史/表达式树；\(a=-x/y\) 的真值比例是同一函数；边界约化给出 \(T,J_p\).\\
 \addlinespace
 Eisenstein &
 平坦复环面 \(E=\mathbb C/\Lambda_E\)、\(\mu_6\) 旋转、三角格 &
@@ -1633,34 +1780,38 @@ Goldberg &
   \item \textbf{球面的} Goldberg 三角剖分把三个方向与五价顶点的 holonomy 组织成证明路径所在的覆盖曲面。
 \end{itemize}
 
+\clearpage
 \subsection{四层融合图}
+从上往下看。第一层选一个读数，第二层给出两个离散模型，第三层把格子铺到三角面上，第四层做有限检验或追踪证明路径。左路可以从第二层直接跳到第四层。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},node distance=1.45cm]
-\node[draw,rounded corners,fill=blue!5,align=center] (aeg) at (0,0)
- {AEG 赋值\\ $a(\tau)=-\Re\tau/\Im\tau$\\ $|\nabla a|^2=1+a^2$};
-\node[draw,rounded corners,fill=teal!6,align=center] (gamma) at (-4.7,-2.35)
- {$\Gamma_4$ / Cayley\\ 四叉树、Lorentz 格\\ 历史 $F_2$};
-\node[draw,rounded corners,fill=orange!7,align=center] (eis) at (0.1,-2.35)
- {Eisenstein 整数\\ $\alpha=h+k\eta$\\ $N=|\alpha|^2$};
-\node[draw,rounded corners,fill=green!7,align=center] (gold) at (4.7,-2.35)
- {Goldberg 细分\\ $\Lambda_E/\alpha\Lambda_E$\\ 二十面体};
-\node[draw,rounded corners,fill=purple!7,align=center] (finite) at (-3.1,-4.75)
- {$\mathbb P^1(\mathbb F_p)$\\ $T,J$ 与 $R_E$ 的三点检验};
-\node[draw,rounded corners,fill=purple!7,align=center] (proof) at (2.8,-4.75)
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small,align=center},route/.style={font=\scriptsize,fill=white,inner sep=1.3pt}]
+\foreach \y/\title in {0/赋值,-1.8/离散模型,-3.6/细分,-5.4/检验与路径}{
+  \node[anchor=west,deepblue] at (-7.45,\y) {\title};
+  \draw[black!17] (-5.38,\y)--(6.65,\y);
+}
+\node[draw,rounded corners,fill=blue!5] (aeg) at (0.5,0)
+ {AEG 赋值\\ $a(\tau)=-\Re\tau/\Im\tau$};
+\node[draw,rounded corners,fill=teal!6] (gamma) at (-2.4,-1.8)
+ {$\Gamma_4$ 与 Cayley 四叉树\\ Lorentz 格、表达式历史};
+\node[draw,rounded corners,fill=orange!7] (eis) at (3.35,-1.8)
+ {Eisenstein 整数\\ $\alpha=h+k\eta,\ N=|\alpha|^2$};
+\node[draw,rounded corners,fill=green!7] (gold) at (3.35,-3.6)
+ {Goldberg 细分\\ 三角网格与二十面体};
+\node[draw,rounded corners,fill=purple!7] (finite) at (-2.4,-5.4)
+ {$\mathbb P^1(\mathbb F_p)$\\ $T,J_p,R_E$ 的三点检验};
+\node[draw,rounded corners,fill=purple!7] (proof) at (3.35,-5.4)
  {三方向与三重覆盖\\ 旗标路径、$H_1$、证明输送};
-
-\draw[->] (aeg) -- (gamma) node[midway,left,font=\scriptsize]{同一赋值};
-\draw[->] (aeg) -- (eis) node[midway,right,font=\scriptsize]{真值计数};
-\draw[->] (eis) -- (gold) node[midway,above,font=\scriptsize]{$\alpha,N$};
-\draw[->] (gamma) -- (finite) node[midway,left,font=\scriptsize]{边界约化};
-\draw[->] (eis) -- (finite) node[midway,right,font=\scriptsize]{$R_E$, $D$};
-\draw[->] (eis) -- (proof) node[midway,left,font=\scriptsize]{$\Lambda_E/2\Lambda_E$};
-\draw[->] (gold) -- (proof) node[midway,right,font=\scriptsize]{三角剖分};
-\draw[dashed,->] (finite) -- (proof) node[midway,below,font=\scriptsize]{共同的三方向};
+\draw[->] (aeg) -- (gamma) node[midway,route]{同一赋值};
+\draw[->] (aeg) -- (eis) node[midway,route]{真值计数};
+\draw[->] (eis) -- (gold) node[midway,route]{$\alpha,N$};
+\draw[->] (gamma) -- (finite) node[midway,route]{边界约化};
+\draw[->] (eis.south west) -- (finite.north east) node[midway,route]{$R_E$, $D$};
+\draw[->] (gold) -- (proof) node[midway,route]{沿面移动标架};
+\draw[dashed,<->] (finite) -- (proof) node[midway,route]{三点结构};
 \end{tikzpicture}
-\caption{一张可能的融合图。实线表示本稿已给出明确公式或构造的联系；虚线表示共享三点结构、但尚不是一个统一的证明函子。}
+\caption{四层融合图。四层依次为赋值、离散模型、细分、检验与路径。实线标出构造，虚线只对应三个方向，尚无把任意检验翻译成合法证明的规则。}
 \end{figure}
 
 \subsection{三条路径连接，以及一条独立的宽度连接}
@@ -1699,17 +1850,15 @@ Goldberg &
 \begin{keybox}[一则字面上的统一声明]
 目前材料能支撑的最强表述是：
 \begin{quote}
-有限逻辑真值表给出加权 Hamming 几何；它的等权计数产生 Eisenstein 整数与 Goldberg 细分；在等真值数时，Eisenstein 商同时编码满足对数、周期和 Goldberg 参数。AEG 的赋值 \(a=-x/y\) 把这条算术线与上半平面/\(\Gamma_4\) 的 Cayley 模型连接；在有限域上，\(\Gamma_4\) 的 \(T,J\) 与 Eisenstein 乘子 \(R_E\) 共同作用在射影直线上，搬动三点集 \(D\)。三重方向覆盖把三个方向变成证明路径，但“证明合法性”需要额外的栈和公式匹配条件。
+有限逻辑真值表给出加权 Hamming 几何；它的等权计数产生 Eisenstein 整数与 Goldberg 细分；在等真值数时，Eisenstein 商同时编码满足对数、周期和 Goldberg 参数。AEG 的赋值 \(a=-x/y\) 把这条算术线与上半平面/\(\Gamma_4\) 的 Cayley 模型连接；在有限域上，\(\Gamma_4\) 的 \(T,J_p\) 与 Eisenstein 乘子 \(R_E\) 共同作用在射影直线上，搬动三点集 \(D\)。三重方向覆盖把三个方向变成证明路径，但“证明合法性”需要额外的栈和公式匹配条件。
 \end{quote}
 \end{keybox}
 
-\medskip
-\noindent\textbf{卷三的宽度补充。}
-上述“统一声明”仍然只描述路径侧。卷三增加的是第二条独立轴线：把证明看成 split/choice 的分层策略树，研究等变状态商、稳定子和每层最小状态数。它与路径侧共享“轨道--稳定子”和“局部见证一致性”，但不共享同调、双曲面积或 Goldberg 覆盖。把两条轴线画成互不相交的“路径”和“宽度”两个方向，是比把一切压进一条线性阶梯更忠实的图景。
+
 
 \subsection{哪些是定理，哪些是愿景}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.19\textwidth}X}
@@ -1743,26 +1892,13 @@ Goldberg &
   \item \textbf{等变记忆与量词：}把“历史状态”换成“公式上的见证选择”时，\(\Gamma_{q(h)}=\Gamma_h\) 的条件是否能统一量词传输、重放策略和模型论中的类型省略？两者共享稳定子，但现有结果仍属不同演算。
 \end{enumerate}
 
-\begin{keybox}[本讲义的最后一句话]
-几何化不是把命题“画成点”就结束。真正的层次是：
-\[
-\begin{gathered}
-\text{真值/反例}\ \to\ \text{区间与次序}\ \to\ \text{两条构造路径}
-\ \to\ \text{表达式历史}\\
-\to\ \text{Eisenstein 算术与 Goldberg 标架}
-\ \to\ \text{合法证明路径}.
-\end{gathered}
-\]
-每往上一层，都会得到新的结构，也失去一些被压缩掉的信息。好的教学不是把符号换成图形，而是知道每一步保留了什么、丢掉了什么，以及为什么恰好在那一步要补回它。
-\end{keybox}
+\subsection{两条并行的轴}
+\textbf{路径轴}\quad 从真假比例出发，经区间、面积和表达式历史，走向标了方向的路径。给定一条路径，怎样判定它能否读成证明？回看 §§4、8--11。
 
-\begin{keybox}[第二版补记：两条并行的轴]
-在卷三出现之后，本讲义不再把“证明几何”说成一条从真值到合法路径的单线。更准确的图景是两条相互独立、偶尔会合的轴：
-\begin{itemize}[leftmargin=1.4em]
-  \item \textbf{路径轴}：真假比例 \(\to\) 区间/面积 \(\to\) 表达式历史 \(\to\) 方向覆盖与合法路径（第 4、8--11 节）；
-  \item \textbf{宽度轴}：观察与决策 \(\to\) 后缀残差 \(\to\) 等变局部选择 \(\to\) 策略重放与单树成本（第 6--7 节，卷三）。
-\end{itemize}
-两条轴都从“真值+群作用+轨道--稳定子”出发，却不能互相代替。路径轴解释“怎样走”，宽度轴解释“最少记多少”。把二者放在一张图上，才是对当前进展更忠实的“大图景”。
+\textbf{宽度轴}\quad 从观察与决策出发，逐层合并历史。若还要保留局部选择或重放指定策略，最少要记多少？从 §§6--7 接读\href{proof-width.pdf#section.1}{卷三}。
+
+\begin{keybox}[合上这一卷之前]
+回到第一个问题。三个距离告诉你错了多少，找出反例 \(c\) 却需要世界的名字。到旗标图上再问一次。走完一条路，手上还剩什么？要把它读成证明，又得补回哪些公式、哪些栈上的见证？
 \end{keybox}
 
 \appendix
@@ -1791,8 +1927,8 @@ C\subseteq\forall_Y V\iff p^*C\subseteq V,\\
 \Sec_H(W)&\cong\prod_{[x]\in H\backslash X}W_x^{H_x},\\
 a(\tau)&=-\frac{\Re\tau}{\Im\tau},\qquad
 |\nabla a|^2_{g_{\mathrm{hyp}}}=1+a^2,\\
-\Gamma_4&=\langle J,T\rangle,\quad J\tau=-\frac1\tau,\quad
-T\tau=\tau+\sqrt2,\quad \eps=\frac{-1+i}{\sqrt2},\quad U=JT,\\
+\Gamma_4&=\langle J_{\rm hyp},T\rangle,\quad J_{\rm hyp}\tau=-\frac1\tau,\quad
+T\tau=\tau+\sqrt2,\quad \eps=\frac{-1+i}{\sqrt2},\quad U=J_{\rm hyp}T,\\
 P(\tau)&=\tfrac12(a_0+a_2,a_2-a_1,a_0-a_1),\\
 P(\Gamma_4\eps)&=\{(H,X,Y)\in\mathbb Z^3:
 H^2-X^2-Y^2=1,\ H>0\},\\
@@ -1804,7 +1940,7 @@ L=\alpha\Lambda_E\ \text{当 }|A|=|B|,\\
 \frac{d(A,B)}2&=e(A,B)
 =\frac{1}{n^2}\sum_{w\in\Omega}\delta_w\quad\text{（等权且 }|A|=|B|\text{）},\\
 R_E(z)&=-\frac1{z+1},\qquad D=\{\infty,0,-1\},\\
-T(z)&=z+1,\quad J(z)=-\frac1{2z},\qquad
+T(z)&=z+1,\quad J_p(z)=-\frac1{2z},\qquad
 \langle T,R_E\rangle=PSL_2(\mathbb F_p).
 \end{align*}
 
@@ -1823,7 +1959,7 @@ T(z)&=z+1,\quad J(z)=-\frac1{2z},\qquad
 柱集 \(p^*C\) & \(C\times Y\)；存在量词的最小含入柱集、全称量词的最大包含柱集.\\
 等变截面 & \(s(hx)=h\,s(x)\) 的见证选择；存在性由轨道公式判定.\\
 Cayley 模型 & 带标号四叉树、\(\Gamma_4\) 的 Hecke 实现与赋值 \(a\) 的组合.\\
-\(\Gamma_4\) & \(q=4\) 的 Hecke 群 \(H(\sqrt2)\)，\(\langle J,T\rangle\)，orbifold 型 \((2,4,\infty)\).\\
+\(\Gamma_4\) & \(q=4\) 的 Hecke 群 \(H(\sqrt2)\)，\(\langle J_{\rm hyp},T\rangle\)，orbifold 型 \((2,4,\infty)\).\\
 Eisenstein 整数 & \(\Lambda_E=\mathbb Z[\eta]\)，\(\eta=e^{\pi i/3}\)；范数 \(h^2+hk+k^2\).\\
 Goldberg 细分 & 把正二十面体三角面经 \(\alpha^{-1}\Lambda_E\) 细分后取对偶得到的球面多面体.\\
 三方向 & \(\Lambda_E/2\Lambda_E\simeq\mathbb F_2^2\) 的三个非零类；可作为 Goldberg 三角剖分的三条边方向.\\
@@ -1888,9 +2024,19 @@ Goldberg 细分 & 把正二十面体三角面经 \(\alpha^{-1}\Lambda_E\) 细分
   \item \(U=\varnothing\) 时 \(X=\varnothing\)，两式结果同为 \(T\)。两步运算的次序仍有区别，起始比例却成了 \(0/0\)，所以不能用 (4.9)。若保持 \(t,f>0\) 固定而令 \(u\) 从正侧趋零，面积趋于无穷。
   \item \(\exists_Y V\subseteq C\iff V\subseteq p^*C\)，\(C\subseteq\forall_Y V\iff p^*C\subseteq V\)。分别让 \(C\) 遍历所有满足条件的集合，便读出最小与最大柱集。
   \item 三循环固定两种定向，反射各固定一个顶点，二者没有共同固定的候选。单点底空间的稳定子是全群，故纤维没有可用的不动点。
-  \item 失败对有 \((n-h)(n-k)\) 个。若 \(n=h+k\)，这个数等于 \(hk\)，故成功数是 \(n^2-hk=N\)。例如 \(n=4,h=k=1\) 时成功数为 7，范数为 3。
+  \item 失败对有 \((n-h)(n-k)\) 个。若 \(n=h+k\)，这个数等于 \(hk\)，故成功数是 \(n^2-hk=N\)。反例取 \(n=4,h=k=1\)。这时 \(h+k=2\ne4\)，成功数 \(16-3^2=7\)，范数 \(1+1+1=3\)，二者不等。
   \item \(c\) 在两个轴上都排第 4，坐标从 0 算故为 \((3,3)\)。减去 \((3,2)\) 后只走一步，节省五步。一个反例占五个标记的 \(1/5\)，也等于 \(5/25\)。
-  \item 按一个绕行方向记为 \(E\mapsto L\mapsto J\mapsto E\)。方向置换的阶是 3。走两圈还没有复原，走三圈才复原。
+  \item 沿图~\ref{fig:monodromy} 所选方向绕行。把词 \(ELJ\) 写在同一副标架上，过一次接缝就把三个字母同时换名。
+  \begin{center}
+  \begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \foreach \i/\word in {0/ELJ,1/LJE,2/JEL,3/ELJ}{
+    \node[rounded corners,draw=deepteal,fill=teal!4,minimum width=15mm] (w\i) at (3.1*\i,0) {$\word$};
+    \node[below=0pt of w\i,deepblue,font=\scriptsize]{第 \i 圈};
+  }
+  \foreach \i/\j in {0/1,1/2,2/3}{\draw[->,deepteal] (w\i)--(w\j) node[midway,above,font=\scriptsize]{绕一圈};}
+  \end{tikzpicture}
+  \end{center}
+  两圈后首字母仍是 \(J\)，三圈才回到 \(E\)。反向绕行只会把中间两列对调。
   \item 沿同一颜色折返，旗标回到起点。两个 \(E\) 却留下两个栈项。还须满足整棵后序树的栈条件，并给出逐式匹配的见证。
   \item 第 10 节两份证明同为 \((7,4,7)\)，却分别占 180 与 205 字节。已知较短的那份只给出最小字节数的上界，仍需证明下界才能声称最优。
 \end{enumerate}

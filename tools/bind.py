@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Build the one-file reading edition from the three XeLaTeX PDFs (pypdf 6)."""
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
+from io import BytesIO
 from pathlib import Path
 import shutil
 import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from fontTools.cffLib import CFFFontSet
+from fontTools.ttLib import TTFont
+from pypdf.generic import DecodedStreamObject
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, DictionaryObject, Fit, NameObject, NullObject
 
@@ -17,6 +22,65 @@ VOLUMES = {
     "metamath-and-practice": "卷二　从证明路径到证明库",
     "proof-width": "卷三　证明宽度与等变记忆",
 }
+
+
+@cache
+def unicode_by_glyph(name):
+    """Use the same Fandol font installation as XeLaTeX, not a guessed CID offset."""
+    path = subprocess.check_output(["kpsewhich", name + ".otf"], text=True).strip()
+    with TTFont(path) as otf:
+        mapping = {}
+        for code, glyph in sorted(otf.getBestCmap().items()):
+            # Some Han glyphs double as Kangxi radicals. Prefer the ordinary
+            # ideograph. Prefer U+2026 to the math alias U+22EF in CJK text.
+            if not 0x2F00 <= code <= 0x2FDF:
+                mapping.setdefault(glyph, chr(code).encode("utf-16-be").hex().upper())
+        return mapping
+
+
+def add_unicode(writer):
+    """Complete missing ToUnicode maps for the CID-keyed Fandol subsets only."""
+    count = 0
+    for page in writer.pages:
+        for ref in page["/Resources"]["/Font"].values():
+            font = ref.get_object()
+            base = str(font["/BaseFont"]).split("+")[-1].lstrip("/")
+            if not base.startswith("Fandol") or "/ToUnicode" in font:
+                continue
+            if font["/Encoding"] != "/Identity-H":
+                raise ValueError(f"Unexpected encoding in {base}")
+            desc = font["/DescendantFonts"][0].get_object()["/FontDescriptor"]
+            cff = CFFFontSet()
+            cff.decompile(BytesIO(desc["/FontFile3"].get_data()), None)
+            mapping = unicode_by_glyph(base.removesuffix("-Identity-H"))
+            entries = []
+            for glyph in cff[0].charset:
+                if glyph != ".notdef":
+                    cid = int(glyph.removeprefix("cid"))
+                    entries.append(f"<{cid:04X}> <{mapping[glyph]}>")
+            lines = ["/CIDInit /ProcSet findresource begin", "12 dict begin", "begincmap",
+                     "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def",
+                     f"/CMapName /{base}-UCS def", "/CMapType 2 def",
+                     "1 begincodespacerange", "<0000> <FFFF>", "endcodespacerange"]
+            for start in range(0, len(entries), 100):
+                chunk = entries[start:start + 100]
+                lines.extend([f"{len(chunk)} beginbfchar", *chunk, "endbfchar"])
+            lines.extend(["endcmap", "CMapName currentdict /CMap defineresource pop", "end", "end", ""])
+            stream = DecodedStreamObject()
+            stream.set_data("\n".join(lines).encode("ascii"))
+            font[NameObject("/ToUnicode")] = writer._add_object(stream.flate_encode())
+            count += 1
+    return count
+
+
+def map_standalone(path):
+    writer = PdfWriter(clone_from=PdfReader(path))
+    if add_unicode(writer):
+        with TemporaryDirectory(dir=path.parent) as folder:
+            result = Path(folder) / path.name
+            writer.write(result)
+            result.replace(path)
+    return len(writer.pages)
 
 
 def guide(books, offsets):
@@ -78,7 +142,7 @@ def bind():
     size = 1
     for name in VOLUMES:
         offsets[name] = size
-        counts[name] = len(PdfReader(ROOT / (name + ".pdf")).pages)
+        counts[name] = map_standalone(ROOT / (name + ".pdf"))
         size += counts[name]
     with TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=3) as pool:
         builds = {name: pool.submit(typeset, name, offset, Path(folder))
@@ -142,6 +206,8 @@ def bind():
                 NameObject("/D"): ArrayObject([target, *view]),
             })
             links += 1
+    writer.set_page_label(0, size - 1, style="/D", start=1)
+    add_unicode(writer)
     writer.compress_identical_objects()
     writer.write(ROOT / "proof-geometry.pdf")
     print(f"proof-geometry.pdf: {size} pages, {links} internal links")
