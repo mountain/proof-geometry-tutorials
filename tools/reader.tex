@@ -7,24 +7,24 @@
 \input{targets.tex}
 \newcommand{\jump}[3]{\href{\csname file#1\endcsname.pdf\##2}{#3\,{\small〔\csname pg#1:#2\endcsname〕}}}
 \setlength{\parindent}{0pt}
-\linespread{1.22}
+\linespread{1.12}
 \pagestyle{empty}
 \begin{document}
 
 {\color{jade}\large 三卷合订本 \hfill 真假、路径与宽度}\par
-\vspace{1.1em}
+\medskip
 {\color{ink}\bfseries\fontsize{30}{36}\selectfont 证明的几何}\par
 \medskip
 据苑明理的论文与研究札记整理\par
-\vspace{1.3em}
+\smallskip
 {\color{ink}\rule{\linewidth}{1pt}}
 
 \medskip
 {\Large\bfseries 第一次读}\par
 \medskip
-先试各卷扉页的问题。下列三行是初读路线。卷二 §1 介绍背景，可按需加读。卷三 §§1--5 顺读，§3 先看三点轮换的例子，计数推导留到第二遍。
+先试各卷扉页的问题。卷二 §1 可选读。卷三 §3 先看三点轮换，计数推导留到第二遍。
 
-\vspace{1.6em}
+\vspace{.85em}
 {\large\bfseries\color{ink}一\quad 五个世界里，谁反驳了蕴含？}\par
 \smallskip
 \jump{1}{Doc-Start}{卷一扉页}\quad
@@ -32,7 +32,7 @@
 \jump{1}{section.7}{§7 共同观察}\par
 把反例的名字遮住，只留下三个距离。你还能算出断言错了多少吗？
 
-\vspace{1.6em}
+\vspace{.85em}
 {\large\bfseries\color{ink}二\quad 两条证明路径一样长，先改哪一条？}\par
 \smallskip
 \jump{2}{Doc-Start}{卷二扉页}\quad
@@ -40,21 +40,34 @@
 \jump{2}{subsection.8.1}{§8.1 两条最长路径}\par
 试着只改一条，再把两条一起改。哪一次能让终点的高度真的下降？
 
-\vspace{1.6em}
+\vspace{.85em}
 {\large\bfseries\color{ink}三\quad 还要重读一次，能先忘掉吗？}\par
 \smallskip
-\jump{1}{subsection.6.3}{卷一 §6.3 稳定子}\quad
+\jump{1}{subsection.6.3}{卷一 §6.3 五个候选}\quad
 \jump{3}{Doc-Start}{卷三扉页}\quad
 \jump{3}{section.1}{§§1--5 四种宽度}\par
 读完 \(x,y\)，还会重读 \(x\)。只答 \(y\) 和核对整段记录，分别要几种纸条？
 
-\vspace{2em}
-{\color{ink}\textbf{合上书，想一想。}}\quad 每个群元素都固定某个候选，能否找到一个候选被所有元素同时固定？把卷一的五个候选画出来，再回到\jump{3}{section.3}{卷三 §3}，看看稳定子怎样限制历史的合并。
+\medskip
+{\color{ink}\textbf{想按页往后翻？}}\quad
+卷一 §§1--4、§6.3、§7，接卷二 §§2--3、§8.1、
+\jump{2}{section.9}{§9 工作流}，最后读卷三 §§1--5 和\jump{3}{section.12}{§12 双轴地图}。全程不必往回翻。
+
+\vfill
+{\Large\bfseries 四小时研讨班}\quad {\small 01:30--01:40 休息。每一段都留下可互相核对的答案。}\par
+\smallskip
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+00:00--00:50 & 卷一 §§1--4。圈出反例，列八个插值式，互算两种添回顺序的差额。\\
+00:50--01:30 & 卷一 §6.3、§7。找不动点，给三个答案围出的环补面。\\
+01:40--02:35 & 卷二 §§2--3、§8.1。两人交换栈表，再各改一支，合算终点高度。\\
+02:35--03:40 & 卷三 §§1--5。比较两张纸条，在三名字例子里解释 10 和 11。\\
+03:40--04:00 & 对照双轴地图，给一句“改写更省”补齐基线、单位和检验方法。\\
+\end{tabularx}
 
 \vfill
 {\Large\bfseries 第二遍读}\par
 \medskip
-\renewcommand{\arraystretch}{1.55}
+\renewcommand{\arraystretch}{1.35}
 \begin{tabularx}{\linewidth}{@{}lXl@{}}
 \toprule
 先查预备知识或记号 & 再看例子 & 自检与解答\\
@@ -65,6 +78,9 @@
 \bottomrule
 \end{tabularx}
 
-\vspace{2em}
+
+\smallskip
+{\small \textbf{定理旁的读法}\quad 本讲义内可证，试着合书重推。只给思路，复述关键一步。引用结果，先核对适用条件。配套代码见\jump{2}{subsection.3.1}{卷二 §3.1}。}\par
+\vfill
 {\small 点击绿色文字跳转。括号内和右下角都是\textbf{合订本页码}，可直接输入阅读器。分卷目录用左下角的页码。点页脚中间的“回到阅读路线”可返回本页。}
 \end{document}
