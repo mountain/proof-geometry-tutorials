@@ -76,9 +76,12 @@
 \date{2026 年 12 月}
 
 \hypersetup{filecolor=deepteal}
+\newcommand{\VolumeName}{卷三}
+\newcommand{\AnswerPage}{\VolumeName 第 \pageref*{sec:answers} 页}
+\ifdefined\BookOffset\input{tools/bound.tex}\fi
 \begin{document}
 \maketitle
-\thispagestyle{empty}
+\ifdefined\BookOffset\thispagestyle{plain}\else\thispagestyle{empty}\fi
 
 \begin{quotebox}[重读之前，能忘掉什么？]
 纸上有两个比特 \(x,y\)。机器看完一个数就再也看不到它，除非输入再次给出。你能给机器留一张小纸条，接下来它只能依靠纸条和新读数。
@@ -99,13 +102,13 @@
 
 \medskip
 \noindent\textbf{第一次读}\quad
-\hyperref[sec:tree]{§§1--2 认出合法后缀}\enspace
-\(\longrightarrow\)\enspace\hyperref[sec:replay]{§4 给三个名字着色}\enspace
-\(\longrightarrow\)\enspace\hyperref[sec:one]{§5 挑一棵树}。
+\hyperref[sec:tree]{§§1--2 后缀}\enspace\(\longrightarrow\)\enspace\hyperref[sec:local]{§3 稳定子}\enspace
+\(\longrightarrow\)\enspace\hyperref[sec:replay]{§4 着色}\enspace
+\(\longrightarrow\)\enspace\hyperref[sec:one]{§5 选一棵树}。
 
 \medskip
 \noindent\textbf{继续读}\quad
-\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3} 与\hyperref[sec:local]{本卷 §3} 对读。沿\hyperref[guide:local]{§§6--10 符号表}到\hyperref[ex:paper]{§8 的纸条题}。栈峰值与逻辑高度另见\href{metamath-and-practice.pdf#section.3}{卷二 §3}。
+初读 §3 时可对照\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3}。第二遍从\hyperref[guide:prep]{§§6--10 预备知识}出发，再算\hyperref[ex:paper]{纸条题}。栈峰值与逻辑高度另见\href{metamath-and-practice.pdf#section.3}{卷二 §3}。
 
 \medskip
 \noindent\textbf{文献依据。}
@@ -159,13 +162,13 @@
 \begin{itemize}[leftmargin=1.6em]
   \item \(\Gamma\) 是有限群。\(\Gamma_h,\Gamma_L\) 分别表示稳定历史 \(h\) 与稳定语言类 \(L\) 的子群.
   \item \(L(h)\) 是历史 \(h\) 后面允许接上的全部后缀。切割 \(k\) 紧跟第 \(k\) 步，根和终点也各算一层。
-  \item 新论文对冲突图与反向字符宽度都用了 \(D_k\)。本卷把\textbf{重放冲突图}记为 \(\mathsf D_k\)，而把反向字符宽度仍记为 \(D_k\).
+  \item §4 的 \(G_k^{\mathrm{conf}}\) 是\textbf{冲突图}，连边表示不能合并的历史。§8 的 \(D_k\) 是\textbf{反向字符宽度}，数需要多少个状态。原论文两处均用 \(D_k\)。
   \item \(B_k\) 是局部等变宽度；不要和卷二用过的字节数 \(B\) 混淆.
   \item \(e_k(\tau)\) 记固定树 \(\tau\) 的层成本，\(E_k\) 记这一层在所有树上的最小值。
 \end{itemize}
 
 \begin{keybox}[先试平凡群]
-初次接触群作用时，可先令 \(\Gamma=\{1\}\)。这样 §3 中 \(B_k=R_k\)，但 §4 的重放冲突与 §5 的逐层最小问题仍然存在。熟悉这两个例子后，再回到 §3 看非平凡的对称性。
+初读沿 §§1--5 顺读。§3 先取 \(\Gamma=\{1\}\)，看清为什么 \(B_k=R_k\)，再看三点轮换的例子。轨道计数的推导可留到第二遍，§§4--5 仍可先用平凡群手算。
 \end{keybox}
 
 \part{有限见证塔与四种宽度}
@@ -344,16 +347,16 @@ c_t=[N_{\Gamma_r}(H):H],
 
 一个\textbf{等变任务}可从任一层的一条历史轨道开始，为轨道上的每个历史等变地指定获胜继续树。根任务是其特例。要求同一表示既能判定后缀是否合法，又能重放指定任务。不同任务可用不同输出表，但共用编码和更新。一个任务在同一状态上只能给出一个 choice 回答，不能临时查阅原始历史。
 
-在层 \(X_k\) 上定义无向冲突图 \(\mathsf D_k\)。从最后一层向前构造：不同历史 \(h,t\) 之间连边，若下列之一成立：
+在层 \(X_k\) 上定义无向冲突图 \(G_k^{\mathrm{conf}}\)。从最后一层向前构造：不同历史 \(h,t\) 之间连边，若下列之一成立：
 \begin{enumerate}[label=(\roman*)]
   \item \(L(h)\ne L(t)\)，即合法后缀语言不同；
   \item 下一步是 choice，且某个任务访问到 \(h,t\) 并给出不同回答；
-  \item 存在共同的合法字母 \(a\)，使 \(ha,ta\) 在 \(\mathsf D_{k+1}\) 中相邻.
+  \item 存在共同的合法字母 \(a\)，使 \(ha,ta\) 在 \(G_{k+1}^{\mathrm{conf}}\) 中相邻。
 \end{enumerate}
-最后一层只有条件 (i) 适用。称 \(X_k\) 的一个划分是 \textbf{\(\Gamma\)-不变}的，如果群作用置换它的块（块本身可以在轨道上移动，不要求逐个固定）。一个划分是合法的，如果每个块在 \(\mathsf D_k\) 中是独立集。
+最后一层只有条件 (i) 适用。称 \(X_k\) 的一个划分是 \textbf{\(\Gamma\)-不变}的，如果群作用置换它的块（块本身可以在轨道上移动，不要求逐个固定）。一个划分是合法的，如果每个块在 \(G_k^{\mathrm{conf}}\) 中是独立集。
 
 \begin{theorem}[重放，定理 3]\label{thm:replay}
-第 \(k\) 层的单独最小重放宽度 \(U_k\) 等于：把 \(X_k\) 分成独立于 \(\mathsf D_k\) 的块的 \(\Gamma\)-不变划分的最少块数。同时执行全部任务的最小总成本为
+第 \(k\) 层的单独最小重放宽度 \(U_k\) 等于：把 \(X_k\) 分成独立于 \(G_k^{\mathrm{conf}}\) 的块的 \(\Gamma\)-不变划分的最少块数。同时执行全部任务的最小总成本为
 \[
 C_{\mathrm{all}}
 =\min_{\pi_0,\ldots,\pi_m}\sum_{k=0}^m|\pi_k|, \tag{4.1}
@@ -512,15 +515,70 @@ C_\Gamma
 \end{cautionbox}
 
 \medskip
-\noindent\textbf{读到这里}\quad 已经可以用四种宽度分析有限树。想先看三卷的关系，转到\hyperref[sec:overview]{§12}。要把扉页的比特换成 \(p\) 种取值，从\hyperref[guide:local]{下一页}接着读。
+\noindent\textbf{读到这里}\quad 已经可以用四种宽度分析有限树。想先看三卷的关系，转到\hyperref[sec:overview]{§12}。要把扉页的比特换成 \(p\) 种取值，先读\hyperref[guide:prep]{下一页的四个余数}，再到\hyperref[ex:paper]{§8.2}核对。
 
 \clearpage
 \part{从群乘积到反复读取同一个世界}
-\phantomsection\label{guide:local}
+\phantomsection\label{guide:prep}
+\addcontentsline{toc}{section}{第二遍读 §§6--10：只用四个余数，能走多远？}
+{\noindent\Large\bfseries\color{deepblue}第二遍读 §§6--10：只用四个余数，能走多远？\par}
+\medskip
+把 \(0,1,2,3\) 写在纸上，圈住偶数 \(0,2\)。以下都按模 4 加减。会算 \(3+2=1\)，就可以从第一题开始。做完每一题，再看右栏是否需要补读。
+
+\medskip
+\begingroup
+\renewcommand{\arraystretch}{1.38}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+去正文 & 先能做什么 & 读证明前可以补什么 \\
+\midrule
+\hyperref[sec:product]{§6 子群乘积} & 加一个数，把总和补成 0 & 子群的乘积、陪集和指数 \\
+\hyperref[sec:represent]{§7 选代表} & 找出取负以后不动的点 & 群作用、稳定子，见\href{finite-logic-to-aeg.pdf\#subsection.6.3}{卷一 §6.3} \\
+\hyperref[sec:read]{§8 反向检验} & 判断一个式子是否只依赖奇偶 & 同态与商群，特征从 §8.1 学起 \\
+\hyperref[sec:complement]{§9 不变补} & 检查代表相加还在不在集合里 & 直和、不变子群与半单模 \\
+\hyperref[sec:formal-branches]{§10 形式分支} & 分清真实输入和任意符号对 & 仿射作用与共同不动点 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\bigskip
+\noindent\textbf{\color{deepteal}§6\quad 把末步的选择减到两种。}\quad
+读入 \(x\)，先选偶数 \(y\)，再选任意 \(z\)，使 \(x+y+z=0\)。试把 \(x+y\) 总是化成 0 或 1。先遮住末两行，自己填一次。
+\[
+\begin{array}{c|cccc}
+  x&0&1&2&3\\ \hline
+  y&0&0&2&2\\
+  x+y&0&1&0&1\\
+  z&0&3&0&3
+\end{array}
+\]
+第二步后只记奇偶即可。偶数 \(y\) 改不了奇偶，两种状态都少不了。若要保留所有合法走法，光是取 \(y=0\) 就会留下四种和，各要不同的末答。因此 \(w_2=2,\ R_2=4\)。
+
+\medskip
+\noindent\textbf{\color{deepteal}§7\quad 换成负数，刚才的选法还能用吗？}\quad
+要求把输入取负后，所选的数也跟着取负。奇数集合 \(\{1,3\}\) 不动，两个奇数却互换，无法再统一选 1。可以让偶数都变成 0，奇数各自保留。末答前便有 \(0,1,3\) 三种和。两个奇数不能合并，奇偶也不能合并，所以三种刚好。
+
+\medskip
+\noindent\textbf{\color{deepteal}§8\quad 只知道奇偶，能做哪几项检验？}\quad
+试算 \(u_j(x)=jx/4\bmod 1\)，其中 \(j=0,1,2,3\)。把 \(x\) 换成 \(x+2\)，检验值改变 \(j/2\bmod 1\)。只有 \(j=0,2\) 不受影响，\(u_2\) 在偶数上取 0，在奇数上取 \(1/2\)。
+
+\medskip
+\noindent\textbf{\color{deepteal}§9\quad 选了代表，相加还封闭吗？}\quad
+先不要求取负对称。给偶数和奇数各选一个代表，若它们要组成子群，就必须选 0。另一个选 1 或 3 都不行，因为任何奇数加自己都得 2。这里有集合截面，却没有加法补。
+
+\medskip
+\noindent\textbf{\color{deepteal}§10\quad 输入矛盾，还能规定答法吗？}\quad
+读同一个数的奇偶两次，最后答奇偶。真实输入只有“偶偶、奇奇”，形式输入还有“偶奇、奇偶”。总答第二次读数，在四种输入上都有定义，整体平移时答案也跟着平移。再看\hyperref[ex:fixed-pair]{八世界例子}，找出这个办法失效的原因。
+
+\medskip
+\noindent\hyperref[guide:local]{查本段符号}\qquad
+\hyperref[ex:paper]{用纸条题比较正向和反向}
+\clearpage
+\phantomsection\label{guide:local}\hypertarget{symbols}{}
 \addcontentsline{toc}{section}{§§6--10 符号表：过了切口，还要记住什么？}
 {\noindent\Large\bfseries\color{deepblue}§§6--10 符号表：过了切口，还要记住什么？\par}
 \medskip
-在竖线处停下：读 \(x\)，读 \(y\) \(\ \big|\ \) 再读 \(x\)，报告 \(y\)。只答最后一问，竖线左边要留下 \(y\)。若要判断竖线两边能否来自同一个世界，还得留下 \(x\)。
+\hyperref[guide:prep]{回到四个余数}。\quad 在竖线处停下：读 \(x\)，读 \(y\) \(\ \big|\ \) 再读 \(x\)，报告 \(y\)。只答最后一问，竖线左边要留下 \(y\)。若要判断竖线两边能否来自同一个世界，还得留下 \(x\)。
 
 \medskip
 \begingroup
@@ -570,6 +628,9 @@ P_k=M_{0,k},\quad F_k=M_{k,m}.
 \tag{6.1}
 \]
 例如两两可交换 \(H_iH_j=H_jH_i\) 就足以保证；但元素本身不必交换。记 \(S\) 为 split 步集合、\(C\) 为 choice 步集合。
+
+\noindent\textbf{代回四个余数。}\quad
+\hyperref[guide:prep]{预备题}用加法写群运算，\(A=\mathbb Z/4\)，三步为 \(S(A),C(\{0,2\}),C(A)\)。在 \(k=2\) 处，\(P_2=F_2=A\)。下面的乘积公式只有第 1 步贡献因子 \([A:\{0,2\}]=2\)。先用它核对 \(w_2=2\) 和 \(R_2=4\)。
 
 \begin{theorem}[保留全部后续，定理 6]\label{thm:product}
 普通获胜策略存在，当且仅当每个 split 步 \(i\) 都有 \(H_i\le F_i\)。此时有一份普通策略在\textbf{每个切割同时}达到最小：
@@ -643,7 +704,7 @@ S(S_3),\quad C(A),\quad C(B),\quad C(A).
 现在让 \(\Gamma\le\Aut(A)\) 保持每个菜单子群 \(H_i\)。它按自同构作用在字母与乘积上。对任意子群 \(N\)（不必正规）记 \(A/N\) 为左陪集集；\(\Gamma\) 的等变策略要在这些陪集上定义。
 
 \noindent\textbf{固定一个集合和固定其中一点}\quad
-若一个变换把陪集中的两个点交换，陪集整体没变，两个点却都动了。因此挑代表时先问：所有保持这个陪集的变换，是否共同留住其中一个点？这正是\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3} 的稳定子问题。
+若一个变换把陪集中的两个点交换，陪集整体没变，两个点却都动了。因此挑代表时先问：所有保持这个陪集的变换，是否共同留住其中一个点？回想\hyperref[guide:prep]{奇数 1 和 3 互换}，这正是\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3} 的稳定子问题。
 
 \begin{theorem}[集合截面，定理 7]\label{thm:set-section}
 对全部不变子群组成的菜单，每个可行序列都有等变策略达到全部 \(w_k\)，当且仅当每个 \(\Gamma\)-不变子群 \(N\) 都有 \(\Gamma\)-等变的\textbf{集合截面}
@@ -821,10 +882,16 @@ W_k=p^{d_k},\qquad
 现在固定有限 Abelian \(V\) 和 \(\Gamma\le\Aut(V)\)，使用全部 \(\Gamma\)-不变核 \(K_i\)（允许重复）、全部特征群和仿射作用 \(V\rtimes\Gamma\)。
 
 \begin{keybox}[先看“每个”的范围]
-§7 给每个陪集挑一个代表。若代表们还对加法和取负封闭，就形成一个补子群 \(H\)。再要求换标架后这批代表仍是同一批，便得到不变补。“半单”在这里可以直接读成每个不变子群都有这样的补。
+§7 问能否给每个陪集挑一个代表。若代表们还对加法和取负封闭，就形成一个补子群 \(H\)。再要求换标架后这批代表仍是同一批，便得到不变补。“半单”在这里可以直接读成每个不变子群都有这样的补。
 
 这里要问的是：固定 \(V,\Gamma\)，\textbf{每一条}可行的读取序列，是否都能在\textbf{所有切口同时}达到下界？只在纸条题里算得相等，不能推出这个整体结论。
 \end{keybox}
+
+\begin{examplebox}[同样四个元素，换一种加法]
+\hyperref[guide:prep]{模 4 的偶数子群}找不到加法补。改在 \(V=\mathbb F_2^2\) 中按位相加，令 \(N=\{00,10\}\)。试选 \(H=\{00,01\}\)。这次 \(01+01=00\)，而且每个 \((x,y)\) 都唯一写成 \((x,0)+(0,y)\)。没有非平凡的帧变换时，这就是不变补。
+
+做下面的三步测试：先读完整的 \((x,y)\)，再读 \(v+N\)（只给出 \(y\)），最后答完整的 \((x,y)\)。第一步只记 \(x\)，再用新读到的 \(y\) 补齐。固定 \(y\) 时两种 \(x\) 必须分开，所以第一步恰需两个状态。两坐标一起平移时，记下的 \(x\) 也按第一坐标平移。
+\end{examplebox}
 
 \begin{theorem}[不变补，定理 9]\label{thm:invariant-complement}
 以下条件等价：
@@ -895,6 +962,7 @@ W_k=p^{d_k},\qquad
 \end{proof}
 
 \begin{examplebox}[八个世界里的十六个形式对]
+\phantomsection\label{ex:fixed-pair}
 取 \(V=\mathbb F_2^3\)，\(\Gamma=\langle\sigma\rangle\)，\(\sigma(a,b,c)=(a+b,b,c)\)。令
 \[
 H=\langle e_3\rangle,\qquad K=\langle e_1+e_3\rangle.
@@ -907,7 +975,13 @@ H=\langle e_3\rangle,\qquad K=\langle e_1+e_3\rangle.
 \[
 g(a,b,c)=(a+b,b,c+1)
 \]
-固定；它固定这两个读数，却不能固定任何一个完整答案。于是这个三步序列要求“最后报告世界”时，等变证明的代价是无穷大。
+固定。把两个陪集逐点列出来，就能亲手检查这件事：
+\[
+ \underbrace{000\longleftrightarrow001}_{H}
+ \qquad\qquad
+ \underbrace{010\longleftrightarrow111}_{e_2+K}.
+\]
+两个集合不交，因此这对读数不可能来自同一个世界。\(g\) 在各集合内部交换两个元素，读数对整体不变。若有等变答案，它也必须在 \(g\) 下不变。但 \(g\) 总翻转最后一位，八个世界一个也固定不了。这里要求答出完整世界，照抄一个陪集已经不够。由 (10.1)，三步序列没有等变证明。
 \end{examplebox}
 
 \subsection{在可达界上：链条件}
@@ -1030,7 +1104,7 @@ g(a,b,c)=(a+b,b,c+1)
 \(R_k\) & 后缀残差宽度；\(R_k=|\{L(h):h\in X_k\}|\).\\
 \(B_k\) & 保留所有等变局部问答的最小宽度；公式 (3.2).\\
 \(U_k\) & 重放所有指定等变策略在第 \(k\) 层的最小宽度.\\
-\(\mathsf D_k\) & 重放冲突图；边上连接不能共状态的同层历史.\\
+\(G_k^{\mathrm{conf}}\) & 重放冲突图；边上连接不能共状态的同层历史.\\
 \(E_k\), \(C_\Gamma\) & \(E_k=\min_\tau e_k(\tau)\)，而 \(C_\Gamma=\min_\tau\sum_k e_k(\tau)\)。\\
 \(w_k\) & 群乘积、区间乘积为子群时的普通最优宽度.\\
 \(P_k,F_{k,j},W_k\) & 有限 Abelian 观察的过去交、未来交、答案义务乘积.\\
@@ -1042,7 +1116,7 @@ g(a,b,c)=(a+b,b,c+1)
 \end{longtable}
 
 \section{自检练习}\label{sec:practice}
-\noindent 做完一组后，可到第 \pageref{sec:answers} 页的\hyperref[sec:answers]{参考解答}核对。
+\noindent 做完一组后，可到\hyperref[sec:answers]{\AnswerPage}的\hyperref[sec:answers]{参考解答}核对。
 
 \begin{exercisebox}[先自己想，再看对应章节]
 \begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=0.1em,parsep=0pt]

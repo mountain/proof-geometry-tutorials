@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build the one-file reading edition from the three XeLaTeX PDFs (pypdf 6)."""
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import shutil
 import re
 import subprocess
 from tempfile import TemporaryDirectory
@@ -53,20 +55,45 @@ def copy_outline(writer, book, offset, items, parent):
             last = writer.add_outline_item(item.title, index, parent=parent, fit=fit)
 
 
+def typeset(name, offset, work):
+    """Keep bound-only footers and references out of the standalone PDFs."""
+    folder = work / name
+    (folder / "tools").mkdir(parents=True)
+    shutil.copyfile(TOOLS / "bound.tex", folder / "tools" / "bound.tex")
+    filename = name + ".tex"
+    source = (ROOT / filename).read_text(encoding="utf-8")
+    (folder / filename).write_text(r"\def\BookOffset{%d}" % offset + "\n" + source,
+                                   encoding="utf-8")
+    subprocess.run(["latexmk", "-norc", "-xelatex", "-interaction=nonstopmode",
+                    "-halt-on-error", "-file-line-error", "-latexoption=-no-shell-escape",
+                    filename], cwd=folder, check=True)
+    log = (folder / (name + ".log")).read_text(encoding="utf-8")
+    if any(x in log for x in ("undefined references", "Overfull", "Missing character")):
+        raise ValueError(f"Check references and typography in {name}")
+    return PdfReader(folder / (name + ".pdf"))
+
+
 def bind():
-    books = {name: PdfReader(ROOT / (name + ".pdf")) for name in VOLUMES}
-    offsets = {}
+    offsets, counts = {}, {}
     size = 1
-    for name, book in books.items():
+    for name in VOLUMES:
         offsets[name] = size
-        size += len(book.pages)
+        counts[name] = len(PdfReader(ROOT / (name + ".pdf")).pages)
+        size += counts[name]
+    with TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=3) as pool:
+        builds = {name: pool.submit(typeset, name, offset, Path(folder))
+                  for name, offset in offsets.items()}
+        books = {name: job.result() for name, job in builds.items()}
+    for name, book in books.items():
+        if len(book.pages) != counts[name]:
+            raise ValueError(f"Page count mismatch for {name}. Recompile the standalone PDFs.")
     index = guide(books, offsets)
     writer = PdfWriter()
     writer.add_metadata({"/Title": "证明的几何：真假、路径与宽度（三卷合订本）",
                          "/Author": "据苑明理的论文与研究札记整理"})
     writer.add_page(index.pages[0])
     writer.add_outline_item("阅读路线", 0, bold=True)
-    sources = [None]
+    sources = ["reader"]
     for name, book in books.items():
         for page in book.pages:
             writer.add_page(page)
@@ -76,6 +103,8 @@ def bind():
 
     # Each volume has its own 'section.1', 'page.1', etc. Resolve names in the
     # source or target volume before replacing links by explicit destinations.
+    offsets["reader"] = 0
+    books["reader"] = index
     targets = {name: book.named_destinations for name, book in books.items()}
     links = 0
     for name, page in zip(sources, writer.pages, strict=True):

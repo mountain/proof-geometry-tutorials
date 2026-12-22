@@ -1,0 +1,14 @@
+% Loaded only when tools/bind.py builds a volume with a known page offset.
+\usepackage{refcount}
+\newcommand{\BoundNumber}[1]{\number\numexpr\BookOffset+#1\relax}
+\renewcommand{\AnswerPage}{合订本第 \BoundNumber{\getpagerefnumber{sec:answers}} 页（\VolumeName 第 \pageref*{sec:answers} 页）}
+\renewcommand{\contentsname}{\VolumeName 目录\quad{\normalfont\small 以下为分卷页码，见左下角}}
+\makeatletter
+\renewcommand{\ps@plain}{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\small
+    \rlap{\VolumeName 第 \thepage\ 页}\hfil
+    \href{reader.pdf}{回到阅读路线}\hfil
+    \llap{\color{deepblue}\bfseries 合订本第 \BoundNumber{\value{page}} 页}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
