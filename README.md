@@ -13,7 +13,7 @@
 ## 卷一：《真假、路径与曲面》
 
 - `finite-logic-to-aeg.tex` — 源文件
-- `finite-logic-to-aeg.pdf` — 35 页（第二版视角修订）
+- `finite-logic-to-aeg.pdf` — 36 页（第二版视角修订）
 
 内容：加权真值世界的距离 → 蕴含的度量介于解释 → 由距离恢复连接词 → 插值区间与双曲面积 → 连接词作为输送算子 → 柱集、伴随与见证的等变选择 → 决策树与可观察复形 → Cayley 模型与 Γ₄ → Eisenstein 整数、L 形最短距离图与 Goldberg 细分 → 三方向、三重覆盖和证明输送 → Γ₄ 与 Eisenstein 乘法在有限域边界上的会合 → 融合图景与开放问题。
 
@@ -31,11 +31,15 @@
 ## 卷三：《证明宽度与等变记忆：有限见证塔》
 
 - `proof-width.tex` — 源文件
-- `proof-width.pdf` — 20 页
+- `proof-width.pdf` — 21 页
 
 内容：split/choice 策略与 witness tower；后缀残差 \(R_k\) 与最小语言商；局部等变选择 \(B_k\) 与稳定子必须保留；重放策略的冲突图 \(U_k\)；单棵证明 \(E_k,C_\Gamma\) 及逐切最小与全局最小的无界差距；区间子群乘积的精确宽度；群作用的集合截面；有限 Abelian 世界中的正向观察、反向字符检验与仿射证明；\(p^{r_k}=p^{d_k}p^{r_k-d_k}\)；不变补与三个宽度同时可达；形式分支的存在性；有限检查与边界。
 
 主要依据：Mingli Yuan, *Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies*, Hexagon 2612.04944v1 (R2, 2026-12-20)，以及其前作 *A Geometry of Proof* (2612.04209v1)、*Moving Observers in Finite Logic* (2612.04202v1)。
+
+## 核验例题
+
+用 Python 3.10 或更新版本在仓库根目录执行 `python3 -I checks/check.py`。程序不访问网络。覆盖范围和验证器版本见[复算说明](checks/README.md)。卷二的全库计量引自研究札记，程序只检查所列小型数据库和印出的高度函数。
 
 ## 编译
 
