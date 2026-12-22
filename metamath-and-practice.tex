@@ -352,7 +352,7 @@ demo $p |- P $= wq wp maj2 min2 mp $.
 两行中的 \texttt{w2} 都能合法应用。乙直到最后比较目标才失败。它的最外层前件是 \(p\)，目标要求 \(q\)。即使两个公式都恒真，\texttt{wff} 要求构造的仍是给定的符号串。
 
 \textbf{亲自运行。}\quad \url{https://github.com/mountain/proof-geometry-tutorials}\par
-下载\href{https://github.com/mountain/proof-geometry-tutorials/archive/1f8a960608ef10c15e11728dab0b729aad215ffb.zip}{配套源码 ZIP}（提交 \href{https://github.com/mountain/proof-geometry-tutorials/tree/1f8a960608ef10c15e11728dab0b729aad215ffb}{\texttt{1f8a960608ef}}）。解压后进入含 \texttt{checks/} 的根目录，用 Python 3.10 或更新版本执行
+下载\href{https://github.com/mountain/proof-geometry-tutorials/archive/2b91b06d6425415ed3ea66ce48cbccb9b35174c4.zip}{配套源码 ZIP}（提交 \href{https://github.com/mountain/proof-geometry-tutorials/tree/2b91b06d6425415ed3ea66ce48cbccb9b35174c4}{\texttt{2b91b06d6425}}）。解压后进入含 \texttt{checks/} 的根目录，用 Python 3.10 或更新版本执行
 \begin{verbatim}
 python3 -I checks/vendor/mmverify.py checks/cases/wnew.mm -v 4
 python3 -I checks/check.py
@@ -982,9 +982,10 @@ H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5. \tag{7.6}
 \begin{center}
 \texttt{python3 -I replay/run.py --note 12 --out lab}
 \end{center}
-打开 \texttt{lab/12/}。先把最右列遮住，再按下面三个问题核对。
+打开 \texttt{lab/12/}。先从调用表里数一数，再按下面四个问题核对。
 \begin{enumerate}[leftmargin=1.6em]
-\item \texttt{7-callers.csv} 为什么有 401 行数据？一行是一对“调用者、被调引理”。对第一列去重，得到 383 条证明。把第三列相加才得到 491 处调用。
+\item \texttt{7-callers.csv} 为什么有 401 行数据？一行是一对“调用者、替换规则”。对第一列去重，得到 383 条证明。把第三列相加才得到 491 处调用。
+\item 第二列只有 9 个不同的名字，为什么还要为 15 条引理付费？先找 \texttt{g12t3}，它在一条证明里用了三次。再看 \texttt{7-cost.csv} 第一行的 \texttt{needed}。除了规则本身，还要用 \texttt{g12g3} 证明共用前提，规则内部又用了 \texttt{g12m}。三份声明各付一次，共 \(533+281+275=1{,}089\) 字节。对全部调用者做同样的事，取并集才得到 15 个名字。
 \item \texttt{7-cost.csv} 中，取 \texttt{all} 一行。用毛收益扣掉建立引理的代价。再到 \texttt{results/counts.json} 比较 \texttt{cost} 下的 \texttt{base} 和 \texttt{global} 两项 \texttt{file\_bytes}。两次都应得到 6,074。
 \item \texttt{7-coefficients.csv} 的五个系数之和是多少？从起始高度中扣除这个数，便得到 \(44{,}675-315=44{,}360\)。换成字节，能照样只算这五项吗？回到前两张表检查计费范围。
 \end{enumerate}
@@ -1367,7 +1368,7 @@ B_n&=C_n\to R,\qquad B_0=P\to R.
 \section{材料来源与版本说明}
 
 仓库 \url{https://github.com/mountain/proof-geometry-tutorials}\par
-下载\href{https://github.com/mountain/proof-geometry-tutorials/archive/1f8a960608ef10c15e11728dab0b729aad215ffb.zip}{源码包}（固定提交 \href{https://github.com/mountain/proof-geometry-tutorials/tree/1f8a960608ef10c15e11728dab0b729aad215ffb}{\texttt{1f8a960608ef}}）。在根目录运行 \texttt{python3 -I checks/check.py} 可离线核验小型数据库，并枚举 (7.6)、(8.5) 印出的函数。
+下载\href{https://github.com/mountain/proof-geometry-tutorials/archive/2b91b06d6425415ed3ea66ce48cbccb9b35174c4.zip}{源码包}（固定提交 \href{https://github.com/mountain/proof-geometry-tutorials/tree/2b91b06d6425415ed3ea66ce48cbccb9b35174c4}{\texttt{2b91b06d6425}}）。在根目录运行 \texttt{python3 -I checks/check.py} 可离线核验小型数据库，并枚举 (7.6)、(8.5) 印出的函数。
 \par\smallskip
 \noindent\textbf{回到原库。}用 Python 3.11 或更新版本运行 \texttt{python3 -I replay/run.py}，核对五包的文件及结果记录。追加 \texttt{--full} 才会下载固定依赖、重建改写、运行原生及独立核验器，并重新计算指标和 385 个开关的界。需 Git 与 C 编译器。只做 §8，可再加 \texttt{--note 13}。核验器逐项覆盖范围见 \texttt{replay/README.md}。
 

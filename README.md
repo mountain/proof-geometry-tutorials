@@ -97,7 +97,7 @@
 
 ## 在本地核验例题
 
-可直接[下载例题核验快照 ZIP](https://github.com/mountain/proof-geometry-tutorials/archive/1f8a960608ef10c15e11728dab0b729aad215ffb.zip)，固定在[提交 1f8a960608ef](https://github.com/mountain/proof-geometry-tutorials/tree/1f8a960608ef10c15e11728dab0b729aad215ffb)。压缩包用于复算，内含的是排版定稿前的 PDF，阅读请用本页顶部的合订本。解压后进入含 `checks/` 的根目录，使用 Python 3.10 或更新版本运行。核验过程不访问网络。
+可直接[下载例题核验快照 ZIP](https://github.com/mountain/proof-geometry-tutorials/archive/2b91b06d6425415ed3ea66ce48cbccb9b35174c4.zip)，固定在[提交 2b91b06d6425](https://github.com/mountain/proof-geometry-tutorials/tree/2b91b06d6425415ed3ea66ce48cbccb9b35174c4)。压缩包用于复算，内含的是排版定稿前的 PDF，阅读请用本页顶部的合订本。解压后进入含 `checks/` 的根目录，使用 Python 3.10 或更新版本运行。核验过程不访问网络。
 
 ```bash
 python3 -I checks/check.py
