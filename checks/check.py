@@ -57,6 +57,10 @@ def repeated_reading():
     readings = []
     for _ in range(4):
         readings.append(-x/y)
+        # In this scaled chart, consecutive readings sum to 1/y.
+        nx, ny = j(x + 1, y)
+        assert F(1) / (readings[-1] - nx/ny) == y
+        assert -readings[-1] * y == x
         x, y = j(x + 1, y)
     assert (x, y) == start and readings == [-1, 3, 7, 3]
 
@@ -83,6 +87,9 @@ def repeated_reading():
         a, b, c = (readings[(i+t) % 4] for t in range(3))
         return (a+c)/2, (c-b)/2, (a-b)/2
 
+    for i in range(4):
+        h, x, y = point(i)
+        assert h*h - x*x - y*y == 1 and h == 3
     u, v = point(1), point(3)
     assert (u, v) == ((3, -2, -2), (3, 2, 2))
     assert u[0]*v[0] - u[1]*v[1] - u[2]*v[2] == 17
@@ -121,6 +128,18 @@ def grids_and_marks():
             grid(n,h,k)
             total+=1
     print(f'Quotient grids: {total} pairs of nonconstant counts, 2 <= n <= 8, all cells OK')
+    # Three marked failures in both orders, but different total savings.
+    four = grid(4, 1, 1)
+    for order, expected in [("abcd", [2, 4, 6]), ("acdb", [2, 2, 4])]:
+        assert [four["abcd".index(w), order.index(w)] for w in "bcd"] == expected
+    # Seam in the unfolded pair of faces. Use the basis 1, eta.
+    # (1+eta)(a+b eta) = (a-b) + (a+2b) eta.
+    m, n = (F(1, 3), F(1, 3)), (F(2, 3), F(-1, 3))
+    assert [(a-b, a+2*b) for a, b in (m, n)] == [(0, 1), (1, 0)]
+    assert [a+b for a, b in zip(m, n)] == [1, 0]
+    x, y = (a-b for a, b in zip(m, n))
+    assert x*x + x*y + y*y == F(1, 3)
+    assert 12 - 3*30 + 3*20 == 2 - 2*10
     excess=grid(5,3,2)
     for name,B in [('Q',set('be')),('P',set('ce'))]:
         A=set('ce')
@@ -130,6 +149,55 @@ def grids_and_marks():
         assert F(sum(x>0 for x in ds),5)==F(sum(ds),25)==F(len(A-B),5)
         assert sum(v==0 for v in excess.values())==19
         print(f'P -> {name}: 19 satisfying pairs, marked excesses {ds}, error {F(sum(ds),25)}')
+
+
+def transport():
+    # Compare the six printed macros with a primitive postfix interpreter.
+    def elementary(word):
+        a, b = word[:2]
+        return (a if a == b else b+a) + word[2:]
+
+    def expand(actions, inputs):
+        # Identity placeholders stand for the already proved input(s).
+        stack = [lambda w: w] * inputs
+        for action in actions:
+            if action == "E":
+                stack.append(elementary)
+            elif action == "L":
+                child = stack.pop()
+                stack.append(lambda w, f=child: w[0] + f(w[1:]))
+            else:
+                assert action == "J"
+                right, left = stack.pop(), stack.pop()
+                stack.append(lambda w, f=left, g=right: g(f(w)))
+        result, = stack
+        return result
+
+    source = (BASE.parent / "finite-logic-to-aeg.tex").read_text(encoding="utf-8")
+    rows = re.findall(r"^\\\(([eSDBum])\\\) & .* & \\\(([ELJ]+)\\\)", source, re.M)
+    assert [rule for rule, _ in rows] == list("eSDBum")
+    run = {rule: expand(word, {"u": 1, "m": 2}.get(rule, 0)) for rule, word in rows}
+    for a, b, c, d in product("ABCD", repeat=4):
+        cases = [
+            ("e", a+b, a if a == b else b+a, True),
+            ("S", a+b+c+d, a+b+d+c, c != d),
+            ("D", a+b+a+b, a+b, a != b),
+            ("B", a+b+a+c, a+c+b, a != b and b != c),
+            ("u", a+b+c+c, a+c+b, b != c),
+            ("m", a+b+c+c, b+a+c, a != b),
+        ]
+        for rule, src, dst, allowed in cases:
+            if allowed:
+                assert run[rule](src+"X") == dst+"X", (rule, src, dst)
+    flag, colors = 2, ""
+    for a, b in [(2, 0), (0, 2), (1, 2)]:
+        colors += "ELJ"[(a - flag) % 3]
+        flag = (flag + b - a) % 3
+    assert colors == "EEJ" and flag == 0
+    # Below length four, only e then plain composition can be used.
+    assert elementary("AAB") == "AB" and elementary("AB") == "BA"
+    assert expand(colors, 0)("AAB") == "BA"
+    print("Flag walk EEJ: all six expansions checked, AAB -> AB -> BA")
 
 
 def witnesses():
@@ -160,6 +228,10 @@ def witnesses():
     assert H & K == {(0,0,0)} and H.isdisjoint(e2K)
     assert {g(v) for v in H}==H and {g(v) for v in e2K}==e2K
     assert not any(g(v)==v for v in V)
+    def cosets(N):
+        return {frozenset(tuple(a^b for a, b in zip(v, w)) for w in N) for v in V}
+    pairs = [h & k for h, k in product(cosets(H), cosets(K))]
+    assert Counter(map(len, pairs)) == {0: 8, 1: 8}
     print('F2^3: a fixed inconsistent pair without any fixed world confirmed')
 
 
@@ -191,6 +263,10 @@ def metamath():
                "does not match proved")
         verify(root / "wrong-mp.mm", mp.replace("wq wp maj2", "wp wq maj2"),
                "essential hypothesis")
+        second = "( A -> ( B -> Z ) ) <-> ( B -> ( A -> Z ) )"
+        assert data["chain"].count(second) == 1
+        wrong = data["chain"].replace(second, " <-> ".join(reversed(second.split(" <-> "))))
+        verify(root / "wrong-chain.mm", wrong, "essential hypothesis")
         verify(root / "nodv.mm", dv.replace("$d x y $.", ""),
                "Disjoint variable violation")
         verify(root / "overlap.mm", dv.replace("x -> y", "x -> x").replace("wx wy", "wx wx"),
@@ -239,6 +315,18 @@ def lattice_and_directions():
             assert [r(x) for x in (p, 0, 4, 1, 2, 3)] == [0, 4, p, 2, 3, 1]
             assert r(3) == 1 and {shift(3, 1), shift(3, -1), j(3)} == {2, 4}
             assert shift(shift(3, -1), -1) == 1
+            # Walk on whole tests rather than on single points.
+            def move(test, f):
+                return frozenset(map(f, test))
+            old = [lambda x: shift(x, 1), lambda x: shift(x, -1), j]
+            first = [move(triangle, f) for f in old]
+            assert first == [{p, 0, 1}, {p, 3, 4}, {p, 0, 3}]
+            assert move(triangle, r) == triangle
+            second = {move(test, f) for test in first for f in old}
+            assert [test for test in second if p not in test] == [{0, 3, 4}]
+            target = move(first[0], r)
+            assert target == {0, 2, 4} and target not in {triangle, *first, *second}
+            assert move(target, r) == first[1]
         assert all(r(x) == shift(j(shift(j(x), (p-1)//2)), -1) for x in points)
         generators = [tuple(shift(x, 1) for x in points), tuple(map(r, points))]
         for group in ("PSL", "PGL"):
@@ -324,6 +412,8 @@ def formula_checks():
             r"e(A,B)=\frac{\#\{w:\delta_w>0\}}{n}",
             r"UJ_{\rm hyp}\eps &(3,7,3)&(3,-2,-2)", r"U^3J_{\rm hyp}\eps &(3,-1,3)&(3,2,2)",
             r"(2,-1),(-1,2)", r"R_E(3)=-1/4=1",
+            r"J_5T^{-1}D=\{0,3,4\}", r"R_ETD=\{0,2,4\}",
+            r"K_{EEJ}(AAB,AB)", r"y=\frac{\sqrt2}{a_0+a_1}",
             r"R_E=T^{-1}J_pT^{(p-1)/2}J_p"]),
         ("metamath-and-practice", [
             r"\Phi_{\rm tr}&=EB_n\to B_0", r"B_n&=C_n\to R",
@@ -338,6 +428,8 @@ def formula_checks():
             r"(R_k)=(1,b,n,1,1)", r"(U_k)=(1,b,n,2,1)",
             r"b=\binom n2", r"C_{\mathrm{all}}=2+b+2n",
             r"[P^{\times}_m:F^{\times}_k]=\prod_{i\le k}[H_i:H_i\cap F^{\times}_i]",
+            r"R_2^{\rm world}=9,\ W_2=3,\ \Delta_2=3", r"J_k=Z_k^\perp",
+            r"M_j=B_j\oplus(M_j\cap L)", r"b-a\in J_{i-1}+K_i",
             r"R_2^{\mathrm{world}}=p^2", r"\Delta_2=p", r"D_2=p",
             r"G_k^{\mathrm{conf}}", r"G_{k+1}^{\mathrm{conf}}", r"w_2=2,\ R_2=4",
             r"\pi\circ s=\mathrm{id}", r"O_k=D_k=E^{\rm aff}_k=W_k"])]:
@@ -459,7 +551,94 @@ def subgroup_example():
     opt=tuple(map(min,zip(*profiles)))
     assert opt==(1,2,2,2,1) and opt in profiles and res==[1,2,6,6,1]
     assert len(interval(1,4))==6
+    # Without the interval hypothesis in §6 the inverse set matters.
+    X, Y = {one, a}, {one, b}
+    xy, yx = sets(X, Y), sets(Y, X)
+    assert sets(xy, X) == S and xy != yx
+    assert {s for s in S if one in sets({s}, yx)} == xy
+    assert len(S & yx) == len(xy) == 4
+    assert len(S)//len(X) * len(X & yx) == 6
     print(f'S3 product: optimum {opt}, residuals {res}, |F1|=6 vs empty product 1')
+
+
+def compatible_choices():
+    # III §§6–7. Encode xy by 2*x+y. In step 2 we can change y.
+    V = range(4)
+    profiles = set()
+    rows_to_costs = {0: set(), 1: set()}
+    for changes in product((0, 1), repeat=4):
+        reached = sorted({v ^ changes[v] for v in V})
+        for moves in product((0, 2), repeat=len(reached)):
+            third = {z ^ t for z, t in zip(reached, moves)}
+            profiles.add((len(reached), len(third)))
+            if reached in ([0, 2], [0, 3]):
+                rows_to_costs[reached[1] % 2].add(len(third))
+    assert (min(a for a, _ in profiles), min(b for _, b in profiles)) == (2, 1)
+    assert (2, 1) in profiles
+    assert rows_to_costs == {0: {1, 2}, 1: {2}}
+
+    # Different menu: the middle choice can only change x.
+    def shear(v):
+        return v ^ (2*(v % 2))
+    costs = []
+    for changes in product((0, 2), repeat=4):
+        z = [v ^ changes[v] for v in V]
+        if all(z[shear(v)] == shear(z[v]) for v in V):
+            assert {z[1], z[3]} == {1, 3}
+            costs.append(len(set(z)))
+    assert min(costs) == 3
+    print("Two-bit choices: simultaneous (2,1), diagonal cannot merge; shear costs 3")
+
+
+def read_sum():
+    # III §§8–10. Numerators of characters are linear forms modulo 3.
+    V = set(product(range(3), repeat=2))
+    words = [(x, y, (x+y) % 3, y) for x, y in V]
+    assert len({(s, y) for x, y, s, _ in words}) == 9
+    assert len({(s, s) for x, y, s, _ in words}) == 3
+    for t in range(3):
+        assert {y for _, y, s, _ in words if s == t} == {0, 1, 2}
+
+    def widths(states):
+        return [len(set(col)) for col in zip(*states)]
+    plans = [[(0, x, x, (s-x) % 3, 0) for x, y, s, _ in words],
+             [(0, 0, y, y, 0) for x, y, s, _ in words]]
+    assert [widths(plan) for plan in plans] == [[1, 3, 3, 3, 1], [1, 1, 3, 3, 1]]
+    for plan in plans:
+        assert all(q[3] == w[3] for q, w in zip(plan, words))
+    X, Y, S, zero = (1, 0), (0, 1), (1, 1), (0, 0)
+
+    def partial_sums(forms, amounts):
+        # k decreases from m to 0. Emit all three possible multiples of y.
+        states = [set() for _ in range(len(forms)+1)]
+        for b in range(3):
+            z = zero
+            states[-1].add(z)
+            for k in reversed(range(len(forms))):
+                z = tuple((a + b*amounts[k]*d) % 3 for a, d in zip(z, forms[k]))
+                states[k].add(z)
+        return states
+
+    def annihilator(group):
+        return {(a, b) for a, b in V if all((a*x+b*y) % 3 == 0 for x, y in group)}
+
+    for plan, amounts in zip(plans, [(1, 0, -1, 1), (0, -1, 0, 1)]):
+        Z = partial_sums([X, Y, S, Y], amounts)
+        assert [len(group) for group in Z] == widths(plan)
+        assert Z[0] == {zero}
+    # Remove the read of y. Construct the state chain from reverse sums.
+    Z = partial_sums([X, S, Y], [1, -1, 1])
+    J = [annihilator(group) for group in Z]
+    kernels = [annihilator({f}) for f in [X, S, Y]]
+    assert J == [V, kernels[0], kernels[2], V]
+    assert [len(V)//len(j) for j in J] == [1, 3, 3, 1]
+    for i in (0, 1):
+        assert J[i] & kernels[i] <= J[i+1]
+        assert {((a+x) % 3, (b+y) % 3) for a, b in J[i] for x, y in kernels[i]} == V
+    assert J[2] <= kernels[2] & J[3]
+    assert {(x, (x+y) % 3) for x, y in V} == V
+    assert {(x, x) for x, y in V} != V
+    print("Reading x+y: both answers work, widths differ at cut 1; dual chain 1,3,3,1")
 
 
 def profile_pair():
@@ -537,6 +716,7 @@ def paper_slip():
 if __name__=='__main__':
     formula_checks()
     geometry()
+    transport()
     repeated_reading()
     lattice_and_directions()
     grids_and_marks()
@@ -546,6 +726,8 @@ if __name__=='__main__':
     replay()
     second_reading()
     subgroup_example()
+    compatible_choices()
+    read_sum()
     profile_pair()
     report_or_defer(2, 3)
     report_or_defer(5, 3)

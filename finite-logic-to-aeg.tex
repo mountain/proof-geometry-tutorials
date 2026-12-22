@@ -1061,6 +1061,7 @@ T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
 \medskip
 \noindent\textbf{\color{deepteal}§11\quad 一步能走到哪里？}\quad
 在模 5 的算术中从 \(z=3\) 出发。因为 \(4\cdot4\equiv1\)，所以 \(R_E(3)=-1/4=1\)。若只准用 \(T(z)=z+1\)、\(T^{-1}\) 和 \(J_5(z)=-1/(2z)\)，一步分别到 \(4,2,4\)，都到不了 1。再走一步试试：\(3\xrightarrow{T^{-1}}2\xrightarrow{T^{-1}}1\)。到达同一点，所需的步数可以不同。
+这里跟踪的是一个点。到 §11.4，把同样的指令同时用在三个点上，再问一步能否省下来。
 
 \bigskip
 \noindent\hyperref[guide:local]{查本段符号}\qquad
@@ -1101,7 +1102,7 @@ T_0=P\wedge Q=Q\wedge R=R\wedge P=\{e\}
 
 \medskip
 \noindent\textbf{只走一小段}\quad
-用\hyperref[ex:two-threes]{§8 的两个 3} 算一次坐标，再看\hyperref[ex:marks]{§9 的两幅图}，在各有 19 个成立格的方阵中找出 \(c\)。想先看三卷怎样相接，可直接读\hyperref[sec:bigpicture]{§12}。
+用\hyperref[ex:two-threes]{§8 的两个 3} 算一次坐标，再看\hyperref[ex:marks]{§9 的两幅图}，在各有 19 个成立格的方阵中找出 \(c\)。再从\hyperref[ex:flag-stack]{三次过边}算出两张叶表，比较\hyperref[ex:moving]{一步和两步能搬到的三点集}。全书的两条线索见\hyperref[sec:bigpicture]{§12}。
 \clearpage
 
 \section{从真假比例到上半平面：Cayley 模型与 \texorpdfstring{\(\Gamma_4\)}{Gamma4}}
@@ -1166,11 +1167,18 @@ U=J_{\rm hyp}T.
 \noindent\textbf{试算第一步。}\quad
 \(J_{\rm hyp}\eps=(1+i)/\sqrt2\)，先平移到 \((3+i)/\sqrt2\)，再取负倒数，得到 \(UJ_{\rm hyp}\eps=(-3+i)/(5\sqrt2)\)。读数从 \(-1\) 变成了 \(3\)。想先试两个更简单的点，可回到\hyperref[guide:prep]{§8 手算题}。
 
-用 \(a_j=a(U^j\tau)\)（下标模 4）可以重建一个三维向量
+\noindent\textbf{认出一个点，要读几次？}\quad
+记 \(a_j=a(U^j\tau)\)，下标模 4。取负倒数把 \(a\) 变号，故
+\[
+ a_1=\frac{x+\sqrt2}{y},\qquad
+ a_0+a_1=\frac{\sqrt2}{y},\qquad
+ y=\frac{\sqrt2}{a_0+a_1},\quad x=-a_0y .
+\]
+两次连续读数就能还原上半平面的点。为什么还读第三次？为了把双曲面上的三个坐标写成读数的\textbf{线性组合}。令
 \[
 P(\tau)=\frac12\bigl(a_0+a_2,\ a_2-a_1,\ a_0-a_1\bigr)=(H,X,Y). \tag{8.5}
 \]
-直接代入可得
+从 \(a_2=(\sqrt2(x^2+y^2)+3x+\sqrt2)/y\) 可验 \(H-X=1/(\sqrt2 y)\) 与 \((H-X)(H+X)=1+Y^2\)，于是
 \[
 H^2-X^2-Y^2=1,\qquad H>0. \tag{8.6}
 \]
@@ -1182,7 +1190,7 @@ H^2-X^2-Y^2=1,\qquad H>0. \tag{8.6}
 \[
 P(\Gamma_4\eps)=\calL. \tag{8.7}
 \]
-而且两个不同格点之间的距离达到可能的最小值，当且仅当其 Lorentz 配对为 3；这些最小边构成一棵四正则树。换句话说，\(\{\infty,4\}\) 的四叉树、Hecke 群的轨道和整数 Lorentz 格是同一个对象的三张脸。自由生成元可取
+写 \(P=(H,X,Y)\)，两个点的 Lorentz 配对为 \(HH'-XX'-YY'\)。不同格点间的距离最小时，配对恰为 3，反之亦然。这些最短边构成一棵四正则树。以 \(\eps\) 为例，四次都读到 1，故 \(P(\eps)=(1,0,0)\)。与它配对得 3 的点必须满足 \(H'=3,\ (X')^2+(Y')^2=8\)。试列出四个整数解，再看图~\ref{fig:orbit}。自由生成元可取
 \[
 A=J_{\rm hyp}U^2,\qquad B=U^{-1}AU,
 \]
@@ -1231,7 +1239,7 @@ A=J_{\rm hyp}U^2,\qquad B=U^{-1}AU,
 
 \subsection{两个小结果：读数与纤维}
 
-\quotedproof\quad Cayley 论文还给了两个展示“局部数值不能决定历史”的定理。对任意奇数 \(m\)，令 \(N_m=(m^2+1)/2\)。在线性轨道上，
+\quotedproof\quad Cayley 论文还给了两个展示“局部数值不能决定历史”的定理。对任意奇数 \(m\)，令 \(N_m=(m^2+1)/2\)。在轨道 \(V=\Gamma_4\eps\) 上，
 \[
 \{\tau\in V:a(\tau)=m\}
 =
@@ -1249,7 +1257,7 @@ A=J_{\rm hyp}U^2,\qquad B=U^{-1}AU,
  U^3J_{\rm hyp}\eps &(3,-1,3)&(3,2,2)
 \end{array}
 \]
-第二眼就能分清。两点的 Lorentz 配对为  \(HH'-XX'-YY'=9+4+4=17\)。
+只用前两列读数就能反算高度。\(3+7=10\) 给出 \(y=1/(5\sqrt2)\)，\(3-1=2\) 给出 \(y=1/\sqrt2\)。两点各自与中心配对得 3，相互配对却为 \(9+4+4=17\)。
 \end{examplebox}
 
 另一个结果是：若 \(\Gamma_4\eps\) 上两个不同点的读数相同，则它们的 Lorentz 配对至少为 17，并且这个下界可以达到（\(m=3,u=1,5\)）。这提示“重复读数是真实的几何现象，不是坐标选择造成的假象”。
@@ -1373,18 +1381,19 @@ A\models B
 \[
  e(A,B)=\frac{\#\{w:\delta_w>0\}}{n}.
 \]
-若各世界权重不同，改为对 \(\delta_w>0\) 的世界求权重和。若世界等权且 \(h+k=n\)，则 \(\mu(A)=\mu(B)\)，每个正绕路量都恰为 \(n\)（\(h,k\) 中至少一个不小于 \(n/2\)）。这时才可按步数求和：
+若各世界权重不同，改为对 \(\delta_w>0\) 的世界求权重和。若世界等权且 \(h+k=n\)，则 \(\mu(A)=\mu(B)\)，每个正绕路量都恰为 \(n\)（\(h,k\) 中至少一个不小于 \(n/2\)）。这时有统一的步数求和公式：
 \[
 \frac{d(A,B)}{2}=e(A,B)
 =\frac{1}{n^2}\sum_{w\in\Omega}\bigl(i(w)+j(w)-\ell(i(w),j(w))\bigr).
 \tag{9.10}
 \]
-\phantomsection\label{ex:marks}\hypertarget{marked-grids}{}在五世界 \(P,Q\) 例中，横轴依次取 \(a,b,d,c,e\)，纵轴自下而上取 \(b,e,a,c,d\)。唯一的反例 \(c\) 的格是 \((3,3)\)，其绕路量为 \(6-1=5\)，于是
+\noindent\textbf{先把同一个世界找回来。}在 \(P\to Q\) 的图里，横轴依次排 \(a,b,d,c,e\)，纵轴自下而上排 \(b,e,a,c,d\)。反例 \(c\) 恰落在 \((3,3)\)，绕路量 \(6-1=5\)，于是
 \[
 \frac{d(P,Q)}2=\frac5{25}=\frac15=e(P,Q).
 \]
 \begin{center}
 \begin{minipage}{.97\linewidth}
+\phantomsection\label{ex:marks}\hypertarget{marked-grids}{}
 \centering
 \begin{tikzpicture}[x=.83cm,y=.83cm,font=\small,
  worldmark/.style={circle,inner sep=1pt,minimum size=5.2mm,fill=deepblue,text=white}]
@@ -1417,7 +1426,14 @@ A\models B
 横轴按前件假在前排列，纵轴按后件真在下排列。每格检验一对世界，实心圆标出同一世界。两图各有 19 个成立格和右上角 6 个失败格。只有左图的 \(c\) 落入失败区。箭头表示换同余代表 \((3,3)-(3,2)=(0,1)\)。空圈不是新增的世界。
 \end{minipage}
 \end{center}
-\noindent\textbf{试遮住所有实心圆。}只看 L 形轮廓，还能判断哪一幅图有反例吗？两幅图的范数都是 19。要判断原来的蕴含，还需知道两轴上哪些位置属于同一世界。
+\noindent\textbf{把实心圆、箭头和两轴的字母一起遮住。}只留编号与 L 形轮廓，还能认出哪幅图有反例吗？两图的范数都是 19。露出轴名后，不看实心圆也能找回同名世界，连线并不总在坐标对角线上。
+
+\begin{examplebox}[换一种排序，误差会变吗？]
+取四个等权世界，\(A=\{b,c,d\}\)，\(B=\{a\}\)，故 \(h=k=1\)。横轴排 \(a,b,c,d\)。纵轴也这样排时，三个反例 \(b,c,d\) 的绕路量依次是 \(2,4,6\)。若按 (9.10) 直接把步数相加除以 16，碰巧得到 \(3/4\)。
+
+现在只把纵轴改排 \(a,c,d,b\)。请先写出三个标记格。它们是
+\((1,3),(2,1),(3,2)\)，绕路量变为 \(2,2,4\)，步数之和除以 16 变成 \(1/2\)。反例仍有三个，误差仍是 \(3/4\)。这里 \(h+k\ne n\)，可以数有多少个正绕路量，不能保证按步数求和给出误差。
+\end{examplebox}
 
 \subsection{Goldberg 细分}
 
@@ -1435,6 +1451,33 @@ A\models B
 \#\{\text{对偶多面体的面}\}=10N+2.
 \]
 对偶多面体有 12 个五边形和 \(10(N-1)\) 个六边形。对 \(\alpha=3+2\eta\)（\(N=19\)），就是 12 个五边形加 180 个六边形。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[scale=2.15]
+\coordinate (A) at (-.5,0); \coordinate (B) at (.5,0);
+\coordinate (C) at (0,.866025); \coordinate (D) at (0,-.866025);
+\coordinate (M) at (0,.288675); \coordinate (N) at (0,-.288675);
+\fill[teal!18] (A)--(M)--(N)--cycle;
+\fill[orange!14] (B)--(M)--(N)--cycle;
+\draw[deepblue,thick] (A)--(C)--(B)--(D)--cycle;
+\draw[deepgold,dashed,thick] (A)--(B);
+\draw[deepteal,thick] (C)--(M)--(A)--(N)--(D) (M)--(B)--(N) (M)--(N);
+\foreach \p/\where/\t in {A/left/0,B/right/1,C/above/\eta,D/below/{1-\eta},M/above left/M,N/below left/{N'}}{
+ \fill[deepblue] (\p) circle (.95pt) node[\where,inner sep=2.2pt] {$\t$};}
+\end{scope}
+\node[anchor=west,align=left] at (2.3,0) {
+ \textbf{两个展开的粗面}\qquad \(\alpha=1+\eta\)\\[5pt]
+ \textcolor{deepblue}{蓝边}\quad 粗三角形的外边\\
+ \textcolor{deepgold}{虚线}\quad 粗面之间的接缝\\
+ \textcolor{deepteal}{绿边}\quad 细网格的一部分\\[5pt]
+ \(M=\eta/\alpha,\quad N'=1/\alpha\)\\
+ 线段 \(MN'\) 的中点为 \(1/2\)。};
+\end{tikzpicture}
+\caption{让细边穿过接缝。两块着色的小三角形都跨过两个粗面，沿虚线剪开会把它们各剪成两块。}\label{fig:seam}
+\end{figure}
+\noindent\textbf{手算一条细边。}取 \(h=k=1\)。两点之差 \((\eta-1)/\alpha\) 长 \(1/\sqrt3\)，所以 \(MN'\) 正是一条细边。面积比 \(N=3\) 给出全球 \(20\cdot3=60\) 个小三角形。沿粗面逐一数完整的小三角形，会漏掉图中的两块。
 
 \begin{remark}[同一范数的两种参数]
 Eisenstein 范数不是单射：例如 \((h,k)=(6,5)\) 与 \((9,1)\) 都给出 \(N=91\)，但最短闭路长度分别为 11 与 10。因此“同一个半径（范数）”可以有不同的返回长度；几何上不能只记 \(N\)，还要记 \(\alpha\) 的方向或参数对。
@@ -1507,13 +1550,15 @@ g=10,\qquad H_1(C,\mathbb Z)\simeq\mathbb Z^{20}. \tag{10.1}
 \]
 这个方向覆盖与 Goldberg 细分参数无关：在同一个展开球面上所有参数给出同一张“标架曲面”。
 
+\noindent\textbf{再数一遍。}把最粗剖分提到覆盖上。每条开边和每个面各有三份，十二个分歧顶点却各只有一份。欧拉示性数为 \(12-3\cdot30+3\cdot20=-18=2-2g\)，与上式相合。
+
 \subsection{旗标图与带颜色的路径}
 
 最粗的 Goldberg 网格有 20 个定向三角面。一个\textbf{旗标}是“面 \(i\) 加上它的一条指定边”，记作
 \[
 3i+r,\qquad i=0,\dots,19,\quad r\in\mathbb Z/3,
 \]
-共 60 个。每走过一面的一条边，就在新面上按下面规则给另一条边定色。若从面 \(i\) 的边 \(a\) 越过邻面 \(j\) 的边 \(b\)，则新余数与其颜色为
+共 60 个。按面朝向把三条边循环编号为 \(0,1,2\)，让指定边 \(r\) 带颜色 0，其余顺次带 1、2。若同一条边在出发面 \(i\) 编为 \(a\)，在邻面 \(j\) 编为 \(b\)，过边时要保留颜色，即 \(b-r'=a-r\)。于是
 \[
 r'=r+b-a\pmod3,\qquad
 \text{颜色}=a-r\pmod3\in\{0,1,2\}. \tag{10.2}
@@ -1524,11 +1569,11 @@ E,\quad L,\quad J.
 \]
 于是颜色词就是曲面上的路径词。每种颜色都是对合：沿原边返回时颜色重复，路径回到原旗标。
 
-但路径词要成为证明，必须满足三条额外条件：
+读一条路径要做三次核对。
 \begin{enumerate}[leftmargin=1.6em]
-  \item 它要能被解析成某棵后序树的动作词；
-  \item 对每个非空前缀，\(\#E-\#J>0\) 且最终 \(\#E-\#J=1\)（证明栈不能在中途取空）；
-  \item 实际连接时中项公式要逐字匹配，不能只匹配“形状”。
+  \item \textbf{能建树吗？} \(E\) 压入一叶，\(L\) 给栈顶添一个父结点，\(J\) 合并栈顶两棵树。非空前缀须有 \(\#E-\#J>0\)，终点须等于 1。这就能唯一读出一棵后序树。
+  \item \textbf{每个结点能用哪条规则？} 颜色只规定取几个输入。下节的表给出具体可做的改写。
+  \item \textbf{公式接得上吗？} 两棵子树相接时，中项公式要逐字匹配。最后还要核对目标的两端。
 \end{enumerate}
 几何上相邻同色对可以直接删去，得到约化词
 \[
@@ -1547,7 +1592,27 @@ W(x_1\cdots x_n)=x_1\to(x_2\to(\cdots\to(x_n\to Z)))
 \[
 T_{pq}=T_q\circ T_p. \tag{10.3}
 \]
-三种颜色下都可能有多条规则。下式用 \(e,S,D,B,u,m\) 缩写相应的派生关系，形式加法保留不同规则带来的见证。共同前件的操作按两个方向理解。正向构造时，\(\Lambda_k A\) 将 \(A\) 中的 \((x,y)\) 提升成 \((px,py)\)，其中 \(|p|=k\)。反向查询时，须先核对并剥去这 \(k\) 个共同前件，再查 \(A\)。
+\noindent\textbf{怎样造出第一张表？}\quad
+给定一行的左词，在词首试下面的规则，未写出的后缀原样保留。小写字母各占一位，重复字母必须相同。右栏用最基本的交换或收缩、添前件、传递三种动作展开（札记 06 §01）。
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+规则 & 词首改写 & 条件 & 基本动作\\
+\midrule
+\(e\) & \(ab\mapsto ba\) 或 \(aa\mapsto a\) & 交换时 \(a\ne b\) & \(E\)\\
+\(S\) & \(abcd\mapsto abdc\) & \(c\ne d\) & \(ELL\)\\
+\(D\) & \(abab\mapsto ab\) & \(a\ne b\) & \(ELEELJJ\)\\
+\(B\) & \(abac\mapsto acb\) & \(a\ne b,\ b\ne c\) & \(ELEELJJ\)\\
+\midrule
+\(u\) & \(abcc\mapsto acb\) & \(b\ne c\) & \(ELLELJJ\)\\
+\(m\) & \(abcc\mapsto bac\) & \(a\ne b\) & \(EELLJJJ\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+路径上的一个 \(E\) 可以选前四行中的任一可用规则。例如 \(S\) 先对尾部的 \(cd\) 做 \(E\)，再依次添回 \(b,a\)。末两行只给出\textbf{追加}的动作。用 \(u\) 时栈上已有一份证明，用 \(m\) 时已有两份，先后相接再改写终点。单独从空栈读这两串都会失败。
+
+\(\Lambda_k A\) 把 \(A\) 的 \((x,y)\) 提升成 \((px,py)\)，其中 \(|p|=k\)。反查时先核对并剥去共同前件。\([T]\) 对应连续三次添前件。加号保留所有可行选择及重数。
 \[
 \begin{aligned}
 K_E&=e[E]+S[S]+D[D]+B[B],\\
@@ -1555,19 +1620,29 @@ K_L(A)&=(\Lambda_1A)[L]+(\Lambda_3A)[T]+(A\cdot u)[U],\\
 K_J(A,B)&=(A\cdot B)[J]+(A\cdot B\cdot m)[M],
 \end{aligned}
 \]
-其中 \(\cdot\) 是关系复合，\(\Lambda_k\) 要求 \(k\) 个共同前件，\([r]\) 只是在见证上记下所用规则。于是有\textbf{输送引理}：
+这里 \((A\cdot B)(x,y)=\sum_z A(x,z)B(z,y)\)，乘号拼接两份见证，\([r]\) 记录所用规则。对通过栈高检验的 \(t\)，记最后一张表为 \(K_t\)。\textbf{输送引理}断言
 \[
 K_t(x,y)\neq\varnothing
 \iff
 \text{颜色词 }t\text{ 能解析为 }W(x)\leftrightarrow W(y)\text{ 的合法标注证明}. \tag{10.4}
 \]
-系数还计数不同的合法标注。第 5 节的算子输送真值，这里要追踪每一步的见证。
+\hereproof\quad 按后序树归纳。叶表恰列出前四行的可用改写。一元结点保留全部添前件或追加 \(u\) 的选择。二元结点的每份见证唯一分解出两棵子树的见证、中项和是否追加 \(m\) 的选择，反向拼接也逐一可行。因此系数还数出了合法标注的份数。
 
-\begin{examplebox}[把一次合并放在栈上看]
-只看 \(J\) 的传递分支。给两个叶子分别提供 \(A\leftrightarrow B\) 和 \(B\leftrightarrow C\) 的已证见证。依次压入两张表再合并，栈高为 \(1,2,1\)。合并时两表通过中项 \(B\) 相接，留下 \(A\leftrightarrow C\)。
+\begin{examplebox}[同走三条边，为什么只接得上一对叶子？]
+\phantomsection\label{ex:flag-stack}\hypertarget{flag-stack}{}从面 \(i\) 的旗标 \(r=2\) 出发。先跨到 \(j\)，沿原边回来，再从另一条边到 \(k\)。遮住右边三列，用 (10.2) 算颜色，再查上表。取两个不同的字母 \(A,B\)。
+\[
+\begin{array}{c|ccc|cc|l}
+\text{过边}&r&a&b&r'&\text{颜色}&\text{选中的表项}\\ \hline
+ i\to j&2&2&0&0&E&AAB\mapsto AB\\
+ j\to i&0&0&2&2&E&AB\mapsto BA\\
+ i\to k&2&1&2&0&J&AAB\mapsto BA
+\end{array}
+\]
+第一叶收缩 \(AA\)，第二叶交换 \(AB\)。栈高为 \(1,2,1\)。前两步回到原旗标，此时栈上正好有两份见证，靠相同的 \(W(AB)\) 接起来。
 
-若第二张表只提供 \((B\wedge B)\leftrightarrow C\)，高度依然是 \(1,2,1\)，却少了一份把 \(B\) 接到 \(B\wedge B\) 的见证。到\href{metamath-and-practice.pdf#subsection.3.2}{卷二 §3.2}，可对照 \texttt{bitri} 的匹配条件。本例只演示关系复合，叶子的可用性由输入给定。
+若把第二叶换成 \(BA\mapsto AB\)，它单独合法，接头却变成 \(W(AB)\) 对 \(W(BA)\)。能另选规则把终点改成 \(AB\) 吗？从 \(AAB\) 起，两次输入都短于四个字母，只有 \(e\) 可用，末尾也不能追加 \(m\)。所以 \(K_{EEJ}(AAB,BA)\) 有一份见证，\(K_{EEJ}(AAB,AB)\) 为空。
 \end{examplebox}
+\noindent 对照\href{metamath-and-practice.pdf#subsection.3.2}{卷二 §3.2} 的 \texttt{bitri}，两边都要核对中项。可用 \texttt{checks/cases/chain.mm} 单独试这次拼接。这里的 \(EEJ\) 记录三次过边，送给 Metamath 核验时还需具体的公式、代换和证明标签。
 
 \begin{cautionbox}[三条不能跳过的界线]
 \begin{enumerate}[leftmargin=1.4em]
@@ -1687,6 +1762,7 @@ D=\{z:hk(h+k)=0\}=\{\infty,0,-1\}. \tag{11.3}
 }
 \end{tikzpicture}
 \caption{模 5 的两个三循环。五个剩余类再添 \(\infty\)，射影直线共有六点。左边三个点正是检验集 \(D\)。}
+\label{fig:mod-five}
 \end{figure}
 \noindent\textbf{核对过渡。}遮住箭头。\(R_E(4)\) 的分母为零，故要走到 \(\infty\)；\(R_E(1)=-1/2=2\)，因为 \(2\cdot2=-1\bmod 5\)。试从 \(2\) 出发，看看三步后能否回来。
 
@@ -1710,6 +1786,9 @@ R_E=T^{-1}J_pT^{(p-1)/2}J_p. \tag{11.6}
 \]
 所以两套字母表 \(\langle T^{\pm1},J_p\rangle\) 与 \(\langle T^{\pm1},J_p,R_E^{\pm1}\rangle\) 生成同一个有限群；在给定步数限制下，可实现的检验可能不同。试回想\hyperref[guide:prep]{模 5 时从 3 走到 1} 的例子。若任意长的词都算一次报告，两套字母表给出完全相同的可选检验。
 
+\noindent\textbf{为什么只查 2？}\quad
+射影矩阵乘一个非零数 \(\lambda\)，行列式就乘 \(\lambda^2\)。因此恰好是行列式为平方的类可以缩放到行列式 1。\(T,R_E\) 都有行列式 1 的代表，且 \(R_ET^{-1}(z)=-1/z\)。\(T\) 的幂给出上三角初等变换，用负倒数共轭便得到下三角初等变换，二者可做消元。再看 \(J_p\) 的矩阵 \(\left(\begin{smallmatrix}0&-1\\2&0\end{smallmatrix}\right)\)，它的行列式正好是 2。模 5 的非零平方只有 1、4，故此例会扩群。
+
 \begin{keybox}[\(\Gamma_4\) 与 Eisenstein 的接口不是子群关系]
 \[
 \Gamma_4\subset PSL_2(\mathbb R)\quad\text{来自 }\mathbb Q(\sqrt2)\text{ 的四叉树；}\qquad
@@ -1731,6 +1810,19 @@ R_E(z)=-\frac1{z+1},\quad D=\{\infty,0,-1\}.}
   \item 若 \(R_E\in\langle T,J_p\rangle\)，加入 \(R_E\) 作为一步指令不改变任意长词可达的检验集合。但在固定步数内，可达的检验集合可能增多。
   \item 当 \(p=11\) 时，\(D\) 的轨道在 \(PSL_2\) 与 \(PGL_2\) 下都覆盖全部 \(\binom{12}{3}=220\) 个三点集。前者的集合稳定子只含偶置换，任选一种定向都可一致输送。后者还含反射，因而不能一致选择定向。两个具体闭路分别是 \(R_E\) 与 \(L=P^{-1}J_pP\)（其中 \(P=T^{-1}J_pTJ_p\)）：\(R_E\) 保持 \(D\) 上两个循环方向，\(L\) 固定顶点 \(\infty\)，并交换 \(0,-1\)。在三个顶点与两种定向组成的五元集上，二者没有共同不动点。这又是“每个变换有不动点不等于全群有共同不动点”的例子。
 \end{itemize}
+
+\clearpage
+\begin{examplebox}[移动一个点与移动整套检验]
+\phantomsection\label{ex:moving}
+在图~\ref{fig:mod-five} 上，\(R_E\) 一步把 3 送到 1，却把 \(D=\{\infty,0,4\}\) 送回自身。请先把下面的三个旧指令各用一次，特别留意哪个像不含 0。
+\[
+ T D=\{\infty,0,1\},\qquad T^{-1}D=\{\infty,3,4\},\qquad
+ J_5D=\{\infty,0,3\}.
+\]
+把原来的 \(D\) 也算在内，新增 \(R_E^{\pm1}\) 没有扩大一步以内的选择。第二步呢？先做 \(T\)，再做 \(R_E\)，得到 \(R_ETD=\{0,2,4\}\)。
+
+用旧指令要让 \(\infty\) 消失，第二步只能做 \(J_5\)，且第一步的像里不能有 0。于是只剩 \(J_5T^{-1}D=\{0,3,4\}\)。这就排除了所有两步以内的旧路线。若第二步换成 \(R_E^{-1}\) 呢？倒着读箭头会回到旧集合 \(\{\infty,3,4\}\)。
+\end{examplebox}
 
 \begin{remark}[看得到多远]
 第 11 节的有限域群作用是“移动检验/决策树”的算术层。它与第 10 节 Goldberg 网格上的证明输送共享 \(D\) 和三个方向，但\textbf{不是同一个作用}：前者作用在 \(\mathbb P^1(\mathbb F_p)\) 的点上，后者是 Goldberg 三角剖分旗标图上的路径词。两者通过 \(\Lambda_E/2\Lambda_E\) 与同一个 \(h+k\eta\) 关联；不能把一个的路径同调当成另一个的群元素。

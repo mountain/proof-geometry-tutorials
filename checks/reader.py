@@ -57,9 +57,10 @@ def check():
     assert "/PageLabels" in book.root_object
     assert book.page_labels == [str(i) for i in range(1, len(pages)+1)]
     samples = {
-        "一": ["从参数矩形到上半平面", "同一组五个候选", "四层融合图。四层依次为", "四个邻点"],
+        "一": ["从参数矩形到上半平面", "同一组五个候选", "四层融合图。四层依次为", "四个邻点", "让细边穿过接缝", "同走三条边"],
         "二": ["两行中的", "多出的七条从哪里来", "展开总量相对降幅"],
-        "三": ["同一座见证塔", "从乘积到交集", "三卷双轴地图", "决定能忘掉什么的"],
+        "三": ["同一座见证塔", "从乘积到交集", "三卷双轴地图", "决定能忘掉什么的",
+              "先在每列圈一个点", "一行能合并", "亲手造出状态链"],
     }
     matched = chinese_text(book, pages, ["证明的几何", "四小时研讨班", *sum(samples.values(), [])])
     print(f"Chinese extraction: {matched} bound Fandol subsets with ToUnicode")
@@ -79,6 +80,22 @@ def check():
         single = text_pages(ROOT / (name + ".pdf"))
         separate = PdfReader(ROOT / (name + ".pdf"))
         chinese_text(separate, single, samples[volume])
+        if volume == "一":
+            # A correct page number can still lead to the paragraph before a diagram.
+            grid = separate.get_destination_page_number(separate.named_destinations["marked-grids"])
+            assert "实心圆标出同一世界" in single[grid]
+            bound_grid = offset + grid + 1
+            assert "实心圆标出同一世界" in pages[bound_grid-1]
+            assert bound_grid in links[0]
+            sources = [i for i, t in enumerate(single) if
+                       "五世界的两幅图" in t or "§9的两幅图" in t]
+            assert len(sources) == 2
+            assert all(bound_grid in links[offset+i] for i in sources)
+            flag = separate.get_destination_page_number(separate.named_destinations["flag-stack"])
+            assert "同走三条边" in single[flag] and "chain.mm" in single[flag]
+            bridge, = (i for i, t in enumerate(pages) if "交换第二份假设的两端" in t)
+            assert offset + flag + 1 in links[bridge]
+            assert bridge + 1 in links[offset+flag]
         for edition in (single, pages[offset:offset + len(single)]):
             if volume == "一":
                 assert any("12.2四层融合图从上往下看" in t and "四层融合图。四层依次为" in t
