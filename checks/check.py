@@ -259,6 +259,8 @@ def metamath():
         root = Path(tmp)
         for name, text in sorted(data.items()):
             verify(root / f"{name}.mm", text)
+        verify(root / "unsaved.mm", data["saved"].replace("ABCZDC", "ABCDC"),
+               "Not enough saved proof steps")
         verify(root / "wrong.mm", wnew.replace("wq wp wq", "wp wq wp"),
                "does not match proved")
         verify(root / "wrong-mp.mm", mp.replace("wq wp maj2", "wp wq maj2"),
@@ -418,6 +420,9 @@ def formula_checks():
         ("metamath-and-practice", [
             r"\Phi_{\rm tr}&=EB_n\to B_0", r"B_n&=C_n\to R",
             r"H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5",
+            r"( wi ) ABCZDC", r"( mpd syl wi ) ACDFABCDJEGIH",
+            r"45,771 & 45,771 & 45,756", r"42,557 & 0 & 42,557",
+            r"1,282 & 4,775 & 6,057", r"10,192 & 4,118 & \(+6,074\)",
             r"5.62\%。这说明", "总工作量大幅减少",
             r"H_0&=44,675-M_0-50\ell-10ab(1-\ell)",
             r"H_1&=42,263-M_1-132\ell-b(11+17n)",
@@ -713,8 +718,127 @@ def paper_slip():
         print(f"Paper slip mod {p}: forward/reverse residuals {p*p}, answer/strategy {p}")
 
 
+
+def sharp_and_equivariant():
+    # Each leaf of a coordinate-query tree fixes a subcube. A free leaf contains
+    # no equal-parity pair. Check all subcubes, including those of adaptive trees.
+    for k in range(1, 5):
+        def free(x):
+            return (sum(x[:k]) - sum(x[k:])) % 2
+        assert sum(map(free, product((0, 1), repeat=2*k))) == 2**(2*k-1)
+        for cube in product((0, 1, None), repeat=2*k):
+            if None not in cube:
+                continue
+            completions = product(*[(0, 1) if a is None else (a,) for a in cube])
+            assert not all(map(free, completions))
+    c3 = range(3)
+    answers = {f for f in product(c3, repeat=3)
+               if all(f[(a+t) % 3] == (f[a]+t) % 3 for a in c3 for t in c3)}
+    assert answers == {(0, 1, 2), (1, 2, 0), (2, 0, 1)}
+    assert all(len(set(f)) == 3 for f in answers)
+    # Permit a fixed symbol in every menu, independently of the input.
+    fixed = {f for f in product(range(4), repeat=3)
+             if all(f[(a+t) % 3] == (3 if f[a] == 3 else (f[a]+t) % 3)
+                    for a in c3 for t in c3)}
+    assert fixed == answers | {(3, 3, 3)}
+    assert min(len(set(f)) for f in fixed) == 1
+    # Vol. II §6. One false predicate does not test the entire family.
+    # P holds at world 0 only, R nowhere, both witnesses are admissible.
+    def transport_at_zero(q):
+        universal = all(not (a == 0 and q[a]) for a in (0, 1))
+        return not universal or not any(q)
+    assert transport_at_zero((False, False))
+    assert not transport_at_zero((False, True))  # B_1
+    print("All subcubes k=1..4, three equivariant rows and the restricted-family example OK")
+
+
+def complement_chains():
+    # Vol. III §9. In F_2^2 represent vectors by 0..3 and addition by XOR.
+    # Try every four-step agenda, including repeated and trivial kernels.
+    from functools import lru_cache
+    V = frozenset(range(4))
+    zero = frozenset({0})
+    spaces = (zero, *(frozenset({0, a}) for a in (1, 2, 3)), V)
+
+    def add(A, B):
+        return frozenset(x ^ y for x in A for y in B)
+
+    def dual(A):
+        return frozenset(x for x in V if all((x & y).bit_count() % 2 == 0 for y in A))
+
+    def complement(B, A):
+        return next(C for C in spaces if B & C == zero and add(B, C) == A)
+
+    def coset(v, A):
+        return frozenset(v ^ a for a in A)
+
+    @lru_cache(None)
+    def formal(A, B, J):
+        # Old state, new reading, next state. Project the A' component of
+        # the reading and use the B' and D components of the old state.
+        I = A & B
+        assert I <= J
+        U = complement(I, A)
+        W = complement(I, B)
+        D = complement(add(A, B), V)
+        old, new = {}, {}
+        for i, u, w, d in product(I, U, W, D):
+            x = i ^ u ^ w ^ d
+            old[coset(x, A)] = w ^ d
+            new[coset(x, B)] = u
+        table = {(a, b): old[a] ^ new[b] for a in old for b in new}
+        for x, y, t in product(V, repeat=3):
+            f = table[coset(x, A), coset(y, B)]
+            if x == y:
+                assert x ^ f in J
+            moved = table[coset(x ^ t, A), coset(y ^ t, B)]
+            assert moved ^ f ^ t in J
+
+    feasible = 0
+    for steps in product(tuple(product("SC", spaces)), repeat=4):
+        P = V
+        for kind, K in steps:
+            if kind == "C" and not P <= K:
+                break
+            P &= K
+        else:
+            feasible += 1
+            Z = [None]*4 + [zero]
+            for j in reversed(range(4)):
+                kind, K = steps[j]
+                L = dual(K)
+                if kind == "C":
+                    Z[j] = add(Z[j+1], L)
+                    assert dual(Z[j]) == dual(Z[j+1]) & K
+                    continue
+                # Grow the compatible complements in reverse time.
+                M = B = zero
+                for _, earlier in reversed(steps[:j]):
+                    prior = M
+                    M = add(M, dual(earlier))
+                    C = complement(add(prior, M & L), M)
+                    B = add(B, C)
+                    assert B & L == zero and add(B, M & L) == M
+                projection = {b ^ l: b for b, l in product(B, L)}
+                Z[j] = frozenset(projection[z] for z in Z[j+1])
+                formal(dual(Z[j]), K, dual(Z[j+1]))
+            assert Z[0] == zero
+            for k, reached in enumerate(Z):
+                F, width = V, 1
+                for kind, K in steps[k:]:
+                    if kind == "C":
+                        width *= len(F) // len(F & K)
+                    F &= K
+                assert len(reached) == width
+    print(f"Compatible complements: {feasible}/10000 feasible agendas, all cuts and formal updates OK")
+
+
+
 if __name__=='__main__':
     formula_checks()
+    sharp_and_equivariant()
+    complement_chains()
+    subprocess.run([sys.executable, "-I", str(BASE / "sylc.py")], check=True)
     geometry()
     transport()
     repeated_reading()
