@@ -108,7 +108,7 @@ a(\tau)=-\frac{\Re\tau}{\Im\tau}
 \section*{使用说明：这本讲义在讲什么}
 \addcontentsline{toc}{section}{使用说明：这本讲义在讲什么}
 
-\subsection*{四个基本问题}
+\subsection*{五个基本问题}
 
 全稿围绕五个问题逐层展开。
 
@@ -300,7 +300,7 @@ A\in[\bot,B]. \tag{2.4}
 \[
 h(A)+d(A,B)-h(B)=2\mu(A\setminus B).
 \]
-正权下 \(\mu(A\setminus B)=0\) 当且仅当集合包含为空。最后由引理 \ref{lem:interval}，\(A\subseteq B\iff A\in[\bot,B]\)。
+正权下 \(\mu(A\setminus B)=0\) 当且仅当差集 \(A\setminus B\) 为空。最后由引理 \ref{lem:interval}，\(A\subseteq B\iff A\in[\bot,B]\)。
 \end{proof}
 
 \begin{keybox}[贯穿全稿的三个等价]
@@ -368,7 +368,7 @@ A\to B=\neg A\vee B.
 \end{theorem}
 
 \begin{proof}
-\(A\wedge B\) 及 \(A\vee B\) 的公式分别由引理 \ref{lem:median} 和“\(A\wedge B\) 是与 \(A,B\) 之间的下确界”逐坐标验证。\(\top=\neg\bot\) 从定义得到。最远点已在命题 \ref{prop:metric}(v) 中证明。最后用 \(A\to B=\neg A\vee B\) 得实质蕴含。
+逐坐标看，\(m(0,a,b)=a\wedge b\)，\(m(1,a,b)=a\vee b\)。由引理 \ref{lem:median} 即得前两式。最远点已在命题 \ref{prop:metric}(v) 中证明，故 \(\top=\neg\bot\)。最后用 \(A\to B=\neg A\vee B\) 得实质蕴含。
 \end{proof}
 
 \begin{example}[五世界中的连接词]
@@ -507,7 +507,7 @@ v=-\frac{x}{y},\qquad y>0.
 x=-uv_0-p,\qquad y=u+p+r,\qquad
 -\frac{x}{y}=\frac{uv_0+p}{u+p+r}. \tag{4.7}
 \]
-它只依赖于 \(p,r\) 的总和和起点比例，与两块的先后无关；但中间路径不同。
+起点给定后，终点由 \(p,r\) 决定，与添加次序无关。若只固定 \(p+r\)，分母不变，分子仍随 \(p\) 改变。
 
 \begin{keybox}[不要用全局比例替代条件比例]
 上一步的 \(v\) 必须是“当前已恢复范围内”的真值比例。若一开始就换成全空间的比例，添块后的数值会错。例：当 \(T,F,U\) 三块等重且 \(X\) 在 \(U\) 中占一半时，先用 \(T\) 与先用 \(F\) 的中间比例分别是 \(3/4\) 与 \(1/4\)；若用全空间比例，两者会混淆。
@@ -515,17 +515,17 @@ x=-uv_0-p,\qquad y=u+p+r,\qquad
 
 \subsection{两条路径之间的双曲面积}
 
-现在把 \(p\) 看成必真块的质量、\(r\) 看成必假块的质量。地图
+以 \(p,r\) 为已经添回的必真、必假质量。作坐标变换 \(\xi=x+y/2\)，得到映射
 \[
 (p,r)\longmapsto(\xi,y),\qquad
 \xi=\frac12\left(u(1-2v_0)-p+r\right),\qquad y=u+p+r
 \tag{4.8}
 \]
-把 \((p,r)\) 正方形送到上半平面的双曲度量
+它把参数矩形送到上半平面。这里在 \((\xi,y)\) 坐标上取双曲度量
 \[
 g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
 \]
-中。注意它把“先后添块”变成两条端点相同、路径不同的曲线：先加 \(p\) 再走 \(r\) 是两条直角边，另一条是交换次序的另一组边。
+两条路的起点和终点相同。直角只在参数平面中。像的边方向为 \((-1/2,1)\) 和 \((1/2,1)\)，在上述度量下内积为 \(3/(4y^2)\)。
 
 \begin{theorem}[次序差的双曲面积]\label{thm:area}
 令 \(u=\mu(U)>0\)，\(t=\mu(T)\)，\(f=\mu(F)\)。矩形
@@ -537,9 +537,10 @@ g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
 \boxed{\displaystyle
 \mathcal A=\int_0^t\!\!\int_0^f \frac{dr\,dp}{(u+p+r)^2}
 =\log\frac{(u+t)(u+f)}{u(u+t+f)}
-=\log\left(1+\frac{tf}{u}\right).}
+=\log\left(1+\frac{tf}{u(u+t+f)}\right).}
 \tag{4.9}
 \]
+若质量归一化为 \(u+t+f=1\)，最后一项可简写为 \(\log(1+tf/u)\)。
 \end{theorem}
 
 \begin{proof}
@@ -548,16 +549,18 @@ g_{\mathrm{hyp}}=\frac{d\xi^2+dy^2}{y^2}
 \left|\det\begin{pmatrix}\xi_p&\xi_r\\ y_p&y_r\end{pmatrix}\right|
 =\left|\left(-\frac12\right)(1)-(1)\left(\frac12\right)\right|=1,
 \]
-故双曲面积正是该二重积分。计算：
+故双曲面积正是该二重积分。先对 \(r\) 积分，再对 \(p\) 积分，得到
 \[
 \int_0^t\int_0^f\frac{dr\,dp}{(u+p+r)^2}
-=\frac{1}{u}-\frac{1}{u+t}-\frac{1}{u+f}+\frac{1}{u+t+f}
+=\int_0^t\left(\frac1{u+p}-\frac1{u+p+f}\right)dp
 =\log\frac{(u+t)(u+f)}{u(u+t+f)}.
 \]
 \end{proof}
 
-\begin{examplebox}[\(u=t=f=1\)]
-此时面积是 \(\log(16/15)\)。若 \(T,F\) 有一块交叠，则 \(I_1\) 和 \(I_2\) 在交叠处不相等：左边该处最后合取，答假；右边最后析取，答真。两条路的终点不再相同，距离恰是交叠的总质量。定理 \ref{thm:area} 的闭合性依赖于 \(T\cap F=\varnothing\)。
+\begin{examplebox}[三块等重和五世界的区别]
+三块等重时，代入 \(u=t=f=1/3\)，面积为 \(\log(4/3)\)。五世界中取 \(T=\{e\}\)、\(F=\{a\}\)，三个自由世界构成 \(U\)，故 \((u,t,f)=(3/5,1/5,1/5)\)，面积为 \(\log(16/15)\)。
+
+定理 \ref{thm:area} 用到了 \(T\cap F=\varnothing\)。若两块交叠，最后合取的一路在交叠处答假，最后析取的一路答真。两个终点的距离恰为交叠的总质量。
 \end{examplebox}
 
 \subsection{面积到底量了什么}
@@ -720,17 +723,12 @@ p^*C=C\times Y.
 (6.1)：若 \(\exists_Y V\subseteq C\)，取 \((x,y)\in V\)，则 \(x\in\exists_Y V\)，故 \(x\in C\)，即 \((x,y)\in p^*C\)。反过来若 \(V\subseteq p^*C\) 且 \(x\in\exists_Y V\)，取见证 \(y\)，则 \((x,y)\in V\subseteq p^*C\)，所以 \(x\in C\)。(6.2) 同理，把“所有 \(y\)”的闭包写清楚即可。
 \end{proof}
 
-例如，若纤维上的真值模式是 \(0,0,1\)，那么
-\[
-\exists_Y V\text{ 在该纤维上成为 }(1,1,1),\qquad
-\forall_Y V\text{ 成为 }(0,0,0).
-\]
-存在量词给出“包住原关系的最小柱集”，全称量词给出“含于原关系的最大柱集”。这也是直接看出来它们是由 \(p^*\) 和包含序唯一确定的：所有候选柱集中，最小上界与最大下界。
+量词的结果 \(\exists_Y V,\forall_Y V\) 都是 \(X\) 的子集。要与 \(V\subseteq X\times Y\) 比较，先用 \(p^*\) 拉回。例如一条纤维上的真值为 \((0,0,1)\)，存在量词在底点答真，全称量词答假。拉回后，该纤维分别为 \((1,1,1)\) 与 \((0,0,0)\)。
 
 \begin{keybox}[量词也是几何]
+由 (6.1)--(6.2)，\(p^*(\exists_Y V)\) 是包含 \(V\) 的最小柱集，\(p^*(\forall_Y V)\) 是含于 \(V\) 的最大柱集。特别地，
 \[
-\exists_Y V\ \text{是最小柱集包含 } V,\qquad
-\forall_Y V\ \text{是最大柱集含于 } V.
+p^*(\forall_Y V)\subseteq V\subseteq p^*(\exists_Y V).
 \]
 如果给每一层都选好了权重和带原点的距离，那么 (6.1)--(6.2) 中的包含关系就是第 2 节的度量介于关系，因此量词也可以由距离和层间投影读出。
 \end{keybox}
@@ -781,24 +779,25 @@ s(hx)=h w_x.
 \end{proof}
 
 \begin{keybox}[三种不同要求]
+设每个底点 \(x\) 的可选集合 \(W_x\) 都包含在同一候选空间中。比较
 \[
-\forall x\exists w,\qquad
-\exists w\forall x,\qquad
-\Sec_H(W)\neq\varnothing
+\forall x\,\exists w\in W_x,\qquad
+\exists w\,\forall x\, (w\in W_x),\qquad
+\Sec_H(W)\neq\varnothing .
 \]
-彼此独立。前两种把见证当作同一个全局元素或允许逐点变化；第三种要求它沿群作用所选路径可输送。第 5 节讲的是“值”的插值；这里讲的是“见证”的一致选择。
+共同见证和等变截面都能给出逐点见证。逆向各有障碍。两点集上的对角关系允许在 \(x\) 处选 \(x\)，却无共同见证。单点底空间上，若两个候选被群元交换，逐点有解，却没有等变截面。
 \end{keybox}
 
-\begin{example}[五点钟的 \(S_3\) 障碍]
-令 \(V=\{b,c,d\}\) 是三角形三个顶点，\(O=\{+,-\}\) 是两个循环方向，\(W=V\sqcup O\)，让 \(S_3\) 作用于它们（旋转 \(V\)、置换 \(O\) 的符号，反射固定一个顶点并交换两个方向）。则：
+\begin{example}[五个候选的 \(S_3\) 障碍]
+取底空间为单点，纤维 \(W=V\sqcup O\)。其中 \(V=\{b,c,d\}\) 是三角形的顶点集，\(O=\{+,-\}\) 是两种循环定向。\(S_3\) 自然置换顶点，并按置换的奇偶性作用在定向上。
 
 \begin{itemize}[leftmargin=1.5em]
-  \item 非恒等旋转固定 \(O\) 中一个方向，但不固定 \(V\) 中顶点；
+  \item 非恒等旋转固定 \(O\) 中两个方向，但不固定 \(V\) 中顶点；
   \item 反射固定 \(V\) 中一个顶点，但不固定 \(O\) 中方向；
   \item 于是“每个 \(h\in S_3\) 都有某个 \(w\in W\) 被 \(h\) 固定”为真；
   \item 但“存在一个 \(w\in W\) 被所有 \(h\) 固定”为假，等变截面也不存在。
 \end{itemize}
-因此五个候选是这类“每个群元素都有不动点、全群没有共同不动点”的最小有限例子；去掉不忠实的核并重命名后，唯一可能就是 \(S_3\) 在 \(V\sqcup O\) 上的作用。一个更细的计数事实是：\(2V\sqcup O\) 与 \(G\sqcup 2\cdot\mathbf 1\) 的元素个数同为 8，每个元素的不动点数也相同，但整个群的不动点数分别为 0 和 2；只知道逐元素计数也挡不住这种歧义。
+上述计算给出六个元素的不动点数 \(1,1,1,2,2,5\)（按大小排列）。进一步的分类结论是，五个候选构成这类“每个群元素都有不动点、全群没有共同不动点”的最小有限例子；去掉不忠实的核并重命名后，唯一可能就是 \(S_3\) 在 \(V\sqcup O\) 上的作用。一个更细的计数事实是：\(2V\sqcup O\) 与 \(S_3\sqcup 2\cdot\mathbf 1\) 的元素个数同为 8，每个元素的不动点数也相同，但整个群的不动点数分别为 0 和 2；只知道逐元素计数也挡不住这种歧义。
 \end{example}
 
 \subsection{从有限到无限：两个必须记住的警告}\label{sec:infinity}
@@ -813,10 +812,12 @@ s(hx)=h w_x.
 \[
 E_n:B_{n+1}(T)\to B_n(T),\qquad E_n(R)=\exists x_{n+1}R.
 \]
-在每层任选严格正权重测度 \(d_n\) 后，下面几件事等价：每个 \(E_n\) 在 \(\bot\) 处连续；每个 \(E_n\) 处处连续；每个 \(B_n(T)\) 有限；\(T\) 可数范畴（可数模型在同构意义下唯一）。这是 Ryll--Nardzewski 的一个标准表述。直观上，若某一层有无穷多个越来越小的原子，每一个“存在闭包”都等于真，但它们的距离趋于零；量词会把细小差异放大成 1。因而有限世界部分的直觉不能不加说明地推到无限逻辑。
+假设 \(T\) 是可数语言中的完全理论且有无限模型。在每层取严格正的有限可加概率，用对称差的测度定义距离 \(d_n\)。以下条件等价：所有 \(E_n\) 在 \(\bot\) 处连续，所有 \(E_n\) 处处连续，每层 \(B_n(T)\) 有限，\(T\) 可数范畴。最后两项的等价性用 Ryll--Nardzewski 定理。
+
+有限层是离散的。反过来，若 \(B_m(T)\) 无限，可取无穷列两两不交的非零元（取不同原子，或在无原子部分反复二分）。它们的测度趋于零，而复合 \(E_0\circ\cdots\circ E_{m-1}\) 把每个非零元都送到真句，因为存在闭包与完全理论 \(T\) 相容。复合把零送到零，因而在零点不连续。若每一步都在零点连续，就会矛盾。
 
 \begin{warning}[两种连续性]
-“把带 \(n+1\) 个变元的完整答卷限制到前 \(n\) 个变元”是连续的（只需查同样的问题），但“把公式 \(R\) 投影成 \(\exists yR\)”未必连续（小区域可以投影成整层）。命题 3 的等价条件讨论的是后者，不是前者。
+“把带 \(n+1\) 个变元的完整答卷限制到前 \(n\) 个变元”是连续的（只需查同样的问题），但“把公式 \(R\) 投影成 \(\exists yR\)”未必连续（小区域可以投影成整层）。上面的等价条件讨论的是后者，不是前者。
 \end{warning}
 
 \medskip
@@ -896,7 +897,7 @@ E=-y\partial_x,\qquad F=-y\partial_y.
 直接计算：
 \[
 Ea=-\frac1y\cdot(-y)=1,\qquad
-Fa=-\frac{x}{y^2}\cdot(-y)=\frac{x}{y}=a,
+Fa=\frac{x}{y^2}\cdot(-y)=-\frac{x}{y}=a,
 \]
 且
 \[
@@ -974,7 +975,7 @@ Cayley 论文还给了两个展示“局部数值不能决定历史”的定理�
 \]
 因此纤维大小就是 \(N_m\) 的正因子个数：例如 \(m=3\) 时 \(N_3=5\)，有两个因子 \(1,5\)，于是两个不同的点都读出 \(3\)。这与第 2 节“距离只给反例的总权重，不给反例的名字”的主题相呼应：这里连一个值都不决定点，必须知道高度/因子或历史。
 
-另一个结果是：若 \(\Gamma_4\eps\) 上两点的读数相同，则它们的 Lorentz 配对至少为 17，并且这个下界可以达到（\(m=3,u=1,5\)）。这提示“重复读数是真实的几何现象，不是坐标选择造成的假象”。
+另一个结果是：若 \(\Gamma_4\eps\) 上两个不同点的读数相同，则它们的 Lorentz 配对至少为 17，并且这个下界可以达到（\(m=3,u=1,5\)）。这提示“重复读数是真实的几何现象，不是坐标选择造成的假象”。
 
 \begin{remark}[不要把 \(\Gamma_4\) 与 \(\Gamma(4)\) 混为一谈]
 \(\Gamma_4\) 是 q=4 Hecke 群 \(H(\sqrt2)\)，其一个模型由 \(J,T\) 生成，orbifold 是 \((2,4,\infty)\)。主同余子群 \(\Gamma(4)\) 是另一个对象。记号相同只是传统缩写相同。
@@ -985,11 +986,11 @@ Cayley 论文还给了两个展示“局部数值不能决定历史”的定理�
 
 \subsection{从两列真值到一个 Eisenstein 整数}
 
-回到有限世界集 \(\Omega\)，取两列真值 \(A,B\)（\(A\) 前者、\(B\) 后者）。令
+回到 \(n\) 个等权世界组成的集合 \(\Omega\)。取两个非恒定真值列 \(A,B\)，令
 \[
-h=|\Omega\setminus A|,\qquad k=|B|\quad\text{（当世界等权时便是质量）}.
+h=|\Omega\setminus A|,\qquad k=|B|,\qquad 0<h,k<n.
 \]
-取
+这里 \(h,k\) 是计数，相应的概率质量为 \(h/n,k/n\)。取
 \[
 \eta=e^{\pi i/3},\qquad \eta^2=\eta-1,\qquad
 \Lambda_E=\mathbb Z[\eta]=\mathbb Z[\omega]\quad(\omega=\eta^2),
@@ -1046,48 +1047,56 @@ G_\alpha=\Lambda_E/\alpha\Lambda_E,\qquad
 \[
 h\cdot1+k\cdot\eta=\alpha\equiv0\pmod{\alpha\Lambda_E}.
 \]
-所以\textbf{每个含这组计数的真值列都给出一个长度 n 的闭路}。反过来可以证明（Cayley/Hübl 的原始论证，此处只陈述）：从固定起点出发，最长的真闭路长度是 \(n\)，而这些最短非空闭路恰好就是这些 \(\binom{n}{k}\) 个真值列。这把“真值表列”变成了“群里的最短闭合词”。
+在 \(h+k=n\) 且 \(h,k>0\) 时，从固定起点出发，最短非空有向闭路的长度为 \(n\)。达到此长度的恰好是有 \(h\) 个 0、\(k\) 个 1 的 \(\binom nk\) 个词。下一小节的格点约化可以证明这个断言。重复闭路可使长度任意大。
 
 \begin{example}[\((h,k)=(3,2)\)，\(N=19\)]
 取五世界中的 \(P,Q\)：\(P\) 有 3 个假位置，\(Q\) 有 2 个真位置，故
 \[
 \alpha=3+2\eta,\qquad N=3^2+3\cdot2+2^2=19.
 \]
-\(G_\alpha\) 有 19 个元素。五个世界中 \(c\) 的真值对为 \((P(c),Q(c))=(1,0)\)，是 \(P\to Q\) 的唯一反例。后面在 L 形图中它会对应一个“多走 5 步”的格子；这个 5 正是 \(|P\setminus Q|\) 的权重贡献。
+\(G_\alpha\) 有 19 个元素。五个世界中 \(c\) 的真值对为 \((P(c),Q(c))=(1,0)\)，是 \(P\to Q\) 的唯一反例。后面在 L 形图中它会对应一个“多走 5 步”的格子；5 是步数，反例 \(c\) 的权重为 \(1/5\)。
 \end{example}
 
 \subsection{L 形最短距离图：反例就是捷径}
 
-这一小节给出第二篇论文的另一条主要链：它不使用 \(h+k=n\)，而先对任意 \(h,k>0\) 构造方阵。
+以下只要求 \(0<h,k<n\)，暂时放下 \(h+k=n\)。
 
-设 \(A,B\) 非恒定，\(h=|\Omega\setminus A|\)，\(k=|B|\)，\(n=|\Omega|\)。在 \(n\times n\) 的格子上，格子 \((i,j)\) 代表有序世界对 \((u,w)\)，其中 \(i\) 是 \(u\) 在“\(A\) 的假位置优先”排序中的位置，\(j\) 是 \(w\) 在“\(B\) 的真位置优先”排序中的位置。格子检验实质蕴含 \(A(u)\to B(w)\)；它不成立的区域正是
+设 \(A,B\) 非恒定，\(h=|\Omega\setminus A|\)，\(k=|B|\)，\(n=|\Omega|\)。在 \(n\times n\) 的格子上，格子 \((i,j)\) 代表有序世界对 \((u,w)\)，其中 \(i\) 是 \(u\) 在“\(A\) 的假位置优先”排序中的位置，\(j\) 是 \(w\) 在“\(B\) 的真位置优先”排序中的位置。格子检验实质蕴含 \(A(u)\to B(w)\)；两轴名次都从 0 开始。蕴含成立的区域正是
 \[
 (i,j)\in D \iff i<h\ \text{或}\ j<k. \tag{9.7}
 \]
-所以 \(D\) 是一个 L 形区域。由同一个世界在两个排序中的位置得到的格子 \((i(w),j(w))\) 称为\textbf{标记格}。
+所以 \(D\) 是 L 形区域。右上角 \(i\ge h,\ j\ge k\) 是失败区。由同一个世界在两个排序中的位置得到的格子 \((i(w),j(w))\) 称为\textbf{标记格}。全图有 \(n^2\) 个格子，其中只有 \(n\) 个标记格。
 
-用周期格 \(L\) 把格点按同余类粘起来，记 \(\ell(i,j)\) 为从原点到 \((i,j)\) 所在类的最短东/北步数。对 \(D\) 中的每个类取唯一代表，论文证明
+用 (9.3) 的周期格 \(L\) 把格点按同余类粘起来。记 \(\ell(i,j)\) 为从原点到该类的最短东、北步数。方阵内的绕路量满足
 \[
 i+j-\ell(i,j)=(h+k)\min\!\left\{\left\lfloor\frac i h\right\rfloor,
 \left\lfloor\frac j k\right\rfloor\right\}. \tag{9.8}
 \]
-这是从原点到该格子的步数超过最短值的“绕路量”。在标记格上，正绕路量当且仅当该世界是 \(A\to B\) 的反例。因此
+为什么恰好是这个数？任一同余类都有非负代表，因为商群有限。若 \(i\ge n\) 就减 \(u\)，若 \(j\ge n\) 就减 \(v\)，若已在方阵的失败区就减 \(u+v=(h,k)\)。每一步都保持非负，并使坐标和严格下降，最终落在 \(D\)。又因
+\[
+ |D|=n^2-(n-h)(n-k)=|\det(u,v)|=[\mathbb Z^2:L],
+\]
+每类只有一个这样的代表，它必定最短。从方阵内出发只需反复减 \((h,k)\)，次数正是 (9.8) 中的最小值。
+
+这也证明了上节的闭路断言。若 \(h+k=n\)，步数小于或等于 \(n\) 的非空返回只能在方阵内减去一次 \((h,k)\) 才能归零。两个轴端 \((n,0),(0,n)\) 分别约化为 \((0,n-k),(n-h,0)\)，都不归零。
+
+在标记格上，绕路量 \(\delta_w=i(w)+j(w)-\ell(i(w),j(w))\) 为正当且仅当该世界是 \(A\to B\) 的反例。因此
 \[
 A\models B
 \iff
 \text{所有标记格都已是最短走法}. \tag{9.9}
 \]
-若只计正绕路格的密度，则它就是有向误差：
+每个世界只标一次，故在等权情形下
 \[
-\varepsilon(A,B)=\frac{1}{n^2}\#\{w\in\Omega:i(w)+j(w)>\ell(i(w),j(w))\}
+ e(A,B)=\frac{\#\{w:\delta_w>0\}}{n}.
 \]
-（一般情形；等权情形下即 \(\mu(A\setminus B)\)）。在等真值数情形，进一步有
+若各世界权重不同，改为对 \(\delta_w>0\) 的世界求权重和。若世界等权且 \(h+k=n\)，则 \(\mu(A)=\mu(B)\)，每个正绕路量都恰为 \(n\)（\(h,k\) 中至少一个不小于 \(n/2\)）。这时才可按步数求和：
 \[
-\frac{d(A,B)}{2}=\varepsilon(A,B)
+\frac{d(A,B)}{2}=e(A,B)
 =\frac{1}{n^2}\sum_{w\in\Omega}\bigl(i(w)+j(w)-\ell(i(w),j(w))\bigr).
 \tag{9.10}
 \]
-在五世界 \(P,Q\) 例中，唯一的反例 \(c\) 的格是 \((3,3)\)，其绕路量为 \(6-1=5\)，于是
+在五世界 \(P,Q\) 例中，横轴依次取 \(a,b,d,c,e\)，纵轴自下而上取 \(b,e,a,c,d\)。唯一的反例 \(c\) 的格是 \((3,3)\)，其绕路量为 \(6-1=5\)，于是
 \[
 \frac{d(P,Q)}2=\frac5{25}=\frac15=e(P,Q).
 \]
@@ -1101,9 +1110,9 @@ A\models B
   \item 把正二十面体的三角面展开到 Eisenstein 平面 \(\Lambda_E\) 上；
   \item 画细网格 \(\alpha^{-1}\Lambda_E\)，把细边穿过接缝按展开继续；
   \item 取对偶：每个细顶点周围放一个多边形，就得到 Goldberg 多面体；
-  \item 商 \(\Lambda_E/\alpha\Lambda_E\) 的剩余类标记细顶点/面片。
+  \item 在局部标架中用 \(\Lambda_E/\alpha\Lambda_E\) 的剩余类标记细顶点。跨图册时保留的是标签的旋转轨道。
 \end{itemize}
-此时每一步原三角形被细分为 \(N\) 个小三角形，所以球面三角剖分有
+每个粗面与细三角形的面积比是 \(N\)。接缝可能切开细三角形，故应在整个球面上计数。球面三角剖分有
 \[
 20N\ \text{个小三角形},\qquad
 \#\{\text{对偶多面体的面}\}=10N+2.
@@ -1134,7 +1143,7 @@ Eisenstein 范数不是单射：例如 \((h,k)=(6,5)\) 与 \((9,1)\) 都给出 \
 
 Eisenstein 环模 2 有四个元素：
 \[
-\Lambda_E/2\Lambda_E\simeq\mathbb F_2^2.
+\Lambda_E/2\Lambda_E\simeq\mathbb F_4\simeq\mathbb F_2^2\quad\text{（最后一个同构按向量空间理解）}.
 \]
 三个非零类在每个三角格子的顶点上对应三条边的方向。选一组有序基，可以把它们分别叫作时、空、构（或在证明演算的约定下记作 \(E,L,J\)）。换基会把三个名字按 \(S_3\) 置换；乘以 \(\eta\) 则在三个非零类上作三循环。\textbf{几何只给三位一体的方向，逐个命名还要选标架}。
 
@@ -1350,8 +1359,8 @@ R_E(z)=-\frac1{z+1},\quad D=\{\infty,0,-1\}.}
 令 \(D=\{\infty,0,-1\}\)。在 \(\mathbb P^1(\mathbb F_p)\) 上，一个变换 \(g\) 把三点检验搬到 \(gD\)。第 5--6 节的“不变插值”与“见证输送”在有限域上有了具体的检验集合：对 \(gD\) 的像取交、取否定、按群移动，就能用较少的观察分离点。这里不展开所有计数，只记录与主题有关的几点：
 
 \begin{itemize}[leftmargin=1.6em]
-  \item 三点集的对称子群是 \(S_3\)，由 \(R_E\) 与反射生成；在 \(PSL_2\) 中只留下部分对称。
-  \item 若只用 \(\mathbb Z[2^{-1}]\) 的两个生成元 \(T,J\)，原像集合的选择受限；加入 \(R_E\) 可能减少所需报告数，即使它已经在同一个有限群里。这正是“同一群、两种代价”的简单例子。
+  \item 在 \(PGL_2\) 中，三点集的稳定子是 \(S_3\)，由 \(R_E\) 与反射 \(z\mapsto-1-z\) 生成。反射矩阵的行列式为 \(-1\)，故在 \(PSL_2\) 中，\(p\equiv1\pmod4\) 时保留整个 \(S_3\)，\(p\equiv3\pmod4\) 时只保留 \(A_3\)。
+  \item 若 \(R_E\in\langle T,J\rangle\)，加入 \(R_E\) 作为一步指令不改变任意长词可达的检验集合。但在固定步数内，可达的检验集合可能增多。
   \item 当 \(p=11\) 时，\(D\) 的轨道在 \(PSL_2\) 与 \(PGL_2\) 下都覆盖全部 \(\binom{12}{3}=220\) 个三点集；两种一致方向的选择在 \(PGL_2\) 下消失。两个具体闭路分别是 \(R_E\) 与 \(L=P^{-1}JP\)（其中 \(P=T^{-1}JTJ\)）：\(R_E\) 保持 \(D\) 上两个循环方向，\(L\) 固定顶点 \(\infty\)，它们的共同不动点集为空。这又是“每个变换有不动点不等于全群有共同不动点”的例子。
 \end{itemize}
 
@@ -1448,7 +1457,7 @@ Goldberg &
   (h,k)\longrightarrow \alpha=h+k\eta,\qquad
   N(\alpha)=h^2+hk+k^2.
   \]
-  当 \(h+k=n\) 时，同一个 \(N\) 同时数满足对、数商的大小、数 Goldberg 细分的小三角形。这把有限真值表与 Eisenstein/Goldberg 接在一起。
+  当 \(h+k=n\) 时，同一个 \(N\) 同时数满足对、数商的大小、给出 Goldberg 细分的面积比（全球共 \(20N\) 个细三角形）。这把有限真值表与 Eisenstein/Goldberg 接在一起。
 
   \item \textbf{斜率连接（第 11 节）}：
   \[
@@ -1469,7 +1478,7 @@ Goldberg &
 \begin{keybox}[一则字面上的统一声明]
 目前材料能支撑的最强表述是：
 \begin{quote}
-有限逻辑真值表给出加权 Hamming 几何；它的等权计数产生 Eisenstein 整数与 Goldberg 细分；在等真值数时，Eisenstein 商同时编码满足对数、周期和 Goldberg 参数。AEG 的赋值 \(a=-x/y\) 把这条算术线与上半平面/\(\Gamma_4\) 的 Cayley 模型连接；在有限域上，\(\Gamma_4\) 的 \(T,J\) 与 Eisenstein 乘子 \(R_E\) 共同作用在三点集 \(D\) 上。三重方向覆盖把三个方向变成证明路径，但“证明合法性”需要额外的栈和公式匹配条件。
+有限逻辑真值表给出加权 Hamming 几何；它的等权计数产生 Eisenstein 整数与 Goldberg 细分；在等真值数时，Eisenstein 商同时编码满足对数、周期和 Goldberg 参数。AEG 的赋值 \(a=-x/y\) 把这条算术线与上半平面/\(\Gamma_4\) 的 Cayley 模型连接；在有限域上，\(\Gamma_4\) 的 \(T,J\) 与 Eisenstein 乘子 \(R_E\) 共同作用在射影直线上，搬动三点集 \(D\)。三重方向覆盖把三个方向变成证明路径，但“证明合法性”需要额外的栈和公式匹配条件。
 \end{quote}
 \end{keybox}
 
@@ -1550,7 +1559,7 @@ A\vee B&=m(\top,A,B),\qquad \neg A=A^{\mathrm c}\ \text{（唯一最远点）},\
 \mathcal O_q(v)&=1-q+qv,\qquad \mathcal A_q(v)=qv,\qquad
 q=\frac{m}{m+h},\\
 \mathcal A_{\mathrm{hyp}}&=\log\frac{(u+t)(u+f)}{u(u+t+f)}
-=\log\!\left(1+\frac{tf}{u}\right),\\
+=\log\!\left(1+\frac{tf}{u(u+t+f)}\right),\\
 \Pi_S(U)&=(X\setminus S)\cup U,\qquad
 F_{S,g}(U)=\Pi_S(gU)=(X\setminus S)\cup gU,\\
 F_{S,g}F_{T,h}&=F_{S\cap gT,gh},\\
@@ -1571,8 +1580,8 @@ N(h+k\eta)=h^2+hk+k^2,\\
 G_\alpha&=\Lambda_E/\alpha\Lambda_E,\quad
 |G_\alpha|=N(\alpha),\quad
 L=\alpha\Lambda_E\ \text{当 }|A|=|B|,\\
-\frac{d(A,B)}2&=\varepsilon(A,B)
-=\frac{1}{n^2}\sum_{w\in\Omega}\bigl(i(w)+j(w)-\ell(i(w),j(w))\bigr),\\
+\frac{d(A,B)}2&=e(A,B)
+=\frac{1}{n^2}\sum_{w\in\Omega}\delta_w\quad\text{（等权且 }|A|=|B|\text{）},\\
 R_E(z)&=-\frac1{z+1},\qquad D=\{\infty,0,-1\},\\
 T(z)&=z+1,\quad J(z)=-\frac1{2z},\qquad
 \langle T,R_E\rangle=PSL_2(\mathbb F_p).
@@ -1586,7 +1595,7 @@ T(z)&=z+1,\quad J(z)=-\frac1{2z},\qquad
 \midrule
 \endhead
 世界 \(w\) & 有限集 \(\Omega\) 的一个元素；命题是世界的子集.\\
-有向误差 \(e(A,B)\) & 反例 \(A\setminus B\) 的总权重；等价于 \(A\) 在 \([\bot,B]\) 中.\\
+有向误差 \(e(A,B)\) & 反例 \(A\setminus B\) 的总权重；\(e(A,B)=0\) 等价于 \(A\) 在 \([\bot,B]\) 中.\\
 介于区间 \([P,Q]\) & 满足 \(d(P,R)+d(R,Q)=d(P,Q)\) 的 \(R\).\\
 插值式 & 在公共语言中夹在 \(A\) 与 \(B\) 之间的命题 \(I\).\\
 有效集 \(S\) & 在 \(F_{S,g}(U)=\neg S\cup gU\) 中真正被读取的坐标集合；其余坐标恒答真.\\
@@ -1628,7 +1637,7 @@ Goldberg 细分 & 把正二十面体三角面经 \(\alpha^{-1}\Lambda_E\) 细分
 \begin{exercisebox}[先自己想，再回看对应章节]
 \begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
   \item 若 \(\Omega=\{1,2,3\}\)，\(\mu_1=\mu_2=\mu_3=1/3\)，\(A=\{1,2\}\)，\(B=\{2,3\}\)。求 \(h(A),d(A,B),e(A,B)\)，并验证 \(e(A,B)=\mu(A\setminus B)\)。
-  \item 为什么任意 \(A\mapsto A\triangle D\) 保距却不能保“蕴含”？要使蕴含从距离中恢复，最少还需要指出哪个顶点？
+  \item 当 \(D\ne\varnothing\) 时，为什么 \(A\mapsto A\triangle D\) 保距却不能保“蕴含”？要使蕴含从距离中恢复，最少还需要指出哪个顶点？
   \item 证明：在有限布尔立方体中，\(m(A,B,C)\) 是三个两两区间唯一的公共点。
   \item 在五世界例子中，列出全部 8 个插值式和它们对应到 \(U=\{b,c,d\}\) 的子集。
   \item 取 \(T,F\) 不相交且 \(U\) 空时，两个表达式 \(\neg F\wedge(T\vee X)\) 与 \(T\vee(\neg F\wedge X)\) 还给出不同的路径吗？双曲面积公式此时怎样解释？
