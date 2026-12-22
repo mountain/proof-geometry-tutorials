@@ -64,6 +64,13 @@ def check():
     matched = chinese_text(book, pages, ["证明的几何", "四小时研讨班", *sum(samples.values(), [])])
     print(f"Chinese extraction: {matched} bound Fandol subsets with ToUnicode")
     links = list(destinations(book))
+    repo = "https://github.com/mountain/proof-geometry-tutorials"
+    uris = [a.get_object()["/A"]["/URI"] for page in book.pages for a in page.get("/Annots", [])
+            if a.get_object().get("/A", {}).get("/S") == "/URI"]
+    pins = re.findall(re.escape(repo) + r"/archive/([a-f0-9]{40})\.zip", "\n".join(uris))
+    assert len(pins) == 2 and len(set(pins)) == 1
+    assert uris.count(repo) == 2 and uris.count(f"{repo}/tree/{pins[0]}") == 2
+    assert f"{repo}/archive/{pins[0]}.zip" in (ROOT / "README.md").read_text(encoding="utf-8")
     assert len(pages) == len(links)
     printed = [int(x) for x in re.findall(r"〔(\d+)〕", pages[0])]
     assert printed and printed == links[0], (printed, links[0])
@@ -95,7 +102,7 @@ def check():
         assert solution in links[question-1] and question in links[solution-1]
         if volume == "二":
             sentence = "5.62%。这说明“最深路径更浅”不意味着“总工作量大幅减少”"
-            assert sentence in "".join(single)
+            assert any("绝对差与相对降幅" in t and sentence in t for t in single)
             assert sentence in "".join(pages[offset:offset + len(single)])
         print(f"{name}: exercises {question} -> answers {solution}, dual folios OK")
         offset += len(single)
