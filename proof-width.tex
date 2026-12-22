@@ -105,7 +105,7 @@
 
 \medskip
 \noindent\textbf{继续读}\quad
-\href{finite-logic-to-aeg.pdf}{卷一 §6} 与\hyperref[sec:local]{本卷 §3} 对读，比较等变选见证和等变压缩历史。\href{metamath-and-practice.pdf}{卷二}中的栈峰值和逻辑高度另有计量方法。
+\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3} 与\hyperref[sec:local]{本卷 §3} 对读。沿\hyperref[guide:local]{§§6--10 符号表}到\hyperref[ex:paper]{§8 的纸条题}。栈峰值与逻辑高度另见\href{metamath-and-practice.pdf#section.3}{卷二 §3}。
 
 \medskip
 \noindent\textbf{文献依据。}
@@ -511,7 +511,53 @@ C_\Gamma
 前者可以远低于后者；不能把二者混写，也不能用一次 \texttt{min} 把层序抹掉。卷二的逐条改写协同也提醒了同类的极值现象，但那里的对象是高度函数，这里是状态数。
 \end{cautionbox}
 
+\medskip
+\noindent\textbf{读到这里}\quad 已经可以用四种宽度分析有限树。想先看三卷的关系，转到\hyperref[sec:overview]{§12}。要把扉页的比特换成 \(p\) 种取值，从\hyperref[guide:local]{下一页}接着读。
+
+\clearpage
+\part{从群乘积到反复读取同一个世界}
+\phantomsection\label{guide:local}
+\addcontentsline{toc}{section}{§§6--10 符号表：过了切口，还要记住什么？}
+{\noindent\Large\bfseries\color{deepblue}§§6--10 符号表：过了切口，还要记住什么？\par}
+\medskip
+在竖线处停下：读 \(x\)，读 \(y\) \(\ \big|\ \) 再读 \(x\)，报告 \(y\)。只答最后一问，竖线左边要留下 \(y\)。若要判断竖线两边能否来自同一个世界，还得留下 \(x\)。
+
+\medskip
+\begingroup
+\renewcommand{\arraystretch}{1.55}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+记号 & 在切口处怎样读 \\
+\midrule
+\multicolumn{2}{@{}l}{\hyperref[sec:product]{\textbf{§6 \quad 已经乘出了什么？}}\quad
+\hyperref[sec:represent]{\textbf{§7 \quad 能否一致地选代表？}}}\\
+\(H_i,\ M_{i,k}\) & 第 \(i\) 步可用的子群，及其后直到第 \(k\) 步的有序乘积。先确认每段乘积都是子群。\\
+\(P_k,\ F_k\) & 左半段、右半段的子群乘积。要让总积为 \(1\)，左边的积须能在右边抵消。\\
+\(w_k,\ s:A/N\to A\) & 小写 \(w_k\) 是执行普通获胜策略所需的最少状态数。截面 \(s\) 给每个陪集挑一个代表。\\
+\midrule
+\multicolumn{2}{@{}l}{\hyperref[sec:read]{\textbf{§8 \quad 哪些差异读不出来？这里改用交集}}}\\
+\(V,\ K_i,\ v+K_i\) & 世界 \(v\) 加上 \(K_i\) 中任何元素，第 \(i\) 次读数都一样。例如读 \(x\) 时看不出 \(y\) 的变化。\\
+\(P_k,\ F_{k,j}\) & 左边已读各核的交，及右边从 \(k+1\) 到 \(j\) 全部核的交。尚未读取时，空交是 \(V\)。\\
+\(W_k,\ \Delta_k\) & 大写 \(W_k\) 给出作答所需的状态数下界。检查完整记录还要乘 \(\Delta_k\)。纸条题中，切口处两者都是 \(p\)。\\
+\(\widehat V,\ K^\perp\) & 所有加法特征，及其中只凭 \(v+K\) 就能算出的特征。把读数换成可以相加的检验，就能倒过来消项。\\
+\midrule
+\multicolumn{2}{@{}l}{\hyperref[sec:complement]{\textbf{§9 \quad 三种机器都能做到吗？}}\quad
+\hyperref[sec:formal-branches]{\textbf{§10 \quad 输入相互矛盾怎么办？}}}\\
+\(O_k,\ D_k,\ E_k\) & 依次看正向作答、反向抵消、等变证明。只有最后一种还要在每个形式输入上给出等变后继。\\
+\(V=N\oplus H\) & 每个世界唯一写成 \(n+h\)。若换标架后 \(H\) 仍是它自己，就能用 \(h\) 一致地代表陪集。\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\medskip
+\noindent\textbf{先读一个例子}\quad 只熟悉向量空间，可以先去\hyperref[sec:characters]{§8.1}算一遍特征，再读\hyperref[ex:paper]{§8.2}。想知道反向机器能否同时达到各层的最小值，再回到\hyperref[sec:product]{§6}。
+
+\begin{keybox}[试着分辨两段历史]
+令 \(p=2\)，比较两段历史 \(00\) 和 \(10\)。假设下一次都读到 \(0\)。只答 \(y\) 时，两种情况都该答 \(0\)。若还得核对记录，哪一段应该被拒绝？回到\hyperref[ex:paper]{§8.2}查答案。
+\end{keybox}
+\clearpage
 \section{按顺序相乘的子群与各层宽度}
+\label{sec:product}
 
 前几节是一般有限树。对一类有群乘法的例子，所有层的同时最优宽度有精确闭式。设 \(A\) 是有限群；第 \(i\) 步的字母表是子群 \(H_i\le A\)。split 接收任意 \(a_i\in H_i\)，choice 也可以从 \(H_i\) 中选一个。最终要求是
 \[
@@ -592,8 +638,12 @@ S(S_3),\quad C(A),\quad C(B),\quad C(A).
 \end{warning}
 
 \section{群作用下的代表：集合截面何时足够}
+\label{sec:represent}
 
 现在让 \(\Gamma\le\Aut(A)\) 保持每个菜单子群 \(H_i\)。它按自同构作用在字母与乘积上。对任意子群 \(N\)（不必正规）记 \(A/N\) 为左陪集集；\(\Gamma\) 的等变策略要在这些陪集上定义。
+
+\noindent\textbf{固定一个集合和固定其中一点}\quad
+若一个变换把陪集中的两个点交换，陪集整体没变，两个点却都动了。因此挑代表时先问：所有保持这个陪集的变换，是否共同留住其中一个点？这正是\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3} 的稳定子问题。
 
 \begin{theorem}[集合截面，定理 7]\label{thm:set-section}
 对全部不变子群组成的菜单，每个可行序列都有等变策略达到全部 \(w_k\)，当且仅当每个 \(\Gamma\)-不变子群 \(N\) 都有 \(\Gamma\)-等变的\textbf{集合截面}
@@ -624,13 +674,30 @@ A^T\longrightarrow(A/N)^T \tag{7.1}
 \section{一个世界读取多次：观察、证明与字符对偶}\label{sec:read}
 
 \subsection{三个模型}
+\label{sec:characters}
 
 现在把世界放在一个有限 Abelian 群 \(V\) 中（加法记法）。帧变化构成 \(\Gamma\le\Aut(V)\)。第 \(i\) 步有一个 \(\Gamma\)-不变子群 \(K_i\le V\) 和一个标签 \(v+K_i\)。仿射群
 \[
 G=V\rtimes\Gamma,\qquad (t,\gamma)v=t+\gamma v
 \tag{8.1}
 \]
-作用在世界上。我们比较三种确定性机器，均从同一初始状态出发；第 \(k\) 个切割把步骤 \(1,\dots,k\) 与 \(k+1,\dots,m\) 分开。
+作用在世界上。切口 \(k\) 把步骤 \(1,\dots,k\) 与 \(k+1,\dots,m\) 分开。
+
+\begin{examplebox}[为什么把读数换成特征？]
+只给你 \(x\)，能算出 \(2x\) 吗？能算出 \(x+y\) 吗？取 \(V=\mathbb F_p^2\)，把这类问题一次写全。对 \(\alpha,\beta\in\mathbb F_p\)，作加法检验
+\[
+ u_{\alpha,\beta}(x,y)=\frac{\alpha x+\beta y}{p}\pmod 1.
+\]
+分子取任意整数代表。只知道 \(x\) 时，恰好能算出 \(\beta=0\) 的那些检验。只知道 \(y\) 时则要求 \(\alpha=0\)。把值 \(u\) 换成 \(e^{2\pi i u}\)，就是有限 Fourier 分析里的相位。这里保留加法，两个检验相消就写成和为零。
+\end{examplebox}
+
+一般地，把所有加法特征（下文也称字符）记作 \(\widehat V=\Hom(V,\mathbb Q/\mathbb Z)\)。只给出 \(v+K\) 时，换一个代表 \(v+h\) 不应改变检验值。由于 \(u(v+h)=u(v)+u(h)\)，能做的检验恰为
+\[
+ K^\perp=\{u\in\widehat V:u(h)=0\ \text{对每个 }h\in K\}.
+\]
+为什么这批检验够用？有限交换群能分解成循环群的直积。两个元素若不同，总有一个坐标不同。在那个 \(\mathbb Z/n\) 坐标上用 \(a\mapsto a/n\bmod 1\)，就能分开它们。对商群 \(V/K\) 这样做，得到的正是 \(K^\perp\) 中的检验。因此可以从答案倒推，问其中每一项检验能否用先前的读数凑出来。
+
+以下三种机器都从一个确定的初态出发。
 
 \begin{description}[leftmargin=1.5em]
   \item[\textbf{正向观察}] 在 split 读取 \(v+K_i\)，在 choice 立即报告 \(v+K_i\)。只数\textbf{真实世界}走过的状态，状态可以任意编码，不要求对称性。单独最优宽度记 \(O_k\)。
@@ -639,13 +706,15 @@ G=V\rtimes\Gamma,\qquad (t,\gamma)v=t+\gamma v
   \[
   \sum_{j\in C}u_j+\sum_{i\in S}z_i=0. \tag{8.2}
   \]
-  设 \(D_k\) 为处理 cut \(k\) 之后的后缀所需的最少状态数。字符空间上帧作用为
+  反向走完第 \(m\) 到第 \(k+1\) 步时，一个获胜策略最少要留下 \(D_k\) 个状态。字符空间上帧作用为
   \((\gamma u)(v)=u(\gamma^{-1}v)\)。
 \end{description}
 
-其中 \(\widehat V=\Hom(V,\mathbb Q/\mathbb Z)\) 是有限 Abelian 群的特征群，\(K^\perp=\{u:u(K)=0\}\)。在反向问题中，每个来字符需由较早的 split 所发出的字符抵消。
+反向走时，原来的提问变成收到一项检验，原来的读取变成一次抵消的机会。
 
-\subsection{两个子群族}
+\subsection{两个子群族与纸条题}\label{sec:two-kernels}
+
+\noindent\textbf{记号换了含义。}\quad §6 问能乘出哪些元素，这里问哪些差异看不出来。下面的 \(P_k\) 取核的交集，详见\hyperref[guide:local]{符号表}。
 
 对 \(0\le k\le m\)，定义（空交集约定为 \(V\)）
 \[
@@ -659,9 +728,34 @@ W_k=\prod_{\substack{j>k\\j\in C}}[F_{k,j-1}:F_{k,j}].
 \[
 P_{j-1}\le K_j. \tag{8.4}
 \]
-它说的正是：在回答 \(j\) 之前，先前 splits 已足以确定 \(v+K_j\)。可行时，也可以把更早的 choice kernel 并入 \(P_k\)，而不改变该交集。
+即作答前的读数已经能确定 \(v+K_j\)。此时把先前答案的核也交进 \(P_k\)，结果不变。
 
 以下假定序列可行。
+
+\begin{examplebox}[先算扉页的纸条题：读两次，在切口停下]
+\phantomsection\label{ex:paper}
+取 \(V=\mathbb F_p^2\)，暂时不换标架。把 \(x,y\) 也用作两个坐标函数的名字。
+\[
+\begin{array}{c|cc|cc}
+  \text{步骤}&1&2&3&4\\\hline
+  \text{动作}&\text{读 }x&\text{读 }y&\text{再读 }x&\text{答 }y\\
+  K_i&\ker x&\ker y&\ker x&\ker y
+\end{array}
+\]
+\(\ker x=\{(0,b)\}\)，\(\ker y=\{(a,0)\}\)，其中 \(a,b\) 遍历 \(\mathbb F_p\)。读完前两次，\(P_2=\ker x\cap\ker y=\{0\}\)。从切口向右，依次有
+\[
+ F_{2,2}=V,\qquad F_{2,3}=\ker x,\qquad F_{2,4}=\{0\}.
+\]
+\textbf{只答最后一问。} (8.3) 只在第 4 步取指数，\(W_2=[\ker x:\{0\}]=p\)。记住 \(y\) 就够。固定 \(x\)，下次读数完全相同，\(p\) 种不同的 \(y\) 却要给出不同答案，所以 \(O_2=p\)。
+
+\textbf{核对整段记录。} 每个前缀 \((x,y)\) 只允许一个后缀 \((x,y)\)。例如 \(p=2\) 时，前缀 \(00\) 和 \(10\) 都要答 0，后缀 \(00\) 却只能接在前者后面。于是 \(R_2^{\mathrm{world}}=p^2\)。多出来的因子 \(\Delta_2=p\) 花在核对重读的 \(x\) 上。
+
+\textbf{倒着走一次。} 第 4 步收到 \(u_{0,b}\)，第 3 步发零，过切口只存 \(b\)。第 2 步发 \(-u_{0,b}\)，第 1 步再发零。第 3 步只能改动 \(x\) 的系数，\(p\) 个不同的 \(b\) 都必须留到切口，故 \(D_2=p\)。
+
+\textbf{若允许所有零和词呢？} 第 3 步也可发任意 \(u_{a,0}\)，留待第 1 步抵消。过切口时就有 \(p^2\) 种不同的待消项 \(u_{a,b}\)，各自要求不同的补和。保留全部可能才要 \(p^2\) 个状态。
+\end{examplebox}
+
+\noindent 定理 8 比较的是\textbf{全部合法记录}的残差。选定一套反向做法后所需的 \(D_k\)，留到 §9 再与 \(O_k,E_k\) 比。
 \begin{theorem}[转录里多出的信息，定理 8]\label{thm:world-residual}
 在真实转录树（既有读数也有正确答案）上，精确正向后缀残差宽度等于反向字符问题的残差宽度，且
 \[
@@ -686,7 +780,7 @@ R_k^{\mathrm{world}}
 可行性给出 \(K_j^\perp\subseteq\sum_{i<j,\,i\in S} K_i^\perp\)（\(j\in C\)）。每个来字符都可预选一份分解，反向经过相应 split 时发出分量的负和，故反向可行。由第 6 节的群乘积结论，每个零和词都能出现在某个获胜策略中。两侧可能的部分和分别构成 \(P_k^\perp\) 与 \(F_{k,m}^\perp\)。能由另一侧抵消的部分和构成二者的交，即 \((P_k+F_{k,m})^\perp\)，其阶为 \([V:P_k+F_{k,m}]\)。不同部分和要求的补和不同。若还要保留所有局部等变回答，真实前缀是一条传递轨道，保留其稳定子就需要 \([V:P_k]\) 个状态。
 \end{proof}
 
-\subsection{标量情形：一个漂亮的 p 次幂分解}
+\subsection{标量情形：从两个坐标到秩}
 
 取 \(\mathbb F_p\) 上的标量线性读数 \(a_i\)（\(i=1,\dots,m\)）。令
 \[
@@ -706,19 +800,8 @@ W_k=p^{d_k},\qquad
   \item \(p^{r_k-d_k}=\Delta_k\) 来自一致性检查。未来读数若重复过去已知的分量，核对完整转录就必须记住该分量。
 \end{itemize}
 
-\begin{examplebox}[读三次，报告一次]
-读 \(x\)，读 \(y\)，再读 \(x\)，最后报告 \(y\)。在读完前两个坐标、还没有重读 \(x\) 时，
-\[
-r_2=2,\qquad d_2=1,
-\]
-因为 \(x,y\) 独立，未来还有 \(x\) 的检查；而最终要答的只有 \(y\)。所以
-\[
-R_2^{\mathrm{world}}=p^2,\qquad
-W_2=p,\qquad
-\Delta_2=p.
-\]
-检查完整转录要记住 \(x,y\)。只需答对的机器可以忘记 \(x\)。若把独立坐标按这种模式反复交错，两种宽度的比值可以指数增长。
-\end{examplebox}
+\noindent\textbf{再用秩核对一遍。}\quad
+\hyperref[ex:paper]{纸条题}中，切口两侧都张成 \(\langle x,y\rangle\)，所以 \(r_2=2\)。从右半段起点向后扫，重读 \(x\) 先增加一个维数，报告 \(y\) 又增加一个。只有后一次计入 \(d_2=1\)。于是 (8.7) 给出 \(p^2=p\cdot p\)。把 \(s\) 组独立坐标的前两次读取放在同一切口前，把重读和回答放在切口后，比值就变成 \(p^s\)。
 
 \begin{keybox}[观察—证明—对偶]
 \[
@@ -728,13 +811,20 @@ W_2=p,\qquad
 \cdot
 \underbrace{\Delta_k}_{\text{额外一致性}}.
 \]
-逆向字符检验在一整类有限 Abelian 情形下给出同一个数；这是“对偶观察”的代数版本。正向观察只需要与真实世界一致；等变证明却要处理全部形式分支，包括不一致的输入组合——这是下面两节的分岔。
+完整转录和全部反向零和词在切口处有同样多的残差。若只执行一份策略，正向观察只需答对真实输入。等变证明还要处理读数互相矛盾的分支。
 \end{keybox}
 
 
 \section{三种宽度何时同时相等：不变补}
+\label{sec:complement}
 
 现在固定有限 Abelian \(V\) 和 \(\Gamma\le\Aut(V)\)，使用全部 \(\Gamma\)-不变核 \(K_i\)（允许重复）、全部特征群和仿射作用 \(V\rtimes\Gamma\)。
+
+\begin{keybox}[先看“每个”的范围]
+§7 给每个陪集挑一个代表。若代表们还对加法和取负封闭，就形成一个补子群 \(H\)。再要求换标架后这批代表仍是同一批，便得到不变补。“半单”在这里可以直接读成每个不变子群都有这样的补。
+
+这里要问的是：固定 \(V,\Gamma\)，\textbf{每一条}可行的读取序列，是否都能在\textbf{所有切口同时}达到下界？只在纸条题里算得相等，不能推出这个整体结论。
+\end{keybox}
 
 \begin{theorem}[不变补，定理 9]\label{thm:invariant-complement}
 以下条件等价：
@@ -757,9 +847,17 @@ W_2=p,\qquad
 \end{theorem}
 
 \begin{proof}[证明梗概]
-\((ii)\Rightarrow(iii)\) 由三步测试的 \(W_1=|N|\) 直接得到。\((iii)\Rightarrow(i)\) 是核心：设 \(q\) 是读 \(v=0\) 后的证明顶点，\(\Gamma\) 固定它。它的 translation stabilizer \(H\) 是 \(\Gamma\)-不变的。若 \(t\in H\cap N\)，则 \(t\) 固定下一个读取的零陪集；但随后必须报告完整的 \(v\)，而 translation 在 \(V\) 上自由，所以 \(t=0\)。因此 \(H\cap N=0\)。\(q\) 的 translation 轨道已有 \([V:H]\ge |N|\) 个点；要等于 \(|N|\)，只能有 \(V=N\oplus H\)。
+\((ii)\Rightarrow(iii)\) 直接用三步测试的 \(W_1=|N|\)。证明 \((iii)\Rightarrow(i)\) 时，设 \(q\) 是读 \(v=0\) 后的状态。帧群 \(\Gamma\) 固定 \(q\)，故平移稳定子 \(H=\{t:t+q=q\}\) 在 \(\Gamma\) 下不变。若 \(t\in H\cap N\)，则平移 \(t\) 也固定下一步的零陪集。由等变性，它必须固定最后报告的完整世界，故 \(t=0\)。于是 \(q\) 的平移轨道已有 \([V:H]\ge |N|\) 个点，取等迫使 \(V=N\oplus H\)。
 
-反过来，由不变补可以把整个输入空间分解，逐步构造反向字符的代表系统；字符取对偶后得到 \(Z_k^\perp\) 的链，满足仿射证明链条件，给出每个切割同时达到 \(W_k\) 的证明和观察。这里不需要任何互素假设。
+\((i)\Rightarrow(ii)\) 可以先看下界。对切口处同一个状态，向后每到 split \(j\)，在一个已固定的后续前缀下至多分成 \([F_{k,j-1}:F_{k,j}]\) 支。到 choice 只有一个答案。全部真实后缀共 \([V:F_{k,m}]\) 个，除去上述 split 因子的乘积，恰好还需 \(W_k\) 个状态。等变证明限制到真实输入也受此下界约束。
+
+反向走时，把 §6 的群乘积换成 \(\widehat V\) 中的加法，原来的 choice 现在从 \(L_j\) 接收任意字符。(6.2) 中它贡献
+\[
+ [L_j:L_j\cap (L_{k+1}+\cdots+L_{j-1})]=[F_{k,j-1}:F_{k,j}],
+\]
+故反向最优为 \(W_k\)。在 (i) 下，若 \(Y\le\widehat V\) 不变，取 \(V=Y^\perp\oplus H\)，便有 \(\widehat V=Y\oplus H^\perp\)。故 §6 的嵌套陪集可以逐层选取等变的加法截面。记这套策略走到切口 \(k\) 时所有已达部分和组成的子群为 \(Z_k\)，令 \(J_k=Z_k^\perp\le V\)。这样正向只存 \(v+J_k\)，状态数为 \([V:J_k]=|Z_k|=W_k\)。
+
+具体地，原来的 choice \(j\) 有 \(Z_{j-1}=Z_j+L_j\)，故 \(J_{j-1}=J_j\cap K_j\)，旧状态直接给出答案和新状态。原来的 split \(j\) 有 \(Z_j\subseteq Z_{j-1}+L_j\)，故 \(J_{j-1}\cap K_j\le J_j\)，旧状态和读数一起决定真实输入的新状态。对形式输入，先在 \((V/J_{j-1})\oplus(V/K_j)\) 中向真实输入对组成的子群作等变加法投影，再作上述更新。这样的投影存在，因为半单模的商与有限直和仍半单。平移只加上一个真实输入对，投影保持这个增量，故更新也与平移相容。
 \end{proof}
 
 \begin{cautionbox}[三种例子，三种不同的“补”]
@@ -878,6 +976,7 @@ g(a,b,c)=(a+b,b,c+1)
 \end{cautionbox}
 
 \section{全景：路径、账本与宽度}
+\label{sec:overview}
 
 把三卷放在同一张图里：
 \begin{center}
@@ -936,7 +1035,7 @@ g(a,b,c)=(a+b,b,c+1)
 \(w_k\) & 群乘积、区间乘积为子群时的普通最优宽度.\\
 \(P_k,F_{k,j},W_k\) & 有限 Abelian 观察的过去交、未来交、答案义务乘积.\\
 \(\Delta_k\) & 转录检查宽度相对答案界的额外一致性因子.\\
-\(K^\perp\), \(\widehat V\) & 子群的正交补与有限 Abelian 群的特征群.\\
+\(K^\perp\), \(\widehat V\) & 在子群上取零的特征所成的群与有限 Abelian 群的特征群.\\
 \(O_k,D_k,E_k\) & §8 起的正向观察、反向字符、等变证明的宽度。\\
 \(J_i\) & 在每一个切割达到 \(W_i\) 的不变子群链.\\
 \bottomrule

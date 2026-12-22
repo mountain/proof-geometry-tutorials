@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,tabularx,booktabs,xcolor}
+\definecolor{ink}{RGB}{28,74,115}
+\definecolor{jade}{RGB}{20,104,95}
+\usepackage[colorlinks=true,filecolor=jade,pdfencoding=auto]{hyperref}
+\input{targets.tex}
+\newcommand{\jump}[3]{\href{\csname file#1\endcsname.pdf\##2}{#3\,{\small〔\csname pg#1:#2\endcsname〕}}}
+\setlength{\parindent}{0pt}
+\linespread{1.22}
+\pagestyle{empty}
+\begin{document}
+
+{\color{jade}\large 三卷合订本 \hfill 真假、路径与宽度}\par
+\vspace{1.1em}
+{\color{ink}\bfseries\fontsize{30}{36}\selectfont 证明的几何}\par
+\medskip
+据苑明理的论文与研究札记整理\par
+\vspace{1.3em}
+{\color{ink}\rule{\linewidth}{1pt}}
+
+\medskip
+{\Large\bfseries 第一次读}\par
+\medskip
+先试各卷扉页的问题。只要懂集合、命题逻辑和初等概率，就可以动笔。遇到群作用，可以先试只有恒等变换的情形，再看允许交换两个对象会改变什么。
+
+\vspace{1.6em}
+{\large\bfseries\color{ink}一\quad 五个世界里，谁反驳了蕴含？}\par
+\smallskip
+\jump{1}{Doc-Start}{卷一扉页}\quad
+\jump{1}{section.1}{§§1--4 距离和插值}\quad
+\jump{1}{section.7}{§7 共同观察}\par
+把反例的名字遮住，只留下三个距离。你还能算出断言错了多少吗？
+
+\vspace{1.6em}
+{\large\bfseries\color{ink}二\quad 两条证明路径一样长，先改哪一条？}\par
+\smallskip
+\jump{2}{Doc-Start}{卷二扉页}\quad
+\jump{2}{section.2}{§§2--3 五步栈}\quad
+\jump{2}{subsection.8.1}{§8.1 两条最长路径}\par
+试着只改一条，再把两条一起改。哪一次能让终点的高度真的下降？
+
+\vspace{1.6em}
+{\large\bfseries\color{ink}三\quad 还要重读一次，能先忘掉吗？}\par
+\smallskip
+\jump{1}{subsection.6.3}{卷一 §6.3 稳定子}\quad
+\jump{3}{Doc-Start}{卷三扉页}\quad
+\jump{3}{section.1}{§§1--5 四种宽度}\par
+读完 \(x,y\)，还会重读 \(x\)。只答 \(y\) 和核对整段记录，分别要几种纸条？
+
+\vspace{2em}
+{\color{ink}\textbf{合上书，想一想。}}\quad 每个群元素都固定某个候选，能否找到一个候选被所有元素同时固定？把卷一的五个候选画出来，再回到\jump{3}{section.3}{卷三 §3}，看看稳定子怎样限制历史的合并。
+
+\vfill
+{\Large\bfseries 第二遍读}\par
+\medskip
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+先查记号 & 再看例子 & 自检与解答\\
+\midrule
+\jump{1}{part.2}{卷一几何符号} & \jump{1}{two-threes}{两个 3} \quad \jump{1}{marked-grids}{同范数的两幅图} & \jump{1}{appendix.D}{12 题}\\
+\jump{2}{part.2}{卷二标签与基线} & \jump{2}{subsection.8.4}{从两处改写到 385 个开关} & \jump{2}{appendix.B}{12 题}\\
+\jump{3}{part.2}{卷三宽度符号} & \jump{3}{subsection.8.1}{特征} \quad \jump{3}{subsection.8.2}{重算纸条题} & \jump{3}{appendix.B}{11 题}\\
+\bottomrule
+\end{tabularx}
+
+\vspace{2em}
+{\small 点击绿色文字可在本文件内跳转。括号内是合订本页码，例如卷一扉页在第 2 页。各卷目录和页脚仍用分卷页码。打开书签“阅读路线”可回到本页。}
+\end{document}
