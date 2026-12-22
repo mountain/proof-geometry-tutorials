@@ -57,10 +57,12 @@ def check():
     assert "/PageLabels" in book.root_object
     assert book.page_labels == [str(i) for i in range(1, len(pages)+1)]
     samples = {
-        "一": ["从参数矩形到上半平面", "同一组五个候选", "四层融合图。四层依次为", "四个邻点", "让细边穿过接缝", "同走三条边"],
-        "二": ["两行中的", "多出的七条从哪里来", "展开总量相对降幅"],
+        "一": ["从参数矩形到上半平面", "同一组五个候选", "四层融合图。四层依次为", "能少问一次吗", "四个邻点", "让细边穿过接缝", "同走三条边"],
+        "二": ["两行中的", "多出的七条从哪里来", "展开总量相对降幅",
+              "一枚Z省去了哪几步", "动手核对一笔总账", "2falsed"],
         "三": ["同一座见证塔", "从乘积到交集", "三卷双轴地图", "决定能忘掉什么的",
-              "先在每列圈一个点", "一行能合并", "亲手造出状态链"],
+              "先在每列圈一个点", "一行能合并", "亲手造出状态链",
+              "三点轮换，亲手写完所有答法", "反向也至少需要这么多"],
     }
     matched = chinese_text(book, pages, ["证明的几何", "四小时研讨班", *sum(samples.values(), [])])
     print(f"Chinese extraction: {matched} bound Fandol subsets with ToUnicode")

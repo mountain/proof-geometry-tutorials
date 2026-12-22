@@ -171,8 +171,8 @@
   \item \(e_k(\tau)\) 记固定树 \(\tau\) 的层成本，\(E_k\) 记这一层在所有树上的最小值。
 \end{itemize}
 
-\begin{keybox}[先试平凡群]
-初读沿 §§1--5 顺读。§3 先取 \(\Gamma=\{1\}\)，看清为什么 \(B_k=R_k\)，再看三点轮换的例子。轨道计数的推导可留到第二遍，§§4--5 仍可先用平凡群手算。
+\begin{keybox}[先让三个名字轮换]
+§§1--5 的例子只用有限集合、树和置换。把群取成 \(\{1\}\) 可练习合并后缀相同的历史。要看见 §3 的困难，请再做三点轮换。推导 (3.2) 用到陪集和轨道计数，可以第二遍再读。本卷不要求覆盖空间或射影几何。
 \end{keybox}
 
 \part{有限见证塔与四种宽度}
@@ -198,6 +198,7 @@ S=\{\text{split 步}\},\qquad C=\{\text{choice 步}\}.
 这是最一般的“证明树”骨架：split 对应所有分支都要证，choice 对应选一个当前能用的规则。
 
 现在让有限群 \(\Gamma\) 逐坐标作用在每个 \(A_i\) 上，并要求它保持 \(T\)。若策略树的全部历史在 \(\Gamma\) 下封闭，称它为 \textbf{等变策略}。
+具体说，在可达的 choice 历史上，选字母的函数 \(f\) 须满足 \(f(gh)=gf(h)\)。树封闭时，由于每个 choice 只有一个孩子，像只能是这个孩子。反过来，此式和 split 的全分支性逐层保证封闭。只需在每条轨道选一次，但 \(f(h)\) 必须由 \(\Gamma_h\) 固定，才能沿轨道一致地搬动。
 
 \subsection{反向剪枝：witness tower}
 
@@ -283,7 +284,7 @@ R_k=|\mathcal R_k|.
 \]
 这里 \(\Gamma\cdot h\) 由历史组成，而稳定子 \(\Gamma_h=\{g:gh=h\}\) 由群元素组成。
 
-\begin{theorem}[局部选择，定理 2\,\sketchproof]\label{thm:local-choices}
+\begin{theorem}[局部选择，定理 2\,\hereproof]\label{thm:local-choices}
 局部保真的精确表示恰好满足
 \[
 \Gamma_{q_k(h)}=\Gamma_h\qquad\text{对所有 }h\in X_k. \tag{3.1}
@@ -306,14 +307,20 @@ B_k=R_k
 \]
 \end{theorem}
 
-\begin{proof}[证明梗概]
+\begin{proof}
 等变性给出 \(\Gamma_h\le\Gamma_{q(h)}\)。轨道上的答案由 \(f(h)\) 决定，可选值恰为 \(Y^{\Gamma_h}\)。稳定子相等时，令 \(\bar f(gq(h))=gf(h)\) 即可。若包含严格，取 \(Y=\Gamma/\Gamma_h\)，则单位陪集被 \(\Gamma_h\) 固定，却不被整个 \(\Gamma_{q(h)}\) 固定，这个答案就丢失了。
 
-令 \(r=L(h),H=\Gamma_h\)。有序对 \((r,H)\) 的稳定子为 \(\Gamma_r\cap N_\Gamma(H)=N_{\Gamma_r}(H)\)，故其轨道大小为 \([\Gamma:N_{\Gamma_r}(H)]\)。而保留稳定子 \(H\) 的一个状态轨道需 \([\Gamma:H]\) 个状态。每类有序对轨道至少需要一份这样的状态轨道。为每类取一份 \(\Gamma/H\)，让 \(gH\) 读取 \(gr\)。由
+\textbf{先数下界。}状态 \(s=q(h)\) 的类型由语言 \(r=L(h)\) 和稳定子 \(H=\Gamma_h\) 组成。精确性和 (3.1) 使这个类型与历史代表无关。变换 \(g\) 把它送到 \((gr,gHg^{-1})\)。先固定一条语言轨道的代表 \(r\)，剩下能换名的只有 \(\Gamma_r\)。所以 (3.2) 的两层求和恰好遍历类型轨道。一个状态轨道只能覆盖一个类型轨道，且有 \([\Gamma:H]\) 个状态。只数不同的类型会少算，同一类型下可能还要几个不同的状态。
+
+\textbf{再造状态。}每条类型轨道取代表 \((r,H)\)，取一份 \(\Gamma/H\)。赋予 \(gH\) 类型 \((gr,gHg^{-1})\)。因 \(H\le\Gamma_r\)，换陪集代表不会改变它。这个状态的实际稳定子正是第二项。
 \[
 \Gamma_{ha}=\Gamma_h\cap\Gamma_a,\qquad L(ha)=a^{-1}L(h)
 \]
-可知合法状态与字母的每条轨道有确定的子类型，且轨道代表的稳定子等于该子类型所需的稳定子。逐轨道选定对应代表，再等变延拓便给出更新，达到 (3.2)。由于 \(H\le\Gamma_r\)，每条语言轨道至少花费 \([\Gamma:\Gamma_r]\) 个状态，恰在所有 \(H=\Gamma_r\) 时取等。
+这里 \(a^{-1}r=\{w:aw\in r\}\)。给定状态 \(s\) 和可读的 \(a\)，上式唯一确定后继的类型。它确实出现，取一个具有当前类型的历史再接 \(a\) 即可。
+
+\textbf{最后接线。}对可读对 \((s,a)\) 的每条轨道，只给代表选一次具有目标类型的状态 \(t\)。令 \(\delta(gs,ga)=gt\)。若两个换名得到同一对，它们的相对变换在 \(\Gamma_s\cap\Gamma_a=\Gamma_t\) 中，因此给出同一个 \(gt\)。从空历史的唯一状态出发，按此更新，归纳可知每段历史都得到正确类型。每条类型轨道都有历史，像又在群作用下封闭，故每份陪集空间都被取遍，满射与同时最小性都成立。
+
+每条语言轨道在 \(R_k\) 中占 \([\Gamma:\Gamma_r]\) 个位置。因 \(H\le\Gamma_r\)，(3.2) 对该轨道至少花这么多，取等恰需所有 \(H=\Gamma_r\)。这就得到 (3.3)。
 \end{proof}
 
 \begin{keybox}[一句话记住]
@@ -327,7 +334,18 @@ B_k=R_k
 
 \subsection{为什么 \texorpdfstring{\(R_k\)}{Rk} 不够}
 
-令 \(C_3\) 同时平移输入和回答。读入 \(a\in\mathbb Z/3\)，三个回答都合法。所有历史语言相同，\(R_1=1\)。但等变任务可以要求回答 \(a\) 本身。历史稳定子平凡，单个状态却被全群固定，无法给出这个回答。因此 \(B_1=3\)。
+\begin{examplebox}[三点轮换，亲手写完所有答法]
+读入 \(a\in C_3=\mathbb Z/3\)，随后可答任意一个数。群元素 \(t\) 同时给输入、回答加 \(t\)。三个输入都允许后缀 \(\{0,1,2\}\)，故 \(R_1=1\)。先遮住后两列。若读到 0 时答 2，另两格该填什么？
+\[
+\begin{array}{c|ccc}
+ & a=0 & a=1 & a=2\\ \hline
+ f(0)=0&0&1&2\\
+ f(0)=1&1&2&0\\
+ f(0)=2&2&0&1
+\end{array}
+\]
+由 \(f(a)=f(0)+a\) 只有这三行。单状态被整个群固定，连第一行都答不了。若合并任意两列，反复加 1 又迫使三列全合并。存 \(a\) 本身则三行都能答，所以 \(B_1=3\)。代回 (3.2)，只有一种类型，\(\Gamma_r=C_3,\ H=\{0\}\)，需 \([C_3:H]=3\) 个状态。
+\end{examplebox}
 
 另一个更强的反例说明 \emph{没有最粗的局部保真商}：让一个对合同时交换 \(a_0,a_1\) 和 \(b_0,b_1\)，然后读第二个固定符号，所有词都接受。中间层四个历史共享一种语言、历史稳定子都平凡，最小宽度是 2。两种编码
 \[
@@ -546,8 +564,34 @@ C_\Gamma=4+\min(n,m). \tag{5.4}
 读 \(a\) 后要省，就得延迟。读 \(b\) 后要省，就得从未延迟。逐层取到的五个 1 并不属于同一棵树。
 \end{cautionbox}
 
+\bigskip
+{\noindent\large\bfseries\color{deepblue}合上前五节，能自己造一个反例吗？\par}
+\smallskip
+回到 §3 的三点轮换，仍读 \(a\in C_3\)，这次只改一处。每个 \(a\) 都允许回答 \(0,1,2,\star\)，群仍平移三个数，固定 \(\star\)。只看读入后、作答前的切口。先把下方的表盖住。
+
+\begin{enumerate}[leftmargin=1.5em]
+\item 写出输入 0 和 1 的合法回答集合。两者能否共用一个精确状态？
+\item 如果有人临时要求照答 \(a\)，这个要求等变吗？在一张纸条上能完成吗？
+\item 若只执行自己挑的一棵树，有没有一行答法可以从头到尾都不看 \(a\)？擦去 \(\star\) 再试。
+\end{enumerate}
+
+\noindent\textbf{先说理由，再看数字。}每个历史的后缀相同。保留全部局部答法要保留平凡稳定子。照答 \(a\) 本身又是一项重放任务，任何两个不同的输入都要给不同答案。只执行一棵树时，可用恒答 \(\star\) 的树。删去它后，选定 \(f(0)\) 就决定 \(f(a)=f(0)+a\)，每一行都要给出三种不同答案。
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+每个输入都可答 & \(R_1\) & \(B_1\) & \(U_1\) & \(E_1\)\\ \midrule
+\(0,1,2,\star\) & 1 & 3 & 3 & 1\\
+\(0,1,2\) & 1 & 3 & 3 & 3\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{再变一次。}对照图~\ref{fig:four}。那里只准答 \(a\) 或 \(\star\)，这里还准答另外两个数。为什么只改了 \(R_1\)？图中各列的合法后缀原本不同，加入另外两个数后恰好相同。照答任务和恒答策略都还在。
+
 \medskip
-\noindent\textbf{读到这里}\quad 已经可以用四种宽度分析有限树。想先看三卷的关系，转到\hyperref[sec:overview]{§12}。要把扉页的比特换成 \(p\) 种取值，先读\hyperref[guide:prep]{下一页的四个余数}，再到\hyperref[ex:paper]{§8.2}核对。
+\noindent\textbf{下一步取决于你想证明什么。}想从一个最小数造出整台机器，沿 §6 追踪每个陪集怎样选代表。想知道换名会不会破坏构造，到 §7 找被交换的两个点。想从回答倒推要记住的内容，到 §8 把一张纸条拆成若干检验。
+
+\medskip
+\noindent\textbf{读到这里}\quad 已经可以用四种宽度分析有限树。想先看三卷的关系，转到\hyperref[sec:overview]{§12}。把扉页的比特换成 \(p\) 种取值，先读\hyperref[guide:prep]{下一页的四个余数}，再到\hyperref[ex:paper]{§8.2}核对。
 
 \clearpage
 \part{从群乘积到反复读取同一个世界}
@@ -849,6 +893,13 @@ G=V\rtimes\Gamma,\qquad (t,\gamma)v=t+\gamma v
 \]
 为什么这批检验够用？有限交换群能分解成循环群的直积。两个元素若不同，总有一个坐标不同。在那个 \(\mathbb Z/n\) 坐标上用 \(a\mapsto a/n\bmod 1\)，就能分开它们。对商群 \(V/K\) 这样做，得到的正是 \(K^\perp\) 中的检验。因此可以从答案倒推，问其中每一项检验能否用先前的读数凑出来。
 
+\noindent\textbf{第二遍需要的三条等式。}循环群的特征由 1 的像决定，阶 \(n\) 时有 \(n\) 种。对直积逐项选取，得到 \(|\widehat V|=|V|\)。对商群同算，再用特征能分开点，便有
+\[
+ |K^\perp|=[V:K],\qquad (K^\perp)^\perp=K,\qquad
+ (A\cap B)^\perp=A^\perp+B^\perp .
+\]
+第二式把 \(v\) 认作求值 \(u\mapsto u(v)\)。第三式可先验 \((A+B)^\perp=A^\perp\cap B^\perp\)，再在对偶群使用同一式并取两次正交补。
+
 以下三种机器都从一个确定的初态出发。
 
 \begin{description}[leftmargin=1.5em]
@@ -1001,7 +1052,7 @@ W_k=p^{d_k},\qquad
 做下面的三步测试：先读完整的 \((x,y)\)，再读 \(v+N\)（只给出 \(y\)），最后答完整的 \((x,y)\)。第一步只记 \(x\)，再用新读到的 \(y\) 补齐。固定 \(y\) 时两种 \(x\) 必须分开，所以第一步恰需两个状态。两坐标一起平移时，记下的 \(x\) 也按第一坐标平移。
 \end{examplebox}
 
-\begin{theorem}[不变补，定理 9\,\sketchproof]\label{thm:invariant-complement}
+\begin{theorem}[不变补，定理 9\,\hereproof]\label{thm:invariant-complement}
 以下条件等价：
 \begin{enumerate}[label=(\roman*)]
   \item 每个 \(\Gamma\)-不变子群 \(N\le V\) 都有一个 \(\Gamma\)-不变的加法补 \(H\)：
@@ -1021,20 +1072,20 @@ W_k=p^{d_k},\qquad
 条件成立时，反向最优也可选成 \(\Gamma\)-等变的。
 \end{theorem}
 
-\begin{proof}[证明梗概]
-\((ii)\Rightarrow(iii)\) 直接用三步测试的 \(W_1=|N|\)。证明 \((iii)\Rightarrow(i)\) 时，设 \(q\) 是读 \(v=0\) 后的状态。帧群 \(\Gamma\) 固定 \(q\)，故平移稳定子 \(H=\{t:t+q=q\}\) 在 \(\Gamma\) 下不变。若 \(t\in H\cap N\)，则平移 \(t\) 也固定下一步的零陪集。由等变性，它必须固定最后报告的完整世界，故 \(t=0\)。于是 \(q\) 的平移轨道已有 \([V:H]\ge |N|\) 个点，取等迫使 \(V=N\oplus H\)。
+\begin{proof}
+\textbf{三步测试为什么就够？}在三步测试中，切口 1 后先读商 \(v+N\)，再答 \(v\)。仅最后一步贡献指数 \([N:0]\)，故由 (ii) 得 (iii)，其中 \(W_1=|N|\)。证明 \((iii)\Rightarrow(i)\) 时，设 \(q\) 是读 \(v=0\) 后的状态。标架群 \(\Gamma\) 固定 \(q\)，故平移稳定子 \(H=\{t:t+q=q\}\) 在 \(\Gamma\) 下不变。若 \(t\in H\cap N\)，则平移 \(t\) 也固定下一步的零陪集。由等变性，它必须固定最后报告的完整世界，故 \(t=0\)。于是 \(q\) 的平移轨道已有 \([V:H]\ge |N|\) 个点，由 (iii) 只能取等，于是 \(|N||H|=|V|\)，结合交为零得 \(V=N\oplus H\)。
 
-\((i)\Rightarrow(ii)\) 可以先看下界。对切口处同一个状态，向后每到 split \(j\)，在一个已固定的后续前缀下至多分成 \([F_{k,j-1}:F_{k,j}]\) 支。到 choice 只有一个答案。全部真实后缀共 \([V:F_{k,m}]\) 个，除去上述 split 因子的乘积，恰好还需 \(W_k\) 个状态。等变证明限制到真实输入也受此下界约束。
+\((i)\Rightarrow(ii)\) 先看正向下界。对切口处同一个状态，向后每到 split \(j\)，在一个已固定的后续前缀下至多分成 \([F_{k,j-1}:F_{k,j}]\) 支。到 choice 只有一个答案。全部真实后缀共 \([V:F_{k,m}]\) 个，除去上述 split 因子的乘积，恰好还需 \(W_k\) 个状态。等变证明限制到真实输入也受此下界约束。
 
-反向走时，把 §6 的群乘积换成 \(\widehat V\) 中的加法，原来的 choice 现在从 \(L_j\) 接收任意字符。(6.2) 中它贡献
+\noindent\textbf{反向也至少需要这么多。}固定切口 \(k\)。令 \(A_j=L_{k+1}+\cdots+L_j=F_{k,j}^{\perp}\)，\(A_k=0\)。对每个原 choice \(j>k\)，反向输入只试 \(L_j\) 模 \(L_j\cap A_{j-1}\) 的一组代表。代表数为
 \[
- [L_j:L_j\cap (L_{k+1}+\cdots+L_{j-1})]=[F_{k,j-1}:F_{k,j}],
+ [L_j:L_j\cap (L_{k+1}+\cdots+L_{j-1})]=[F_{k,j-1}:F_{k,j}].
 \]
-故反向最优为 \(W_k\)。还要把反向策略变成正向机器。关键是让反向每一步都保持加法，使到达的部分和构成子群。
+比较两组不同输入，取最大的差异下标 \(j\)。反向先走过的步骤完全一致，第 \(j\) 步的差不在 \(A_{j-1}\) 中，直到切口都消不掉。不同的部分和不能共用一个状态，否则继续喂同样的输入，最后不可能都归零。把选择数相乘便得 \(D_k\ge W_k\)。
 
 \smallskip
 \noindent\textbf{第一步，给整条链选补。}\quad
-若 \(Y\le\widehat V\) 不变，由 (i) 可取不变分解 \(V=Y^\perp\oplus H\)，于是 \(\widehat V=Y\oplus H^\perp\)。因此特征群也半单。反向遇到一次发出字符的机会，记允许加的子群为 \(L\)。把接下来零步、一步、两步等所用子群依次累加，得到
+若 \(Y\le\widehat V\) 不变，由 (i) 可取不变分解 \(V=Y^\perp\oplus H\)，于是 \(\widehat V=Y\oplus H^\perp\)。交为零，大小相乘为 \(|V|\)，且两项都不变。在不变子群内也能取补，只须把全群中的补与该子群相交。反向遇到一次发出字符的机会，记允许加的子群为 \(L\)。按反向次序，把此后零步、一步、两步等所用子群依次累加，得到
 \(0=M_0\le\cdots\le M_s\)。这就是 §6 中该步的未来区间链。我们想把 \(M_j+L\) 整块送进 \(M_j\)，对每个 \(j\) 都做到。
 
 从小到大取不变补
@@ -1042,16 +1093,33 @@ W_k=p^{d_k},\qquad
  M_j=\bigl(M_{j-1}+(M_j\cap L)\bigr)\oplus C_j,\qquad
  B_j=C_1\oplus\cdots\oplus C_j,\quad B_0=0.
 \]
-把 \(M_{j-1}=B_{j-1}\oplus(M_{j-1}\cap L)\) 代入，便得 \(M_j=B_j\oplus(M_j\cap L)\)。所以 \(M_s+L=B_s\oplus L\)。把当前部分和 \(z\) 沿 \(L\) 投到 \(B_s\)，记为 \(\pi z\)，实际发出 \(\pi z-z\in L\)。这个投影把每个 \(M_j+L\) 都送到 \(B_j\)，恰好实现 §6 的相容选择。
+把 \(M_{j-1}=B_{j-1}\oplus(M_{j-1}\cap L)\) 代入，便得 \(M_j=B_j\oplus(M_j\cap L)\)。所以 \(M_s+L=B_s\oplus L\)。这里直接性来自 \(B_{j-1}\cap L=0\) 及 \(C_j\) 的选法。把当前部分和 \(z\) 沿 \(L\) 投到 \(B_s\)，记为 \(\pi z\)，实际发出 \(\pi z-z\in L\)。这个投影把每个 \(M_j+L\) 都送到 \(B_j\)，恰好实现 §6 的相容选择。
+
+\textbf{投影何时有定义？}处理原步骤 \(j\) 前，部分和落在 \(\sum_{i\le j}L_i\) 中。最初为 0。遇原 choice，按 (8.4)，\(L_j\) 已包含在更早的 split 子群之和中，接收任意来项后仍可退到 \(\sum_{i<j}L_i\)。遇原 split，上述 \(M_s=\sum_{i<j}L_i,\ L=L_j\)，投影也恰能退一步。故最终归零。所有补都不变，投影和发出的差随标架等变。
+
+\textbf{怎样核对每一层都恰好够？}令 \(Z_j\) 是反向走完第 \(m\) 至 \(j+1\) 步后的可达部分和。从 \(Z_m=0\) 开始，只用子群和与投影，故始终是不变子群。计算时任选切口 \(k\)，跟踪
+\[
+ b_j=[Z_j:Z_j\cap A_j],\qquad b_m=1,\quad b_k=|Z_k|.
+\]
+遇原 choice，\(Z_{j-1}=Z_j+L_j\)，所以 \(Z_{j-1}+A_{j-1}=Z_j+A_j\)。分子 \(|Z_j+A_j|\) 不变，分母从 \(|A_j|\) 换成 \(|A_{j-1}|\)，\(b\) 乘上所需指数。遇原 split，\(A_{j-1}\) 正是链中某个 \(M_i\)。由于 \(\pi z-z\in L_j\) 且 \(\pi(M_i+L_j)\subseteq M_i\)，有
+\[
+ \pi z\in A_{j-1}\iff z\in A_{j-1}+L_j=A_j .
+\]
+故投影前后陪集一一对应，\(b_{j-1}=b_j\)。得到 \(|Z_k|=W_k\)。选补时没用到 \(k\)，一份策略便覆盖所有切口。
 
 \noindent\textbf{第二步，把字符翻回纸条。}\quad
-从零开始，接收任意字符时取子群之和，发出字符时取投影的像。因此切口 \(k\) 的可达部分和组成不变子群 \(Z_k\)。两个世界能共用纸条，恰在每个 \(u\in Z_k\) 都看不出它们的差时。令 \(J_k=Z_k^\perp\le V\)，正向就存 \(v+J_k\)，共 \([V:J_k]=|Z_k|=W_k\) 种。
+若两个世界的差被 \(Z_k\) 中每个检验消去，就给它们同一张纸条。令 \(J_k=Z_k^\perp\le V\)，正向存 \(v+J_k\)，共 \([V:J_k]=|Z_k|=W_k\) 种。由于 \(Z_0=0\)，初态唯一。
 
 原来的 choice \(j\) 有 \(Z_{j-1}=Z_j+L_j\)，故 \(J_{j-1}=J_j\cap K_j\)，旧状态直接给出答案和新状态。原来的 split \(j\) 有 \(Z_j\subseteq Z_{j-1}+L_j\)，故 \(J_{j-1}\cap K_j\le J_j\)。两个世界若给出同一旧状态和同一新读数，差就落在这个交里，因而新状态相同。
 
 \noindent\textbf{第三步，补齐形式输入。}\quad
-在 \((V/J_{j-1})\oplus(V/K_j)\) 中，真实输入对构成子群
-\(R=\{(v+J_{j-1},v+K_j):v\in V\}\)。半单模的商与有限直和仍半单，故可沿不变补投影到 \(R\)，再用第二步更新。真实输入不变。平移 \(t\) 只加上一个真实输入对 \(r(t)\)，投影满足 \(\pi(a+r(t))=\pi(a)+r(t)\)，故与平移相容。
+在原 split 步记 \(A=J_{j-1}, B=K_j\)。两项可能没有共同代表。我们按坐标各取一部分。取不变补，使
+\[
+ I=A\cap B,\quad A=I\oplus A',\quad B=I\oplus B',\qquad
+ V=I\oplus A'\oplus B'\oplus D .
+\]
+最后一步可行，因为 \(A'\cap B=0\)，再给 \(A+B\) 取补。旧状态 \(v+A\) 给出 \(B',D\) 分量，新读数 \(w+B\) 给出 \(A',D\) 分量。若两个 \(D\) 分量冲突，始终用旧的。把选出的 \(A',B',D\) 分量相加后模 \(J_j\) 作为新状态。
+对真实输入，遗漏的 \(I\) 分量落在 \(J_j\) 中，故答案正确。换标架与各投影交换，整体平移 \(t\) 也恰使结果加 \(t+J_j\)。因此所有形式输入都有等变更新，不多用状态。限制到真实读数又给出正向观察的上界。三个上界与各自的下界相合，得到 (ii)。
 \end{proof}
 
 \begin{examplebox}[擦掉一次读取，亲手造出状态链]
@@ -1085,7 +1153,7 @@ W_k=p^{d_k},\qquad
 前面的模型有一个微妙但关键的区别：正向观察只需在\textbf{真实世界}上正确；仿射证明却必须为 split 的\textbf{每个形式字母}（包括不一致的读数组合）提供后继。即使所有真实读数都能给出唯一答案，形式分支也可能阻止等变证明存在。
 
 设 \(G=V\rtimes\Gamma\)。在一个 choice \(j\)，令 \(s\) 为所有之前 split 标签的任意元组——它可以是\textbf{不一致的}。记 \(G_s\le G\) 为固定 \(s\) 每一个分量的子群。 
-\begin{theorem}[所有形式分支上的存在性，定理 10\,\sketchproof]\label{thm:formal-existence}
+\begin{theorem}[所有形式分支上的存在性，定理 10\,\hereproof]\label{thm:formal-existence}
 一个可行序列有等变证明，当且仅当对每个 choice \(j\) 和每个形式 split 元组 \(s\)，都有
 \[
 (V/K_j)^{G_s}\neq\varnothing. \tag{10.1}
@@ -1098,10 +1166,10 @@ W_k=p^{d_k},\qquad
 对二元交封闭。
 \end{theorem}
 
-\begin{proof}[证明梗概]
+\begin{proof}
 若一个元素固定全部已读的 split 输入，确定性和等变性使它也固定运行和答案，故有 (10.1)。反过来，存下全部 split 输入。真实元组已有强制答案。对其余轨道各取代表 \(s\)，挑一个被 \(G_s\) 固定的答案 \(c\)，在 \(gs\) 上答 \(gc\)。若 \(gs=g's\)，则 \(g'^{-1}g\in G_s\)，所以答案与选用的 \(g\) 无关。
 
-现在要求每一条可行序列都有证明。设 \(H,K\in\mathcal K_T\)。用三步测试，读 \(v+H,v+K\)，答 \(v+(H\cap K)\)。在形式分支上可分别挑 \(T\)-固定的 \(a+H,b+K\)，\textbf{两者不必来自同一个 \(v\)}。这个输入对的稳定子包含 \(T\)，故答案给出一个 \(T\)-固定的 \(H\cap K\) 陪集。反向若有二元交封闭，取 \(T=G_s\)。各已读核都属于 \(\mathcal K_T\)，故其交也属于。由可行性，该交包含于答案核，投影固定陪集便得到 (10.1)。
+现在要求每一条可行序列都有证明。设 \(H,K\in\mathcal K_T\)。用三步测试，读 \(v+H,v+K\)，答 \(v+(H\cap K)\)。在形式分支上可分别挑 \(T\)-固定的 \(a+H,b+K\)，\textbf{两者不必来自同一个 \(v\)}。这个输入对的稳定子包含 \(T\)，故答案给出一个 \(T\)-固定的 \(H\cap K\) 陪集。反向若有二元交封闭，取 \(T=G_s\)。若还没读过，空交为 \(V\)，其商只有一个点。否则各已读核都属于 \(\mathcal K_T\)，故其交也属于。由可行性，该交包含于答案核，投影固定陪集便得到 (10.1)。
 \end{proof}
 
 \clearpage
@@ -1216,12 +1284,17 @@ W_k=p^{d_k},\qquad
 \end{tikzpicture}
 \caption{横向箭头给出提问顺序。三行的终点分别要交出合法见证、前后两份账、状态数的上下界。}
 \end{figure}
-\noindent\textbf{可以带走什么？}
-\begin{itemize}[leftmargin=1.6em]
-  \item \textbf{赋值。}\href{finite-logic-to-aeg.pdf#section.8}{卷一 §8} 沿用 \(a=-x/y\)，把真假比例接到上半平面。只给这个值，连轨道上的点也未必能认出，更无法据此算出状态数。
-  \item \textbf{三点集。}\href{finite-logic-to-aeg.pdf#section.11}{卷一 §11} 把三个方向对应到模 2 的射影直线。给三点一套名字，还没有给出匹配的 Metamath 公式。
-  \item \textbf{稳定子。}\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3} 选见证，\href{metamath-and-practice.pdf#section.4}{卷二 §4} 看接口，\hyperref[sec:local]{本卷 §3} 看历史。三处都要问，保持输入不变的变换会不会移动选出的答案。
-\end{itemize}
+\noindent\textbf{从一卷带到另一卷，究竟保留了什么？}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}XX@{}}
+\toprule
+输入 & 在哪些条件下得到什么 & 还缺什么\\ \midrule
+\href{finite-logic-to-aeg.pdf\#section.8}{卷一 §8} 的上半平面点 & 取 \(a=-x/y\)，沿用真假比例的读数 & 单次读数没有给出高度或路径。\\
+\href{finite-logic-to-aeg.pdf\#section.11}{卷一 §11} 的三个方向 & 模 2 的非零向量标出同一个三点集 & 变成证明还要栈和公式匹配。\\
+\href{finite-logic-to-aeg.pdf\#subsection.6.3}{见证}、\href{metamath-and-practice.pdf\#section.4}{接口}、\hyperref[sec:local]{历史} & 沿轨道搬动一个答案，需输入稳定子固定它 & 保留所有局部答法则要稳定子相等。共享还要另算成本。\\
+\bottomrule
+\end{tabularx}
+\end{center}
 \noindent\textbf{把问题分开试一次。}\href{metamath-and-practice.pdf#subsection.8.1}{卷二 §8.1} 的两处改写合用省了 10 层。要问省了几个状态，至少还要指定在哪一层切开、哪些策略要重放，以及什么历史准许合并。
 
 \medskip\noindent\textbf{尚待回答的问题}

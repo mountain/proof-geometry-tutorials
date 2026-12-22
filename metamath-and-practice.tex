@@ -9,6 +9,7 @@
 \newcommand{\hereproof}{\textnormal{\small\color{deepteal}【本讲义内可证】}}
 \newcommand{\sketchproof}{\textnormal{\small\color{deepgold}【只给思路】}}
 \newcommand{\quotedproof}{\textnormal{\small\color{deepblue}【引用结果】}}
+\newcommand{\replayed}{\textnormal{\small\color{deepteal}【随书复算】}}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
@@ -123,7 +124,7 @@
 \section*{使用说明：为什么还要读这一卷}
 \addcontentsline{toc}{section}{使用说明：为什么还要读这一卷}
 
-假定一份实验记录说，改写后某定理的逻辑高度从 45,771 降到 45,756，改动区域少了 1,066 字节。怎样核对这句话？
+一份记录同时提到“高度从 45,771 降到 45,756”和“省了 1,066 字节”。这两个数字来自同一组改写吗？到 §4 试着对账。
 
 \begin{enumerate}[leftmargin=1.6em]
   \item 先核验。用同一数据库和同一目标，检查新证明能否通过，是否改变了假设或互异条件。
@@ -200,7 +201,7 @@ Metamath 是一部证明语言和一个相应的程序。它把数学陈述看�
 
 \subsection{为什么务实笔记以 set.mm 为基线}
 
-札记 09--13 的工作对象是固定版本的 \texttt{set.mm}。每篇都记录一个快照（例如 09--11 的 \texttt{4117c0ce}\allowbreak\texttt{d28d}），并尽量固定：
+札记 09--13 都从 \href{https://github.com/metamath/set.mm/tree/4117c0ced28d4395f52d6f28021dbd4e7ee37e20}{\texttt{set.mm} 原库 \texttt{4117c0ced28d}} 出发。有的实验先叠加早期补丁。复算前先固定
 \begin{itemize}[leftmargin=1.6em]
   \item 原命题、必要假设、变量互异条件；
   \item 使用的逻辑公理与定义；
@@ -395,7 +396,21 @@ python3 -I checks/check.py
 \texttt{\$= ( labels ) code \$.}
 \]
 
-必需假设按固定顺序隐含编号。\texttt{labels} 还列出证明引用的断言和用到的可选假设。\texttt{code} 可引用这些编号，也能保存和重用中间结果。展开后按同样的 RPN 规则核验。
+必需假设按框架顺序从 1 编起，括号里不再列它们。接着编的是括号中的断言和可选假设，最后才轮到保存的结果。前 20 号用 \texttt{A} 至 \texttt{T}，更大编号才需要前缀。
+
+\begin{examplebox}[一枚 Z 省去了哪几步？]
+在 \texttt{checks/cases/saved.mm} 中，\texttt{wp,wq} 推入 \(p,q\) 的良构声明，\texttt{wi} 组装蕴含式。目标是 \((p\to q)\to(p\to q)\) 的良构声明。试解开 \texttt{( wi ) ABCZDC}。
+\[
+\begin{array}{c|cccccc}
+\text{读到}&\texttt A&\texttt B&\texttt C&\texttt Z&\texttt D&\texttt C\\
+\text{动作}&\texttt{wp}&\texttt{wq}&\texttt{wi}&\text{保存}&\text{取回}&\texttt{wi}\\
+\text{栈高}&1&2&1&1&2&1
+\end{array}
+\]
+\texttt{Z} 把栈顶 \(p\to q\) 存为第 4 号，原件留在栈上。\texttt{D} 再推一份。展开为 \texttt{wp wq wi wp wq wi wi}。删掉 \texttt{Z}，第 4 号无处可取，核验失败。
+\end{examplebox}
+
+\noindent\textbf{两种栈峰值。}上例全是语法项，\(X=0\)。再看 \texttt{wq wp maj2 min2 mp}。实际核验栈高依次为 \(1,2,3,4,1\)。只看证明值，前两项是语法，读数变成 \(0,0,1,2,1\)，故 \(X=2\)。
 
 \begin{warning}[“证明文本大小”有很多层]
 札记里的“证明正文”“声明字节”“文件字节”“解码操作数”不是同一列。有的计入标签表，有的计入作用域括号和空白，有的把引理声明另计，有的则折算成栈机器的一次操作。引用任何数字前，先翻回该文的口径说明。
@@ -416,7 +431,15 @@ H=\max\Bigl\{c,\ \max_i(h_i+d_i)\Bigr\}, \tag{3.1}
   \item 不存在的前提/分支略去。
 \end{itemize}
 
-最大与加法在这个类里封闭，所以无需真的生成指数巨大的展开树，就能精确算出高度。札记 10 的 \(H_{\pi}(h_1,\dots,h_r)\) 与札记 11、12 的 max-plus 公式都是它的实例。
+\noindent\textbf{用四个点算出 \(c\)。}设 \(a\) 是无前提逻辑公理，\(b\) 用一条一元规则接在 \(a\) 后。另有高度为 \(h\) 的外部输入 \(v\)。根 \(r\) 用一条二元规则合并 \(b,v\)。从左到右填表。
+\[
+\begin{array}{c|cccc}
+\text{结点}&a&b&v&r\\ \hline
+\text{从内部公理起算}&1&2&-&3\\
+\text{从外部输入起算}&-&-&h&h+1
+\end{array}
+\]
+每用一条原始逻辑规则，对同一行的可达输入取最大再加 1。横线表示无路可达。根处第一行给 \(c=3\)，所以 \(H=\max(3,h+1)\)。把 \(h\) 从 2 降成 0，根仍高 3。一般地，每个外部输入各设一行，按依赖次序算一次就能复用。
 
 \begin{keybox}[三种“深度”]
 \begin{enumerate}[leftmargin=1.4em]
@@ -428,7 +451,7 @@ H=\max\Bigl\{c,\ \max_i(h_i+d_i)\Bigr\}, \tag{3.1}
 \end{keybox}
 
 \noindent\textbf{从五步栈转到长证明}\quad
-沿初读路线可直接去\hyperref[sec:joint]{§8.1}。看到陌生名字，随时回到\hyperref[guide:local]{下一页的标签与基线表}。
+沿初读路线可直接去\hyperref[sec:joint]{§8.1}。看到陌生名字，随时回到\hyperref[guide:local]{标签与基线表}。
 
 
 \clearpage
@@ -466,7 +489,7 @@ H=\max\Bigl\{c,\ \max_i(h_i+d_i)\Bigr\}, \tag{3.1}
 \endgroup
 
 \medskip
-\noindent\textbf{同一个终点，三种起算位置}\quad 下表都量 \(H(\texttt{flt3})\)。先找起始高度，再向右读。
+\noindent\textbf{同一个终点，三种起算位置}\quad 下表都量 \(H(\texttt{flt3})\)。原库指 \texttt{4117c0ced28d}。
 
 \smallskip
 \begingroup
@@ -475,7 +498,7 @@ H=\max\Bigl\{c,\ \max_i(h_i+d_i)\Bigr\}, \tag{3.1}
 \toprule
 起算位置 & 起始高度 & 改动后读到的高度\\
 \midrule
-原快照 & 45,771 & §4 改奇偶性归约得 45,756。§8.3 从原快照单改 \texttt{sylc} 得 43,200。\\
+原快照 & 45,771 & §4 再改两处末端得 45,756。§8.3 从原快照单改 \texttt{sylc} 得 43,200。\\
 札记 09 改后 & 45,756 & §5 基础版 44,734，扩展版 44,695。\\
 札记 11 基线 & 44,675 & §7 的五个有效开关全开得 44,360。\hyperref[sec:joint]{§8.1} 只开 \(A,B\) 得 44,665。\\
 \bottomrule
@@ -483,7 +506,7 @@ H=\max\Bigl\{c,\ \max_i(h_i+d_i)\Bigr\}, \tag{3.1}
 \endgroup
 
 \medskip
-\noindent\textbf{查完回到原处}\quad 札记中的规则名依实验版本而定。只想看一次完整比较，可直接到\hyperref[sec:joint]{§8.1}。想引用数字，先到\hyperref[sec:workflow]{§9}核对快照、编码、指标和计入范围。
+\replayed\quad §§4--8 实验表按标出的起点重建。默认例题检查只验切片和公式，全库用 \texttt{python3 -I replay/run.py --full}。先看\hyperref[sec:joint]{§8.1}，再按\hyperref[sec:workflow]{§9}核对计费范围。
 \clearpage
 
 \section{轨道、稳定子与可共享的见证}\label{sec:orbit}
@@ -560,33 +583,31 @@ D=b+\sum_O a(v_O)
 \subsection{算例：flt3lemD 的局部与全局}
 \label{sec:parity}
 
-札记 09 在固定 set.mm 快照上，对五条现有证明做了实验；最清楚的一例是通向 flt3 的奇偶性归约引理 \texttt{flt3lemD}：
+先只看 \texttt{flt3} 的上游。局部改写把重复出现的见证提取为 \texttt{g9f}，并调整奇偶性判断的位置。遮住后两列，猜哪一步才会让终点变浅。
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
-\begin{tabular}{lrr}
+\caption{\replayed\ 09，原库压缩证明。局部账含 \texttt{g9f} 一次，末列再改末端两条证明。}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-计量对象 & 原证 & 新证\\
+计量对象 & 原库 & 局部改后 & 再改末端\\
 \midrule
-解码操作数 & 1771 & 1278\\
-证明正文字节 & 4156 & 2708\\
-改动区域字节 & 4818 & 3752\\
-局部深度 & 20 & 12\\
-展开到逻辑公理的深度（到 flt3lemD） & 13796 & 13769\\
-flt3 完全展开深度 & 45771 & 45756\\
+局部解码操作数 & 1,771 & 1,278 & 1,278\\
+局部证明正文字节 & 4,156 & 2,708 & 2,708\\
+局部源文件区域字节 & 4,818 & 3,752 & 3,752\\
+\texttt{flt3lemD} 局部深度 & 20 & 12 & 12\\
+\texttt{flt3lemD} 逻辑高度 & 13,796 & 13,769 & 13,769\\
+\texttt{flt3sum} 逻辑高度 & 45,754 & 45,754 & 45,754\\
+\texttt{flt3z} 逻辑高度 & 45,768 & 45,768 & 45,755\\
+\texttt{flt3} 逻辑高度 & 45,771 & 45,771 & 45,756\\
 \bottomrule
 \end{tabular}
-\caption{循环提取 + 判断输送后的 flt3lemD。数字只适用于该快照与编码。}
 \end{table}
 
-直接结果是：
-\[
-\text{局部深度 }20\to12,\qquad
-\text{改动区域省 }1066\text{ 字节},\qquad
-\text{flt3 的全展开高度只降 }15.
-\]
-为什么不是“省 8 层就到处省 8 层”？因为 \(H\) 由最长路径决定，改动只能影响经过 \texttt{flt3lemD} 的那些路径；另一支在别处更长时，最深路径会把它覆盖。札记进一步把整条最长路径按类别分开，算出各支的竞争关系；这说明\textbf{局部候选的收益要沿依赖图走到终点才能定值}。
+\noindent\textbf{先找最长路径。}一条经过 \texttt{ezcubefactor} 的路在局部改写前后都决定 \texttt{flt3sum} 的高度。局部少了 8 层，根一层也没省。再将 \texttt{flt3z} 和 \texttt{flt3} 的两条蕴含提前准备，末两步只需各加 1，故 \(45{,}754+1+1=45{,}756\)。这才是 15 层的来历。
+
+\noindent\textbf{再对字节。}局部 \(4{,}818-(2{,}301+1{,}451)=1{,}066\) 字节。原证只重排和重编码就会变成 4,803 字节，所以同排版净省 1,051 字节。再改末端还省 \(943-886+481-393=145\) 字节。三处按原文件共省 1,211 字节。
 
 同一札记的三角形例子 \texttt{grtriproplem}、\texttt{grtrif1o} 用同一条无序对规则 \texttt{g9t}，两份证明计入新规则后节省 1,045 字节；但单看轨道大小与稳定子阶数，仍算不出这个字节数。轨道给出“可以试”，接口和编码给出“最后省多少”。
 
@@ -665,7 +686,7 @@ flt3 展开后的逻辑深度 & 45756 & 44734 & 44695\\
 改动区域源文件字节 & 22877 & 19574 & 19986\\
 \bottomrule
 \end{tabular}
-\caption{札记 10 的基础版与扩展版；“扩展版”进一步用无自由出现证明消除三处变量相异限制。}
+\caption{\replayed\ 10，从 09 成品出发。两种压缩写法均按改动区计费，另列逻辑高度。}
 \end{table}
 
 把两分支的先后改对，再加上量词消去与见证作用域的调整，终点高度确实显著下降；但改动的“成本”也变化：例如只把三个成员资格合在一起接入的因子证明更短，却比把 ABN 次序提前的方案多 17 层。收益依赖你优选的量。
@@ -727,10 +748,10 @@ B_n=C_n\to R. \tag{6.4}
 \]
 交换前提得 \(J(Q)\leftrightarrow(Q\to B_n)\)。因而在满足 \(J(Q)\) 的赋值上，\(Q\) 真必有 \(B_n\) 真。若要求 \(J(Q)\) 恒真，则 \(Q\) 的真集须包含于 \(B_n\) 的真集。又 \(J(B_n)\) 恒真，故按真集包含序，\(B_n\) 是最大的允许谓词。
 
-\begin{theorem}[统一量词输送判据\,\sketchproof]\label{thm:uniform-quantifier}
-固定含命题推理、全称推广和规则 (6.6) 的演算。可代入的谓词族须包含 \(B_n\)，各次代入与推广满足变量条件。以下三者等价：
+\begin{theorem}[统一量词输送判据\,\hereproof]\label{thm:uniform-quantifier}
+固定背景理论和一族可作 \(Q\) 的公式，其中必须有 \(B_n\)。演算允许命题推理、全称推广及 (6.6)。下文的 \(\vdash\) 均相对同一背景，推广的变量不能在未解除的假设中自由出现。三者等价
 \[
-\forall Q\,\vdash T(Q)
+\text{对族中每个 }Q,\ \vdash T(Q)
 \iff
 \vdash T(B_n)
 \iff
@@ -741,16 +762,24 @@ B_n=C_n\to R. \tag{6.4}
 这里 \(\Phi_{\rm tr}\) 不含 \(Q\)。它是对整族 \(Q\) 的\textbf{统一判据}：只要一个与见证谓词无关的条件式 \(\Phi_{\rm tr}\) 可证，所有 \(Q\) 的输送都可复用同一份证明。
 \end{theorem}
 
-证明思路如下。必要性取 \(Q=B_n\)：从 \(B_n\to B_n\) 交换前提得 \(J(B_n)\)，全称推广得 \(UJ(B_n)\)，从 \(T(B_n)\) 得 \(P\to(EB_n\to R)\)，再交换前提即得 \(\Phi_{\rm tr}\)。充分性用一个能保持量词次序的映射规则：
+\noindent\textbf{先查变量。}这里的“每个”在演算外逐个取公式。按 (6.1)--(6.3) 在指定位置放入公式，\(x_i\) 在塔内的相应自由出现要被绑定。辅助变量先换新名以免意外捕获。保持 \(m_i\) 的顺序及其依赖。下文推广的是已证公式，不把含自由 \(x_i\) 的临时假设直接推广。实际应用还须核对各规则的 \texttt{\$d}。
+
+\noindent\textbf{从左到右。}先特化为 \(Q=B_n\)。将恒等式 \(B_n\to B_n\) 的后件展开得 \(B_n\to(C_n\to R)\)，交换前件即得 \(J(B_n)\)。由内向外推广得 \(UJ(B_n)\)，用 \(T(B_n)\) 分离出 \(P\to(EB_n\to R)\)。交换前件即得 \(\Phi_{\rm tr}\)。
+
+\noindent\textbf{从右回到左。}固定族中的 \(Q\)。在同一层用同一测试的映射规则为
 \[
 \frac{L\to(X\to Z)}
 {(\forall xL)\to\bigl((\exists x\in A X)\to(\exists x\in A Z)\bigr)}. \tag{6.6}
 \]
-从 \(J(Q)\to(Q\to B_n)\) 出发，由内向外重复 \(n\) 次，得到
+札记 11 的 \texttt{g11map} 由 \texttt{alimi, alral, rexim} 得到，自身无额外 \texttt{\$d}。直观地，取左边存在式的见证，在该点使用全称式，仍用此点作右边见证。
+
+把 \(U_i,E_i\) 分别记作从第 \(i\) 层到第 \(n\) 层的量词串，\(U_{n+1},E_{n+1}\) 都是恒等。逐行写下
 \[
-UJ(Q)\to(EQ\to EB_n);
+U_iJ(Q)\to(E_iQ\to E_iB_n),\qquad i=n+1,n,\ldots,1.
 \]
-再与 \(\Phi_{\rm tr}=EB_n\to B_0\) 复合，交换前提即得 \(T(Q)\)。
+首行是交换前件的命题重言式。已有第 \(i+1\) 行，就在 (6.6) 取 \(L=U_{i+1}J(Q), X=E_{i+1}Q, Z=E_{i+1}B_n\)，加上 \(x_i,A_i\) 得第 \(i\) 行。到 \(i=1\) 时，用 \(EB_n\to B_0\) 接上末项。展开 \(B_0=P\to R\)，交换 \(EQ,P\) 即为 \(T(Q)\)。这一步不移动任何量词。\hfill\(\square\)
+
+\noindent\textbf{去掉特例会怎样？}若只许 \(Q=\bot\)，则 \(EQ\) 恒假，\(T(Q)\) 总成立。取 \(n=1\)，在 \(\{0,1\}\) 上令 \(m_1\) 恒真、\(P=(x_1=0)\)、\(R=\bot\)。从 0 出发选 1 使 \(B_1\) 真，起点 \(B_0\) 却假。于是 \(\Phi_{\rm tr}\) 不成立。
 
 \begin{keybox}[“一个最大见证”]
 \[
@@ -773,7 +802,7 @@ s\models\Phi_{\rm tr}
 
 \subsection{下界：为什么还至少要 n+1 步}
 
-下界按统一推导计算。唯一可变输入是 \(J(Q)\)，其余叶子在下述解释下处处为真。只允许分离规则与一次推广一个变量的全称推广，按输入到结论的最长依赖路径计步。要求对所有允许的 \(Q\) 都能给出 \(Y(Q)\)，最坏情形至少需要 \(n+1\) 步。取以下布尔立方体。
+这里另要求允许的族包含下述困难实例，且各坐标独立。唯一可变输入是 \(J(Q)\)，其余叶子在下述解释下处处为真。只允许分离规则与一次推广一个变量的全称推广，按输入到结论的最长依赖路径计步。要求对所有允许的 \(Q\) 都能给出 \(Y(Q)\)，最坏情形至少需要 \(n+1\) 步。取以下布尔立方体。
 
 \begin{itemize}[leftmargin=1.6em]
   \item 令所有 \(m_i\) 与 \(P\) 恒真，\(R\) 恒假，\(Q=\bigwedge H(x_i)\)（\(H\) 只在其变量为 1 时为真）。
@@ -796,6 +825,7 @@ s\models\Phi_{\rm tr}
 声明字节 & 196,400 & 19,078\\
 \bottomrule
 \end{tabular}
+\caption{\replayed\ 11，按札记 10 扩展版生成的两种声明，计完整声明字节。}
 \end{table}
 
 这里比较的是声明字节。压缩证明正文须另行计量，不能从声明的长短直接推出正文的长短。
@@ -878,14 +908,14 @@ UJ\to(EQ\to EB_n).
 \[
 \Delta(S)=\sum_{i\in S}b_i-\sum_{j\in D(S)}c_j. \tag{7.5}
 \]
-注意 \(D(S)\) 取并集：共用同一条引理的多个证明只付一次建立成本。
+先把札记 11 的旧推导用同一编码器重排，得到 \texttt{base}，再和 \texttt{global} 比。\(D(S)\) 取并集，多次调用同一条引理只付一次成本。
 
 \begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{lrrr}
 \toprule
-选取范围 & 正文节省 & 引理成本 & 净省字节\\
+选取范围 & 区域节省 & 引理成本 & 净省字节\\
 \midrule
 一条定理内的三个分支 & 58 & 1,089 & \(-1,031\)\\
 决定终点的五条证明 & 96 & 2,163 & \(-2,067\)\\
@@ -893,10 +923,10 @@ flt3 上游的 45 条证明 & 1,030 & 3,304 & \(-2,274\)\\
 全部 383 条证明 & 10,192 & 4,118 & \(+6,074\)\\
 \bottomrule
 \end{tabular}
-\caption{札记 12 的净成本。小范围复用可能先亏本；需要足够多的调用点才回本。}
+\caption{\replayed\ 12，札记 11 同编码基线。按压缩证明区域含空白计费，另扣新增声明。}
 \end{table}
 
-在 383 个证明区域中，376 个缩短、7 个变长；全部实验净省 1,571 次解码操作。按原库顺序累计并一次性计入 15 条引理时，第 155 条调用证明才把余额从负转正。\textbf{“这条引理省不省”没有脱离复用范围的答案。}
+在 383 个区域中，376 个缩短、7 个变长。净省 1,571 次解码操作。按源码顺序计入全部 15 条引理，第 155 条调用证明 \texttt{fmfnfm} 把字节余额从 \(-12\) 变为 \(+26\)。用文件长度复核，\(52{,}292{,}094-52{,}286{,}020=6{,}074\)。若直接从未重排的 52,302,343 字节起算，还混入了 10,249 字节的编码差。
 
 \subsection{深度：32 种高度与 40 维等高子立方体}
 
@@ -920,6 +950,7 @@ H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5. \tag{7.6}
 \texttt{lazssazeq} & 50 & 二次扩张中的整数线性组合\\
 \bottomrule
 \end{tabular}
+\caption{\replayed\ 12，从札记 11 的 44,675 层起算。系数为逻辑高度降幅。}
 \end{table}
 
 具体说：
@@ -943,6 +974,21 @@ H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5. \tag{7.6}
 \begin{keybox}[两种复用]
 这里有两种复用。一个定理内可以保存并再次引用完全相同的中间证明。跨定理复用的是带参数的引理，调用时各有代换和条件。383 条证明的总账计入了 15 条新增引理。
 \end{keybox}
+
+\bigskip
+{\noindent\large\bfseries\color{deepblue}动手核对一笔总账\par}
+\smallskip
+\noindent 在配套源码根目录运行下面这行命令。任选一个尚不存在的输出目录，这里用 \texttt{lab}。这一步离线读原始记录，生成表格。
+\begin{center}
+\texttt{python3 -I replay/run.py --note 12 --out lab}
+\end{center}
+打开 \texttt{lab/12/}。先把最右列遮住，再按下面三个问题核对。
+\begin{enumerate}[leftmargin=1.6em]
+\item \texttt{7-callers.csv} 为什么有 401 行数据？一行是一对“调用者、被调引理”。对第一列去重，得到 383 条证明。把第三列相加才得到 491 处调用。
+\item \texttt{7-cost.csv} 中，取 \texttt{all} 一行。用毛收益扣掉建立引理的代价。再到 \texttt{results/counts.json} 比较 \texttt{cost} 下的 \texttt{base} 和 \texttt{global} 两项 \texttt{file\_bytes}。两次都应得到 6,074。
+\item \texttt{7-coefficients.csv} 的五个系数之和是多少？从起始高度中扣除这个数，便得到 \(44{,}675-315=44{,}360\)。换成字节，能照样只算这五项吗？回到前两张表检查计费范围。
+\end{enumerate}
+\noindent\textbf{从头重做。}把命令里的 \texttt{lab} 换成新目录，再加 \texttt{--full}。这次会取回固定快照，重新构造补丁、核验数据库、计算上下界并与记录逐项比对。通过以后，再打开刚生成的三张表比较。
 
 \begin{keybox}[与卷三的关系]
 分开优化三个指标，各自的最优值能在同一份证明上实现吗？\href{proof-width.pdf#section.5}{卷三 §5} 给出一个可以手算的反例。那里比较的是逐层状态数与一棵树的总成本。
@@ -983,7 +1029,7 @@ H(s)=44,675-45s_1-132s_2-47s_3-41s_4-50s_5. \tag{7.6}
 \(A,B\) & 44,656 & 44,616 & 44,665 & 10\\
 \bottomrule
 \end{tabular}
-\caption{严格协同：单用各无效，合用降 10 层。数值以札记 11 为基线。}
+\caption{\replayed\ 13，札记 11 基线。只量逻辑高度，单用各无效，合用降 10 层。}
 \end{table}
 
 \noindent\textbf{初读到这里可以停下。}\quad 能解释这 10 层，就可以去\hyperref[sec:workflow]{§9}核对实验，或接读\href{finite-logic-to-aeg.pdf#subsection.6.3}{卷一 §6.3}。下面拆开 \(I=\max(D,U)\)，追踪这九层的来历。札记 13 在同一调用点给出
@@ -1038,11 +1084,12 @@ H_{\mathrm{new}}&=\max\{6,\ x+3,\ y+1,\ z+5\}.
 \end{aligned}
 \tag{8.2}
 \]
-\textbf{局部判据：}高度不变当且仅当 \(x+3\) 原本就是最大值（允许并列）；其余两项严格下降。沿加法和最大值组合，在任何外围证明上下文中高度都不会增加。这个“一行”的改写在全库造成：
+\textbf{先判定，再换基线。}只有 \(x+3\) 不变。它若原本并列或独占最大值，高度不变，否则下降。外层加法和最大值都保持这个不增关系。下面撤掉 09--11 的改写，回到原库的 45,771，单测 \(C\)。
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
+\caption{\replayed\ 13，原库仅改 \texttt{sylc}。高度看两个终点，字节计全文件，解码计逻辑证明。}
 \begin{tabular}{lrrr}
 \toprule
 固定原库 & 改前 & 改后 & 差\\
@@ -1055,13 +1102,31 @@ H_{\mathrm{new}}&=\max\{6,\ x+3,\ y+1,\ z+5\}.
 \end{tabular}
 \end{table}
 
-48,614 条逻辑定理中，42,557 条高度下降，6,057 条不变。逐条可达的逻辑公理和定义集合保持不变。注意，\texttt{flt3} 降了 2,571 层，全库却只少了 3 字节，解码操作还多了 1 次。
+在 \texttt{checks/slices/sylc.mm} 找最后一条证明，遮住下行再试解码。脚本在副本里仅替换下列内容，两版均交给核验器。
+\begin{center}
+\begin{tabular}{lll}
+原证 & \texttt{( syl2im pm2.43i ) ADABACDEFGHI} & 12 步\\
+改后 & \texttt{( mpd syl wi ) ACDFABCDJEGIH} & 13 步
+\end{tabular}
+\end{center}
+标签表变短抵过多出的一步，恰省 3 字节。这个前缀含 60 条逻辑定理，足以检查 (8.2)。要量下游的 \texttt{flt3}，还得读取后续定理。
 
-把证明完全展开，记各深度的公理应用总数为 \(W(T)\)。札记 13 给出
+把证明完全展开，记逻辑公理应用总数为 \(W(T)\)。两版 \texttt{sylc} 都各用三项输入一次，内部应用从 44 次降到 8 次。每一份展开的调用都少 36 次，故
 \[
 W_{\mathrm{old}}(T)-W_{\mathrm{new}}(T)=36\,N(T), \tag{8.3}
 \]
-其中 \(N(T)\) 是展开后 \texttt{sylc} 的出现次数。等式对全部 48,614 条定理成立，43,839 条的展开总量减少。
+其中 \(N(T)\) 是展开后 \texttt{sylc} 的出现次数，计入它自身。按标签配对比较 48,614 条逻辑定理，可逐条核对 (8.3)。
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\replayed\ 原库单改 \(C\)，单位为条 & \(W\) 减少 & \(W\) 不变 & 合计\\ \midrule
+\(H\) 下降 & 42,557 & 0 & 42,557\\
+\(H\) 不变 & 1,282 & 4,775 & 6,057\\ \midrule
+合计 & 43,839 & 4,775 & 48,614\\ \bottomrule
+\end{tabular}
+\end{center}
+\noindent 差出的 1,282 条用到了这份改写，但最长路径没有变短。例如 \texttt{2falsed} 前后都高 94。读者可用 \texttt{python3 -I checks/sylc.py set.mm --csv rows.csv} 导出逐条比较。
 \par\noindent\begin{minipage}{\linewidth}
 \textbf{绝对差与相对降幅。}式 (8.3) 给的是整数差。再除以 \(W_{\mathrm{old}}(T)\)，得到 \texttt{flt3} 的展开总量相对降幅约为 \(4.20\cdot10^{-17}\)，而高度降 5.62\%。这说明“最深路径更浅”不意味着“总工作量大幅减少”——两者是完全不同的测量。
 \end{minipage}
@@ -1081,12 +1146,12 @@ d_{\max_{i\in I}f_i}=\bigwedge_{i\in J}d_{f_i}, \tag{8.4}
 \]
 其中 \(I\) 是所有项的有限非空指标集，\(J=\arg\max_{i\in I} f_i(\varnothing)\)。没有达到基线最大值的项都不增加，故它们仍严格低于旧最大值。加和中一项下降就够；并列最大项则\textbf{必须全部下降}。这正解释了 \(A\) 与 \(B\) 的协同：基线最大值在 \(U\) 与 \(X\) 并列，\(A\) 只动一支、\(B\) 只动另一支，单独都留下至少一个并列最大项。
 
-\quotedproof\quad 札记 13 §05 以札记 11 结束时已有的逻辑定理为目标。对每条目标，找出让其高度严格低于基线、且删去任何一项便失效的改写集。每行按目标分类，一条定理只计一次。
+\replayed\quad 札记 13 §05 以札记 11 结束时已有的逻辑定理为目标。对每条目标，找出让其高度严格低于基线、且删去任何一项便失效的改写集。每行按目标分类，一条定理只计一次。
 
 \begin{table}[H]
 \centering
 \small
-\caption{首次下降所需的极小改写集。首列列出可用开关数，其余各列统计逻辑定理的条数。}
+\caption{\replayed\ 首次下降所需的极小改写集。以札记 11 为基线，按逻辑定理计数。}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 开关数 & 从不下降 & 极小集均为单项 & 有二元极小集 & 合计\\
@@ -1130,7 +1195,7 @@ M_1=27u+132v+47w+91r.
 
 最小值 41,806 恰在除 \(a\) 外的八个变量全取 1 时取得；\(a\) 与其余 376 个开关可任意，因此有 \(2^{377}\) 组取到最小值。这个公式同时解释了为什么较早的改写会让协同消失：\(c=1\) 时 \(a\) 从公式中消失——启用 \texttt{sylc} 之后，立方因子分支 \(X\) 不再决定最大高度，而 \(n\) 开始起作用。
 
-决策图方法把 385 个开关压缩到 260 个内部节点，依赖九个变量，产生 115 个不同高度；另一种上下界方法固定这九个变量的全部 \(2^9=512\) 种取值，逐处对自由选择取上下界。两个算法逐行吻合。结论限于这 385 项备选改写，不是所有可能证明的全局最优。
+\replayed\quad 札记 13 的 \texttt{diagram.py} 用决策图把 385 个开关压缩到 260 个内部节点，依赖九个变量，产生 115 个不同高度；\texttt{bounds.py} 则固定这九个变量的全部 \(2^9=512\) 种取值，逐处对自由选择取上下界。两个算法逐行吻合。结论限于这 385 项备选改写，不是所有可能证明的全局最优。
 
 \subsection{证明方向与新改写}
 
@@ -1141,7 +1206,7 @@ H_M=\max\{7,\ x+1,\ y+4,\ z+6\}.
 与 \(H_C=\max\{6,x+3,y+1,z+5\}\) 比较：固定输入时 \(M\) 优于 \(C\) 当且仅当
 \(x+3>\max\{7,y+4,z+6\}\)；等号时持平，其余 \(C\) 胜出。全库范围内，原库改成 \(C\) 得 43,200，改成 \(M\) 只得 43,612，但在 256 条定理上 \(M\) 更短（最多优 14 层，出现在 9cn）。\textbf{没有一个方向处处最优。}
 
-札记 13 §09 还给出一个超出这 385 项的改写 \(E\)：在 \texttt{mpan} 中用 \texttt{ex} 把 \((P\wedge Q)\to R\) 变为 \(P\to(Q\to R)\)，再用 \(P\) 作最后一次分离。加在 \(C\) 之后，flt3 从 41,806 降到 41,686。原库上 \(C+E\) 的高度为 43,080，而在札记 12 的基础上为 41,686。仍有 157 条定理使 \(M\) 比 \(C+E\) 更短（最多差 5 层）。这些差异说明“局部选择方向”本身是一个尚未完全解决的问题。
+札记 13 §09 还给出一个超出这 385 项的改写 \(E\)：在 \texttt{mpan} 中用 \texttt{ex} 把 \((P\wedge Q)\to R\) 变为 \(P\to(Q\to R)\)，再用 \(P\) 作最后一次分离。原库上 \(C+E\) 的高度为 43,080，而在札记 12 的基础上为 41,686。仍有 157 条定理使 \(M\) 比 \(C+E\) 更短（最多差 5 层）。这些差异说明“局部选择方向”本身是一个尚未完全解决的问题。
 
 \begin{keybox}[与卷一的连接]
 卷一的 §4 说“同一个终点可以有两条构造路径”；本节的 8.1--8.4 则揭示了 max-plus 系统里另一种次序现象：两条路径的\textbf{最大值并列}，只有同时降低两者才能改变终点。它是由“最大值取并列”造成的严格协同，不是对卷一连续双曲面积的又一次证明；两者的数学对象仍然不同。若把“几何只给候选”记成一句教学格言，那么这里补上后半句：\textbf{候选之间还可能互补，不能用逐项筛选代替联合检查。}
@@ -1175,7 +1240,7 @@ H_M=\max\{7,\ x+1,\ y+4,\ z+6\}.
 \toprule
 错觉 & 真实情况与例证\\
 \midrule
-局部变短 = 全局变浅 & flt3lemD 局部 20→12，flt3 全局只 45771→45756；别的最长路径接替.\\
+局部变短就能让全局变浅 & \texttt{flt3lemD} 局部从 20 降到 12，根仍高 45,771。再改末端两处才降到 45,756。\\
 更浅 = 更省字节 & 卷一转角：深度 85→14 但字节 1979→4281；12 中只封装旧推理省得更多却不降深.\\
 单点省 = 全库省 & 12 的单定理重用仅省 17 字节；计入 15 条引理后前段为负账，第 155 条首次转正，383 条净省 6,074 字节。\\
 引理名称同类 = 逻辑同类 & 12 中真正决定高度的 \texttt{lazssazeq} 不在 \texttt{ez} 开头的一组.\\
@@ -1292,7 +1357,7 @@ B_n&=C_n\to R,\qquad B_0=P\to R.
   \item 忘掉顺序后，三次轮换不改变接口，却移动有序见证。保留有序的不同参数后，两个稳定子都只剩恒等元。
   \item 每次净收益的增量为 \(d-m\)，依次为 \(-1,0,1\)。即使轨道大小相同，留下的共享结点、调用参数、引理声明和编码也会改变最终字节数。
   \item 全关时为 \(44\,675\)，全开时为 \(44\,360\)。零系数开关不改变这个高度，证明文本仍可能改变。仅从该式无法推断字节增减。
-  \item 两支高度取 90 和 100，公共后缀为 3。把 90 降为 10，根高度仍为 103。
+  \item 两支高 90 和 100，公共后缀为 3。把 90 降为 10，根仍高 103。§4 中 \texttt{flt3lemD} 局部降到 12，\texttt{flt3sum} 仍高 45,754，根也未变。
   \item 三个数是相应阶段测得的高度，不能把高度相加当收益。相减需先核对同一目标、起始快照及改动范围。比较字节时还要统一编码和引理成本。只有同一变更链上相邻的差才可逐段相加。
   \item 有一个开关为 0 时，至少一支为 100。两者都为 1 时，两支才都为 99。这里模拟两支并列决定最大值。
   \item (8.4) 要求两支同时下降，只给真假。(8.1) 则给 \(9+\max(44\,656,44\,616)=44\,665\)，比基线少 10。若单独测试就淘汰两处改写，将漏掉这一组合。
@@ -1302,7 +1367,9 @@ B_n&=C_n\to R,\qquad B_0=P\to R.
 \section{材料来源与版本说明}
 
 仓库 \url{https://github.com/mountain/proof-geometry-tutorials}\par
-下载\href{https://github.com/mountain/proof-geometry-tutorials/archive/1f8a960608ef10c15e11728dab0b729aad215ffb.zip}{源码包}（固定提交 \href{https://github.com/mountain/proof-geometry-tutorials/tree/1f8a960608ef10c15e11728dab0b729aad215ffb}{\texttt{1f8a960608ef}}）。在根目录运行 \texttt{python3 -I checks/check.py} 可离线核验小型数据库，并枚举 (7.6)、(8.5) 印出的函数。札记 09--13 的原始改写、快照计量和全库最优性证书没有随本卷重放。用九个有效开关求最小值，与从原库证明其余 376 个开关不影响高度，是两项不同的工作。
+下载\href{https://github.com/mountain/proof-geometry-tutorials/archive/1f8a960608ef10c15e11728dab0b729aad215ffb.zip}{源码包}（固定提交 \href{https://github.com/mountain/proof-geometry-tutorials/tree/1f8a960608ef10c15e11728dab0b729aad215ffb}{\texttt{1f8a960608ef}}）。在根目录运行 \texttt{python3 -I checks/check.py} 可离线核验小型数据库，并枚举 (7.6)、(8.5) 印出的函数。
+\par\smallskip
+\noindent\textbf{回到原库。}用 Python 3.11 或更新版本运行 \texttt{python3 -I replay/run.py}，核对五包的文件及结果记录。追加 \texttt{--full} 才会下载固定依赖、重建改写、运行原生及独立核验器，并重新计算指标和 385 个开关的界。需 Git 与 C 编译器。只做 §8，可再加 \texttt{--note 13}。核验器逐项覆盖范围见 \texttt{replay/README.md}。
 
 \begin{itemize}[leftmargin=1.5em]
   \item \emph{Metamath: A Computer Language for Mathematical Proofs}, Norman Megill with David A. Wheeler, 2019-06-02. 本卷主要依据 §1.4（Metamath 与逻辑/哲学）、§4.1--4.3（语言、核验、证明结构）、§4.4.5（压缩证明）、§4.5（公理与定义）.
@@ -1311,7 +1378,7 @@ B_n&=C_n\to R,\qquad B_0=P\to R.
   \item 边界参考：Mingli Yuan, \href{https://hexagonmath.org/2612.04944v1}{\emph{Finite Witness Towers and Proof Width: equivariant memory for continuations and strategies}}（Hexagon 2612.04944v1，R2，2026-12-20）；以及其前作 \href{https://hexagonmath.org/2612.04209v1}{\emph{A Geometry of Proof}} 与 \href{https://hexagonmath.org/2612.04202v1}{\emph{Moving Observers in Finite Logic}}。本卷只在范围说明与第 4、7、9 章中引用其“路径成本不等于状态宽度”的边界，不重述其证明。
 \end{itemize}
 
-主要使用的 set.mm 快照：札记 09--11 为 \texttt{4117c0ced28d}；札记 12--13 延续其札记 11 的数据库。不同快照的基数、字节数与深度不要混用。本卷不主张新定理、最优性结论或费马大定理的新证明。
+原快照为 \texttt{4117c0ced28d}。札记 13 同时比较原库、札记 11 与 12 的成品。每个版本的计量只能用于该版本及相应的改写族。
 
 \noindent\small 苑明理已提交的论文以
 \href{https://hexagonmath.org/users/user_99d01120-494c-448b-8759-e133a584b5cb}{Hexagon 作者页}
