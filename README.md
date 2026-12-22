@@ -24,7 +24,7 @@
 - `metamath-and-practice.tex` — 源文件
 - `metamath-and-practice.pdf` — 27 页
 
-内容：Metamath 的最小学法（关键字、frame、`$d`、RPN 栈、统一、压缩证明）→ 证明高度与六种读数 → 札记 09–13 的五个务实案例：轨道与共享见证、顺序与临界路径、统一量词输送、供 383 条定理共用的条件证明、两处改写“单用无效、合用生效”的严格协同 → 可重复的核验工作流、成本与边界。
+内容：Metamath 的最小学法（关键字、frame、`$d`、RPN 栈、统一、压缩证明）→ 证明高度与六种读数 → 札记 09–13 的五个务实案例：轨道与共享见证、顺序与临界路径、统一量词输送、参数化引理在 383 条证明中的复用、两处改写“单用无效、合用生效”的严格协同 → 可重复的核验工作流、成本与边界。
 
 观点修订：开篇增加“本卷没有测量 proof width”的范围框；第 4 章补入稳定子宽度；第 7 章补入“三组最优 profile 也不能常数因子控制单棵证明成本”的警示；第 9 章工作流与“七个容易造假的比较”增补状态宽度与多指标不可加性的条目。
 
@@ -42,8 +42,7 @@
 ```bash
 cd proof-geometry-tutorials
 for f in finite-logic-to-aeg metamath-and-practice proof-width; do
-  xelatex -interaction=nonstopmode "$f.tex"
-  xelatex -interaction=nonstopmode "$f.tex"
+  latexmk -xelatex -interaction=nonstopmode -halt-on-error "$f.tex"
 done
 ```
 
